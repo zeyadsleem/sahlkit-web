@@ -11,7 +11,8 @@ export type ServiceErrorCode =
 	| 'conflict'
 	| 'stale'
 	| 'invalid'
-	| 'rate_limited';
+	| 'rate_limited'
+	| 'internal';
 
 export class ServiceError extends Error {
 	readonly _tag: string = 'ServiceError';
@@ -60,6 +61,17 @@ export class InvalidError extends ServiceError {
 		super('invalid', message);
 	}
 }
+/** Infrastructure failure (DB/driver/network): generic by construction.
+ * The raw cause is kept server-side for logging only — `message` never
+ * carries driver text, so nothing downstream can leak it to a client. */
+export class InternalError extends ServiceError {
+	override readonly _tag = 'InternalError' as const;
+	constructor(cause?: unknown) {
+		super('internal', 'internal error');
+		this.cause = cause;
+	}
+}
+
 export class RateLimitedError extends ServiceError {
 	override readonly _tag = 'RateLimitedError' as const;
 	constructor(
@@ -78,7 +90,8 @@ export type ServiceFailure =
 	| ConflictError
 	| StaleError
 	| InvalidError
-	| RateLimitedError;
+	| RateLimitedError
+	| InternalError;
 
 export function isServiceFailure(err: unknown): err is ServiceFailure {
 	return err instanceof ServiceError;

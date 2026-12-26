@@ -113,6 +113,18 @@ export function createApi(deps: { db?: Db; auth?: Auth; env?: SahlEnv } = {}) {
 	};
 	return new Hono<{ Variables: { requestId: string } }>()
 		.basePath('/api')
+		.onError((err, c) => {
+			// Infra failures (DB/driver) never leak: log with requestId,
+			// answer generic. Domain errors are mapped in the oRPC router.
+			const requestId = c.get('requestId') ?? resolveRequestId(c.req.header('x-request-id'));
+			logEvent('error', 'http.internal_error', {
+				request_id: requestId,
+				route: safeRoute(new URL(c.req.url).pathname),
+				error: err
+			});
+			c.header('x-request-id', requestId);
+			return c.json({ error: 'internal_error' }, 500);
+		})
 		.use('*', async (c, next) => {
 			const requestId = resolveRequestId(c.req.header('x-request-id'));
 			c.set('requestId', requestId);

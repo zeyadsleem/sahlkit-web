@@ -12,7 +12,8 @@ import { ConflictError, InvalidError, NotFoundError, StaleError } from '../../..
 import { bookingMachine, type BookingStatus } from '../../../domain/state-machine';
 import { generateSlots, isValidTimezone, labelInTimezone } from '../../../domain/time-slots';
 import { normalizePhone, renderWhatsappTemplate, whatsappLink } from '../../../domain/whatsapp';
-import { audit, requirePermission, toEffect, type Tenant } from '../tenant';
+import { audit, auditRow, requirePermission, toEffect, type Tenant } from '../tenant';
+import { isUniqueViolation } from '../db-errors';
 
 export interface BookingRow {
 	id: string;
@@ -25,6 +26,17 @@ export interface BookingRow {
 	status: BookingStatus;
 	version: number;
 	whatsappLink: string | null;
+}
+
+/** 409 is reserved for the proven slot-claim unique violation
+ * (booking_slot_claim_uq on organization_id+starts_at). Every other
+ * batch failure — PK/FK/NOT NULL, missing table, dead DB — is an
+ * operational error and surfaces as INTERNAL, never as a conflict. */
+export function isBookingSlotConflict(err: unknown): boolean {
+	return isUniqueViolation(err, {
+		columns: [['booking.organization_id', 'booking.starts_at']],
+		indexNames: ['booking_slot_claim_uq']
+	});
 }
 
 const toRow = (r: typeof s.booking.$inferSelect, orgName: string): BookingRow => ({
@@ -55,6 +67,8 @@ export function listSlots(input: {
 	close?: string;
 	stepMinutes?: number;
 }) {
+	if (!isValidTimezone(input.timezone)) throw new InvalidError('invalid timezone');
+	if (Number.isNaN(Date.parse(`${input.date}T00:00:00Z`))) throw new InvalidError('invalid date');
 	return generateSlots({
 		date: input.date,
 		timezone: input.timezone,
@@ -101,10 +115,13 @@ async function createBookingImpl(
 		updatedAt: now
 	};
 	try {
-		// Booking + reminder outbox row in one batch. The partial unique
-		// index booking_slot_claim_uq is the atomic slot claim: the loser of
-		// a simultaneous double-booking gets a constraint error → 409, and
-		// its outbox row never lands (batch is transactional on D1/libSQL).
+		// Booking + reminder outbox row + audit row in ONE batch: all land
+		// or none do (batch is transactional on D1/libSQL), so a booking
+		// can never exist without its audit trail or vice versa. The
+		// partial unique index booking_slot_claim_uq is the atomic slot
+		// claim: the loser of a simultaneous double-booking gets the
+		// proven slot unique violation → 409; any other failure is
+		// operational and propagates as INTERNAL (see isBookingSlotConflict).
 		await db.batch([
 			db.insert(s.booking).values(row),
 			db.insert(s.outbox).values({
@@ -129,12 +146,13 @@ async function createBookingImpl(
 				// Reminder becomes drainable 2h before the slot.
 				nextAttemptAt: new Date(startsAt.getTime() - 2 * 60 * 60_000),
 				createdAt: now
-			})
+			}),
+			db.insert(s.auditLog).values(auditRow(tenant, 'booking.create', 'booking', row.id, now))
 		]);
-	} catch {
-		throw new ConflictError('slot already booked');
+	} catch (err) {
+		if (isBookingSlotConflict(err)) throw new ConflictError('slot already booked');
+		throw err;
 	}
-	await audit(db, tenant, 'booking.create', 'booking', row.id);
 	return toRow(row as typeof s.booking.$inferSelect, tenant.organizationName);
 }
 

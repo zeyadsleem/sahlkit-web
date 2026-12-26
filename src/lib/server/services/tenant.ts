@@ -5,12 +5,12 @@ import { Effect } from 'effect';
 import { can, type Permission, type Role } from '../../domain/rbac';
 import {
 	ForbiddenError,
-	InvalidError,
+	InternalError,
 	ServiceError,
 	type ServiceFailure
 } from '../../domain/errors';
 
-export { ServiceError, ForbiddenError, type ServiceFailure };
+export { ServiceError, ForbiddenError, InternalError, type ServiceFailure };
 
 export interface Tenant {
 	userId: string;
@@ -43,6 +43,26 @@ export function requirePermission(tenant: Tenant, permission: Permission) {
 	}
 }
 
+/** Audit row values, so callers can put the audit insert inside the same
+ * db.batch as the mutation it records (atomic: both land or neither). */
+export function auditRow(
+	tenant: Tenant,
+	action: string,
+	entity: string,
+	entityId: string,
+	createdAt = new Date()
+) {
+	return {
+		id: crypto.randomUUID(),
+		organizationId: tenant.organizationId,
+		actorId: tenant.userId,
+		action,
+		entity,
+		entityId,
+		createdAt
+	};
+}
+
 export async function audit(
 	db: Db,
 	tenant: Tenant,
@@ -50,15 +70,7 @@ export async function audit(
 	entity: string,
 	entityId: string
 ) {
-	await db.insert(s.auditLog).values({
-		id: crypto.randomUUID(),
-		organizationId: tenant.organizationId,
-		actorId: tenant.userId,
-		action,
-		entity,
-		entityId,
-		createdAt: new Date()
-	});
+	await db.insert(s.auditLog).values(auditRow(tenant, action, entity, entityId));
 }
 
 /**
@@ -70,10 +82,11 @@ export async function audit(
 export function toEffect<T>(run: () => Promise<T>): Effect.Effect<T, ServiceFailure> {
 	return Effect.tryPromise({
 		try: run,
+		// Domain errors pass through untouched; anything else is infra
+		// (DB/driver/network) and becomes a generic InternalError — the raw
+		// message stays in `cause` for server-side logging, never the client.
 		catch: (err): ServiceFailure =>
-			err instanceof ServiceError
-				? (err as ServiceFailure)
-				: new InvalidError(err instanceof Error ? err.message : 'unknown error')
+			err instanceof ServiceError ? (err as ServiceFailure) : new InternalError(err)
 	});
 }
 export const resolveTenantEffect = (db: Db, userId: string) =>

@@ -13,6 +13,7 @@ import type { Db } from '../db';
 import * as s from '../db/schema';
 import {
 	ConflictError,
+	InternalError,
 	InvalidError,
 	NotFoundError,
 	StaleError,
@@ -22,6 +23,7 @@ import { formatEgp, uniqueAmountPiasters } from '../../domain/money';
 import { manualPaymentMachine, type ManualPaymentStatus } from '../../domain/state-machine';
 import { renderWhatsappTemplate, whatsappLink } from '../../domain/whatsapp';
 import { audit, requirePermission, toEffect, type Tenant } from './tenant';
+import { isUniqueViolation } from './db-errors';
 
 export interface ManualPaymentRow {
 	id: string;
@@ -127,8 +129,19 @@ function createManualPaymentEffect(
 				await audit(db, tenant, 'manual_payment.create', 'manual_payment', row.id);
 				return toRow(row as typeof s.manualPayment.$inferSelect, tenant.organizationName);
 			},
+			// Only a proven unique-amount/reference collision is retryable;
+			// any other DB failure is operational (INTERNAL, generic) and
+			// must neither leak driver text nor burn the retry budget.
 			catch: (err) =>
-				new ConflictError(err instanceof Error ? err.message : 'unique amount collision')
+				isUniqueViolation(err, {
+					columns: [
+						['manual_payment.organization_id', 'manual_payment.unique_amount_piasters'],
+						['manual_payment.reference_code']
+					],
+					indexNames: ['manual_payment_unique_amount_uq', 'manual_payment_reference_uq']
+				})
+					? new ConflictError('unique amount collision')
+					: new InternalError(err)
 		});
 	return Effect.gen(function* () {
 		yield* Effect.try({
@@ -141,9 +154,16 @@ function createManualPaymentEffect(
 		});
 		let seed = 0;
 		return yield* attempt(seed++).pipe(
-			Effect.retry(Schedule.recurs(9)),
-			Effect.catch(() =>
-				Effect.fail(new ConflictError('could not allocate a unique amount; retry'))
+			Effect.retry({
+				schedule: Schedule.recurs(9),
+				while: (err) => err instanceof ConflictError
+			}),
+			Effect.catch((err) =>
+				Effect.fail(
+					err instanceof ConflictError
+						? new ConflictError('could not allocate a unique amount; retry')
+						: err
+				)
 			)
 		);
 	});
