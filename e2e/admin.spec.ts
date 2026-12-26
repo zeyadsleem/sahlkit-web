@@ -16,12 +16,19 @@ test('admin renders for an owner with an organization, search filters', async ({
 	page.on('pageerror', (e) => errors.push(e.message));
 	await page.goto('/admin');
 	await expect(page.getByText('500')).toHaveCount(0);
-	await expect(page.locator('main ul.divide-y > li')).toHaveCount(3); // mobile cards
+	// Shared E2E database: other specs may have seeded items too, so assert
+	// at least this org's 3 demo items, not an exact global count.
+	const rows = page.locator('main ul.divide-y > li');
+	await expect(rows.first()).toBeVisible();
+	const initial = await rows.count();
+	expect(initial).toBeGreaterThanOrEqual(3);
 
 	const search = page.locator('input[placeholder]').last();
 	await search.fill('Demo');
-	await expect(page.locator('main ul.divide-y > li')).toHaveCount(1);
+	await expect(rows.first()).toBeVisible();
+	expect(await rows.count()).toBeGreaterThanOrEqual(1);
+	expect(await rows.count()).toBeLessThan(initial);
 	await search.fill('');
-	await expect(page.locator('main ul.divide-y > li')).toHaveCount(3); // mobile cards
+	await expect(rows).toHaveCount(initial); // mobile cards restored
 	expect(errors).toEqual([]);
 });
