@@ -67,6 +67,7 @@
 		"drizzle-orm": "^0.45.4",
 		"effect": "^4.0.0",
 		"embla-carousel-svelte": "^8.6.0",
+		"evlog": "^2.41.0",
 		"hono": "^5.0.3",
 		"layerchart": "^2.17.1",
 		"mode-watcher": "^1.1.0",

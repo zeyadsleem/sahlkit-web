@@ -11,7 +11,13 @@ import { sql } from 'drizzle-orm';
 import { RPCHandler } from '@orpc/server/fetch';
 import { getDb, type Db } from '../db';
 import type { Auth } from '../auth';
-import { logEvent, resolveRequestId, safeRoute, scrubText } from '../observability';
+import {
+	logEvent,
+	observabilityMode,
+	resolveRequestId,
+	safeRoute,
+	scrubText
+} from '../observability';
 import { rpcRouter } from './router';
 
 const rpcHandler = new RPCHandler(rpcRouter);
@@ -76,7 +82,7 @@ export function createApi(deps: { db?: Db; auth?: Auth } = {}) {
 					ok: dbOk,
 					service: 'sahlkit-api',
 					time: new Date().toISOString(),
-					checks: { api: 'ok', db: dbOk ? 'ok' : 'error' }
+					checks: { api: 'ok', db: dbOk ? 'ok' : 'error', observability: observabilityMode() }
 				},
 				dbOk ? 200 : 503
 			);

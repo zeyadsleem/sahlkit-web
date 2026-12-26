@@ -17,6 +17,9 @@ export interface SahlEnv {
 	EMAIL_MODE?: string;
 	RESEND_API_KEY?: string;
 	EMAIL_FROM?: string;
+	AXIOM_API_KEY?: string;
+	AXIOM_DATASET?: string;
+	AXIOM_ORG_ID?: string;
 	[key: string]: unknown;
 }
 

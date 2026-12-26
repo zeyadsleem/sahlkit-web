@@ -1,8 +1,13 @@
-# Observability — مجانية، بلا خدمة مدفوعة
+# Observability — evlog + Axiom (أساسي، degraded آمن)
 
-No Sentry, no SDK, no keys, no signup. One structured JSON line per event
-on stdout/stderr; Cloudflare Workers Logs parses JSON natively and any
-free drain can consume it later.
+**evlog** is the template's observability core (wide events), with the
+**Axiom drain adapter** (`evlog/axiom`) as the standard destination.
+Degraded-safe: with no keys it is console-only structured JSON
+(Cloudflare Workers Logs parse it natively) and never crashes boot;
+set `AXIOM_API_KEY` + `AXIOM_DATASET` (optional `AXIOM_ORG_ID`) in env /
+Worker secrets and the same events also drain to Axiom. No key is ever
+required to run, build, or test. `GET /api/health` reports
+`checks.observability: "console" | "axiom"` (mode only, never keys).
 
 ## Shape
 
@@ -33,7 +38,9 @@ known `request_id`, `route`, `method`, `status`, `duration_ms`.
 
 ## No secrets, no PII
 
-`src/lib/server/observability.ts` redacts by key name
+`src/lib/server/observability.ts` redacts by key name first, then evlog
+`redact: true` scrubs again before console and before the Axiom drain.
+It redacts by key name
 (`secret|token|password|authorization|cookie|api-key|session|email|phone|otp|credential|private`)
 and scrubs email / phone / long-token shapes from free text. Routes are
 pathnames with token-like segments collapsed (`/invite/:id`), never query

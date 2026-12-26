@@ -1,11 +1,16 @@
 /**
- * Free observability: one structured JSON line per event on stdout/stderr.
- * Cloudflare Workers Logs (and any log drain) parse JSON natively — no paid
- * service, no SDK, no keys. Rules (docs/observability.md):
- * - every line: ts, level, event, request_id (when known), route, duration_ms
- * - never log secrets or PII: sensitive keys are redacted by name, and
- *   email/phone/token-shaped values are scrubbed from free text.
+ * Observability is evlog (wide events) with the Axiom drain adapter.
+ * Degraded-safe by design: with no AXIOM_API_KEY/AXIOM_DATASET it is
+ * console-only structured JSON (Cloudflare Workers Logs parse it) and
+ * never crashes boot; with both set, events also drain to Axiom.
+ * Rules (docs/observability.md):
+ * - every event: timestamp, level, event, request_id, route, duration_ms
+ * - never log secrets or PII: we redact/scrub first, evlog redact:true
+ *   is the second layer before console and before any drain.
  */
+import { createLogger, initLogger } from 'evlog';
+import { createAxiomDrain } from 'evlog/axiom';
+import { getEnv } from './env';
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 const SENSITIVE_KEY =
@@ -63,16 +68,71 @@ export interface LogFields {
 	[key: string]: unknown;
 }
 
+export type ObservabilityMode = 'axiom' | 'console';
+
+/** Pure mode resolution (testable): Axiom only with both key and dataset. */
+export function resolveObservabilityMode(env: {
+	AXIOM_API_KEY?: string;
+	AXIOM_DATASET?: string;
+}): ObservabilityMode {
+	return env.AXIOM_API_KEY && env.AXIOM_DATASET ? 'axiom' : 'console';
+}
+
+let sink: ((event: Record<string, unknown>) => void) | null = null;
+/** Test seam: observe emitted wide events without capturing stdout. */
+export function setObservabilitySink(fn: typeof sink): void {
+	sink = fn;
+}
+
+let initialized = false;
+let mode: ObservabilityMode = 'console';
+export function observabilityMode(): ObservabilityMode {
+	ensureInitialized();
+	return mode;
+}
+
+function ensureInitialized(): void {
+	if (initialized) return;
+	initialized = true;
+	try {
+		const env = getEnv();
+		mode = resolveObservabilityMode(env);
+		const axiomDrain =
+			mode === 'axiom'
+				? createAxiomDrain({
+						apiKey: env.AXIOM_API_KEY as string,
+						dataset: env.AXIOM_DATASET as string,
+						...(env.AXIOM_ORG_ID ? { orgId: env.AXIOM_ORG_ID } : {})
+					})
+				: null;
+		initLogger({
+			pretty: false,
+			redact: true,
+			env: { service: 'sahlkit-web' },
+			drain: (ctx) => {
+				sink?.(ctx.event as Record<string, unknown>);
+				return axiomDrain?.(ctx);
+			}
+		});
+	} catch {
+		// Observability must never break the app: fall back to console JSON.
+		mode = 'console';
+	}
+}
+
 export function logEvent(level: LogLevel, event: string, fields: LogFields = {}): void {
-	const line = JSON.stringify({
-		ts: new Date().toISOString(),
-		level,
-		event,
-		...(redact(fields) as Record<string, unknown>)
-	});
-	if (level === 'error') console.error(line);
-	else if (level === 'warn') console.warn(line);
-	else console.log(line);
+	ensureInitialized();
+	const safe = redact(fields) as Record<string, unknown>;
+	try {
+		const logger = createLogger({ event, ...safe });
+		logger.setLevel(level);
+		logger.emit();
+	} catch {
+		const line = JSON.stringify({ timestamp: new Date().toISOString(), level, event, ...safe });
+		if (level === 'error') console.error(line);
+		else if (level === 'warn') console.warn(line);
+		else console.log(line);
+	}
 }
 
 /** Accept a caller request id only if it is short and boring; else mint one. */

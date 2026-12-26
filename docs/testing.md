@@ -66,3 +66,31 @@ needed. Telemetry is disabled in the scripts
 - A new product rule gets an acceptance test, not only a docs line.
 - Concurrency: simultaneous-request tests are a release gate
   (see AGENTS.md) — exactly one winner, numbers reported.
+
+## MSW, visual regression, failure evidence, RTL gate (2026-12-26)
+
+| Layer                | Command                                                                                            | What it proves                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MSW network boundary | `pnpm run test` (`tests/msw.test.ts`)                                                              | Real typed oRPC client + real fetch against MSW handlers (`tests/mocks/handlers.ts`, oRPC `{json}` wire shape): happy health/items, per-test 500 override + `resetHandlers`, `onUnhandledRequest: 'error'` fails unmocked requests. Same handlers run in Storybook via a preview loader (`msw/browser`, worker in `.storybook/public/`, never shipped to production); per-story override via `parameters.msw.handlers`. msw is pinned to v2: v3.0.13 hung on matched requests in Node here, and msw-storybook-addon peers lag — hence the hand-rolled loader, no addon. |
+| Visual regression    | `pnpm run test:visual` / `test:visual:update`                                                      | `e2e/visual.spec.ts` `toHaveScreenshot` on stable public pages (landing 360/1280 light, 360 dark, login 360 light; RTL, fonts awaited, reduced motion, animations disabled, caret hidden, `maxDiffPixelRatio: 0.01`). Baselines in `e2e/visual.spec.ts-snapshots/`. **Baselines are binary PNGs — a text-only GitHub connector cannot push them**; generate locally and push with real git, or regenerate in CI and commit from there.                                                                                                                                  |
+| Failure evidence     | any e2e run, then `pnpm run e2e:dossier`                                                           | Playwright keeps trace/screenshot/video `retain-on-failure`, reporters list+html+`test-results/results.json`; `scripts/failure-dossier.mjs` summarizes failures (test, project, error, attachment paths) into `test-results/failure-dossier.md` for the agent.                                                                                                                                                                                                                                                                                                          |
+| RTL gate (strict)    | `pnpm run test` (`tests/rtl-components.test.ts`) + `pnpm run storybook:build && pnpm run test:rtl` | Every one of the 67 UI components has an Arabic story (preview pins `lang=ar dir=rtl`), no physical-direction classes (`ml-/mr-/pl-/pr-/text-left/right`), directional icons flip via `cn-rtl-flip`; runtime check renders every story at 360px asserting RTL, no horizontal overflow, no page errors. A component that fails does not enter the template.                                                                                                                                                                                                              |
+| Observability        | `tests/observability.test.ts`                                                                      | evlog wide events + Axiom mode resolution (console degraded without keys), redaction/scrubbing, deeper health, client-error hook. See `docs/observability.md`.                                                                                                                                                                                                                                                                                                                                                                                                          |
+
+## Component library (shadcn-svelte, official list)
+
+All **66 official components** from shadcn-svelte `llms.txt` (verified
+2026-12-26) plus `responsive-image`: 62 registry items (style `nova`)
+installed by `scripts/install-shadcn-registry.mjs` (`pnpm run
+components:install`) because `shadcn-svelte add --all` prompts about
+existing files even with `-y` and hangs unattended; the script applies
+the same registry files/aliases and the Lucide icon transform the CLI
+does. Combobox, Date Picker, Data Table (TanStack), and Typography are
+docs compositions in shadcn-svelte (no registry item) — implemented once
+from registry primitives. Button/Input/Label/Select/Switch/Badge/Card/
+Skeleton/Alert/Table are project-adapted (UI SDK behaviors, tokens,
+RTL) and kept on re-install. Every component has an Arabic Storybook
+story; `docs/components-manifest.json` is the machine-readable manifest
+(`pnpm run generate:manifest`), also exposed read-only via WebMCP
+`sahlkit_list_components`. Cinder evaluation + animation rules:
+`docs/design-system.md`.

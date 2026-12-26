@@ -1,0 +1,961 @@
+{
+	"generatedFrom": "src/lib/components/ui",
+	"style": "nova",
+	"count": 67,
+	"components": [
+		{
+			"name": "accordion",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/Accordion",
+			"rtlStory": true,
+			"files": [
+				"accordion-content.svelte",
+				"accordion-item.svelte",
+				"accordion-trigger.svelte",
+				"accordion.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "alert",
+			"category": "feedback",
+			"source": "shadcn-adapted",
+			"story": "UI/Alert",
+			"rtlStory": true,
+			"files": ["alert.svelte", "index.ts"]
+		},
+		{
+			"name": "alert-dialog",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/AlertDialog",
+			"rtlStory": true,
+			"files": [
+				"alert-dialog-action.svelte",
+				"alert-dialog-cancel.svelte",
+				"alert-dialog-content.svelte",
+				"alert-dialog-description.svelte",
+				"alert-dialog-footer.svelte",
+				"alert-dialog-header.svelte",
+				"alert-dialog-media.svelte",
+				"alert-dialog-overlay.svelte",
+				"alert-dialog-portal.svelte",
+				"alert-dialog-title.svelte",
+				"alert-dialog-trigger.svelte",
+				"alert-dialog.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "aspect-ratio",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/AspectRatio",
+			"rtlStory": true,
+			"files": ["aspect-ratio.svelte", "index.ts"]
+		},
+		{
+			"name": "attachment",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Attachment",
+			"rtlStory": true,
+			"files": [
+				"attachment-action.svelte",
+				"attachment-actions.svelte",
+				"attachment-content.svelte",
+				"attachment-description.svelte",
+				"attachment-group.svelte",
+				"attachment-media.svelte",
+				"attachment-title.svelte",
+				"attachment-trigger.svelte",
+				"attachment.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "avatar",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Avatar",
+			"rtlStory": true,
+			"files": [
+				"avatar-badge.svelte",
+				"avatar-fallback.svelte",
+				"avatar-group-count.svelte",
+				"avatar-group.svelte",
+				"avatar-image.svelte",
+				"avatar.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "badge",
+			"category": "feedback",
+			"source": "shadcn-adapted",
+			"story": "UI/Badge",
+			"rtlStory": true,
+			"files": ["badge.svelte", "index.ts"]
+		},
+		{
+			"name": "breadcrumb",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/Breadcrumb",
+			"rtlStory": true,
+			"files": [
+				"breadcrumb-ellipsis.svelte",
+				"breadcrumb-item.svelte",
+				"breadcrumb-link.svelte",
+				"breadcrumb-list.svelte",
+				"breadcrumb-page.svelte",
+				"breadcrumb-separator.svelte",
+				"breadcrumb.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "bubble",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Bubble",
+			"rtlStory": true,
+			"files": [
+				"bubble-content.svelte",
+				"bubble-group.svelte",
+				"bubble-reactions.svelte",
+				"bubble.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "button",
+			"category": "form",
+			"source": "shadcn-adapted",
+			"story": "UI/Button",
+			"rtlStory": true,
+			"files": ["button-variants.ts", "button.svelte", "index.ts"]
+		},
+		{
+			"name": "button-group",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/ButtonGroup",
+			"rtlStory": true,
+			"files": [
+				"button-group-separator.svelte",
+				"button-group-text.svelte",
+				"button-group.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "calendar",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/Calendar",
+			"rtlStory": true,
+			"files": [
+				"calendar-caption.svelte",
+				"calendar-cell.svelte",
+				"calendar-day.svelte",
+				"calendar-grid-body.svelte",
+				"calendar-grid-head.svelte",
+				"calendar-grid-row.svelte",
+				"calendar-grid.svelte",
+				"calendar-head-cell.svelte",
+				"calendar-header.svelte",
+				"calendar-heading.svelte",
+				"calendar-month-select.svelte",
+				"calendar-month.svelte",
+				"calendar-months.svelte",
+				"calendar-nav.svelte",
+				"calendar-next-button.svelte",
+				"calendar-prev-button.svelte",
+				"calendar-year-select.svelte",
+				"calendar.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "card",
+			"category": "display",
+			"source": "shadcn-adapted",
+			"story": "UI/Card",
+			"rtlStory": true,
+			"files": ["card.svelte", "index.ts"]
+		},
+		{
+			"name": "carousel",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Carousel",
+			"rtlStory": true,
+			"files": [
+				"carousel-content.svelte",
+				"carousel-item.svelte",
+				"carousel-next.svelte",
+				"carousel-previous.svelte",
+				"carousel.svelte",
+				"context.ts",
+				"index.ts"
+			]
+		},
+		{
+			"name": "chart",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Chart",
+			"rtlStory": true,
+			"files": [
+				"chart-container.svelte",
+				"chart-style.svelte",
+				"chart-tooltip.svelte",
+				"chart-utils.ts",
+				"index.ts"
+			]
+		},
+		{
+			"name": "checkbox",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/Checkbox",
+			"rtlStory": true,
+			"files": ["checkbox.svelte", "index.ts"]
+		},
+		{
+			"name": "code-block",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/CodeBlock",
+			"rtlStory": true,
+			"files": [
+				"code-block-actions.svelte",
+				"code-block-content.svelte",
+				"code-block-copy-button.svelte",
+				"code-block-footer.svelte",
+				"code-block-header.svelte",
+				"code-block-line.svelte",
+				"code-block-title.svelte",
+				"code-block.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "collapsible",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/Collapsible",
+			"rtlStory": true,
+			"files": [
+				"collapsible-content.svelte",
+				"collapsible-trigger.svelte",
+				"collapsible.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "combobox",
+			"category": "form",
+			"source": "composition",
+			"story": "UI/Combobox",
+			"rtlStory": true,
+			"files": ["combobox.svelte", "index.ts"]
+		},
+		{
+			"name": "command",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/Command",
+			"rtlStory": true,
+			"files": [
+				"command-dialog.svelte",
+				"command-empty.svelte",
+				"command-group.svelte",
+				"command-input.svelte",
+				"command-item.svelte",
+				"command-link-item.svelte",
+				"command-list.svelte",
+				"command-loading.svelte",
+				"command-separator.svelte",
+				"command-shortcut.svelte",
+				"command.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "context-menu",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/ContextMenu",
+			"rtlStory": true,
+			"files": [
+				"context-menu-checkbox-item.svelte",
+				"context-menu-content.svelte",
+				"context-menu-group-heading.svelte",
+				"context-menu-group.svelte",
+				"context-menu-item.svelte",
+				"context-menu-label.svelte",
+				"context-menu-portal.svelte",
+				"context-menu-radio-group.svelte",
+				"context-menu-radio-item.svelte",
+				"context-menu-separator.svelte",
+				"context-menu-shortcut.svelte",
+				"context-menu-sub-content.svelte",
+				"context-menu-sub-trigger.svelte",
+				"context-menu-sub.svelte",
+				"context-menu-trigger.svelte",
+				"context-menu.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "data-table",
+			"category": "display",
+			"source": "composition",
+			"story": "UI/DataTable",
+			"rtlStory": true,
+			"files": ["data-table-demo.svelte", "data-table.svelte", "index.ts"]
+		},
+		{
+			"name": "date-picker",
+			"category": "form",
+			"source": "composition",
+			"story": "UI/DatePicker",
+			"rtlStory": true,
+			"files": ["date-picker.svelte", "index.ts"]
+		},
+		{
+			"name": "dialog",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/Dialog",
+			"rtlStory": true,
+			"files": [
+				"dialog-close.svelte",
+				"dialog-content.svelte",
+				"dialog-description.svelte",
+				"dialog-footer.svelte",
+				"dialog-header.svelte",
+				"dialog-overlay.svelte",
+				"dialog-portal.svelte",
+				"dialog-title.svelte",
+				"dialog-trigger.svelte",
+				"dialog.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "drawer",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/Drawer",
+			"rtlStory": true,
+			"files": [
+				"drawer-close.svelte",
+				"drawer-content.svelte",
+				"drawer-description.svelte",
+				"drawer-footer.svelte",
+				"drawer-header.svelte",
+				"drawer-nested.svelte",
+				"drawer-overlay.svelte",
+				"drawer-portal.svelte",
+				"drawer-title.svelte",
+				"drawer-trigger.svelte",
+				"drawer.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "dropdown-menu",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/DropdownMenu",
+			"rtlStory": true,
+			"files": [
+				"dropdown-menu-checkbox-group.svelte",
+				"dropdown-menu-checkbox-item.svelte",
+				"dropdown-menu-content.svelte",
+				"dropdown-menu-group-heading.svelte",
+				"dropdown-menu-group.svelte",
+				"dropdown-menu-item.svelte",
+				"dropdown-menu-label.svelte",
+				"dropdown-menu-portal.svelte",
+				"dropdown-menu-radio-group.svelte",
+				"dropdown-menu-radio-item.svelte",
+				"dropdown-menu-separator.svelte",
+				"dropdown-menu-shortcut.svelte",
+				"dropdown-menu-sub-content.svelte",
+				"dropdown-menu-sub-trigger.svelte",
+				"dropdown-menu-sub.svelte",
+				"dropdown-menu-trigger.svelte",
+				"dropdown-menu.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "empty",
+			"category": "feedback",
+			"source": "shadcn-registry",
+			"story": "UI/Empty",
+			"rtlStory": true,
+			"files": [
+				"empty-content.svelte",
+				"empty-description.svelte",
+				"empty-header.svelte",
+				"empty-media.svelte",
+				"empty-title.svelte",
+				"empty.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "field",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/Field",
+			"rtlStory": true,
+			"files": [
+				"field-content.svelte",
+				"field-description.svelte",
+				"field-error.svelte",
+				"field-group.svelte",
+				"field-label.svelte",
+				"field-legend.svelte",
+				"field-separator.svelte",
+				"field-set.svelte",
+				"field-title.svelte",
+				"field.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "hover-card",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/HoverCard",
+			"rtlStory": true,
+			"files": [
+				"hover-card-content.svelte",
+				"hover-card-portal.svelte",
+				"hover-card-trigger.svelte",
+				"hover-card.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "input",
+			"category": "form",
+			"source": "shadcn-adapted",
+			"story": "UI/Input",
+			"rtlStory": true,
+			"files": ["index.ts", "input.svelte"]
+		},
+		{
+			"name": "input-group",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/InputGroup",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"input-group-addon.svelte",
+				"input-group-button.svelte",
+				"input-group-input.svelte",
+				"input-group-text.svelte",
+				"input-group-textarea.svelte",
+				"input-group.svelte"
+			]
+		},
+		{
+			"name": "input-otp",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/InputOTP",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"input-otp-demo.svelte",
+				"input-otp-group.svelte",
+				"input-otp-separator.svelte",
+				"input-otp-slot.svelte",
+				"input-otp.svelte"
+			]
+		},
+		{
+			"name": "item",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Item",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"item-actions.svelte",
+				"item-content.svelte",
+				"item-description.svelte",
+				"item-footer.svelte",
+				"item-group.svelte",
+				"item-header.svelte",
+				"item-media.svelte",
+				"item-separator.svelte",
+				"item-title.svelte",
+				"item.svelte"
+			]
+		},
+		{
+			"name": "kbd",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Kbd",
+			"rtlStory": true,
+			"files": ["index.ts", "kbd-group.svelte", "kbd.svelte"]
+		},
+		{
+			"name": "label",
+			"category": "form",
+			"source": "shadcn-adapted",
+			"story": "UI/Label",
+			"rtlStory": true,
+			"files": ["index.ts", "label.svelte"]
+		},
+		{
+			"name": "marker",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Marker",
+			"rtlStory": true,
+			"files": ["index.ts", "marker-content.svelte", "marker-icon.svelte", "marker.svelte"]
+		},
+		{
+			"name": "menubar",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/Menubar",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"menubar-checkbox-item.svelte",
+				"menubar-content.svelte",
+				"menubar-group-heading.svelte",
+				"menubar-group.svelte",
+				"menubar-item.svelte",
+				"menubar-label.svelte",
+				"menubar-menu.svelte",
+				"menubar-portal.svelte",
+				"menubar-radio-group.svelte",
+				"menubar-radio-item.svelte",
+				"menubar-separator.svelte",
+				"menubar-shortcut.svelte",
+				"menubar-sub-content.svelte",
+				"menubar-sub-trigger.svelte",
+				"menubar-sub.svelte",
+				"menubar-trigger.svelte",
+				"menubar.svelte"
+			]
+		},
+		{
+			"name": "message",
+			"category": "display",
+			"source": "shadcn-registry",
+			"story": "UI/Message",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"message-avatar.svelte",
+				"message-content.svelte",
+				"message-footer.svelte",
+				"message-group.svelte",
+				"message-header.svelte",
+				"message.svelte"
+			]
+		},
+		{
+			"name": "message-scroller",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/MessageScroller",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"message-scroller-button.svelte",
+				"message-scroller-content.svelte",
+				"message-scroller-item.svelte",
+				"message-scroller-provider.svelte",
+				"message-scroller-viewport.svelte",
+				"message-scroller.svelte"
+			]
+		},
+		{
+			"name": "native-select",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/NativeSelect",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"native-select-opt-group.svelte",
+				"native-select-option.svelte",
+				"native-select.svelte"
+			]
+		},
+		{
+			"name": "navigation-menu",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/NavigationMenu",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"navigation-menu-content.svelte",
+				"navigation-menu-indicator.svelte",
+				"navigation-menu-item.svelte",
+				"navigation-menu-link.svelte",
+				"navigation-menu-list.svelte",
+				"navigation-menu-trigger.svelte",
+				"navigation-menu-viewport.svelte",
+				"navigation-menu.svelte"
+			]
+		},
+		{
+			"name": "pagination",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/Pagination",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"pagination-content.svelte",
+				"pagination-demo.svelte",
+				"pagination-ellipsis.svelte",
+				"pagination-item.svelte",
+				"pagination-link.svelte",
+				"pagination-next-button.svelte",
+				"pagination-next.svelte",
+				"pagination-prev-button.svelte",
+				"pagination-previous.svelte",
+				"pagination.svelte"
+			]
+		},
+		{
+			"name": "popover",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/Popover",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"popover-close.svelte",
+				"popover-content.svelte",
+				"popover-description.svelte",
+				"popover-header.svelte",
+				"popover-portal.svelte",
+				"popover-title.svelte",
+				"popover-trigger.svelte",
+				"popover.svelte"
+			]
+		},
+		{
+			"name": "progress",
+			"category": "feedback",
+			"source": "shadcn-registry",
+			"story": "UI/Progress",
+			"rtlStory": true,
+			"files": ["index.ts", "progress.svelte"]
+		},
+		{
+			"name": "questionnaire",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/Questionnaire",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"questionnaire-actions.svelte",
+				"questionnaire-choice-description.svelte",
+				"questionnaire-choice.svelte",
+				"questionnaire-choices.svelte",
+				"questionnaire-description.svelte",
+				"questionnaire-error.svelte",
+				"questionnaire-input.svelte",
+				"questionnaire-item.svelte",
+				"questionnaire-next.svelte",
+				"questionnaire-previous.svelte",
+				"questionnaire-progress.svelte",
+				"questionnaire-skip.svelte",
+				"questionnaire-submit.svelte",
+				"questionnaire-title.svelte",
+				"questionnaire.svelte"
+			]
+		},
+		{
+			"name": "radio-group",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/RadioGroup",
+			"rtlStory": true,
+			"files": ["index.ts", "radio-group-item.svelte", "radio-group.svelte"]
+		},
+		{
+			"name": "range-calendar",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/RangeCalendar",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"range-calendar-caption.svelte",
+				"range-calendar-cell.svelte",
+				"range-calendar-day.svelte",
+				"range-calendar-grid-body.svelte",
+				"range-calendar-grid-head.svelte",
+				"range-calendar-grid-row.svelte",
+				"range-calendar-grid.svelte",
+				"range-calendar-head-cell.svelte",
+				"range-calendar-header.svelte",
+				"range-calendar-heading.svelte",
+				"range-calendar-month-select.svelte",
+				"range-calendar-month.svelte",
+				"range-calendar-months.svelte",
+				"range-calendar-nav.svelte",
+				"range-calendar-next-button.svelte",
+				"range-calendar-prev-button.svelte",
+				"range-calendar-year-select.svelte",
+				"range-calendar.svelte"
+			]
+		},
+		{
+			"name": "resizable",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/Resizable",
+			"rtlStory": true,
+			"files": ["index.ts", "resizable-handle.svelte", "resizable-pane-group.svelte"]
+		},
+		{
+			"name": "responsive-image",
+			"category": "display",
+			"source": "composition",
+			"story": "UI/ResponsiveImage",
+			"rtlStory": true,
+			"files": ["index.ts", "responsive-image.svelte", "types.ts"]
+		},
+		{
+			"name": "scroll-area",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/ScrollArea",
+			"rtlStory": true,
+			"files": ["index.ts", "scroll-area-scrollbar.svelte", "scroll-area.svelte"]
+		},
+		{
+			"name": "select",
+			"category": "form",
+			"source": "shadcn-adapted",
+			"story": "UI/Select",
+			"rtlStory": true,
+			"files": ["index.ts", "select.svelte"]
+		},
+		{
+			"name": "separator",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/Separator",
+			"rtlStory": true,
+			"files": ["index.ts", "separator.svelte"]
+		},
+		{
+			"name": "sheet",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/Sheet",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"sheet-close.svelte",
+				"sheet-content.svelte",
+				"sheet-description.svelte",
+				"sheet-footer.svelte",
+				"sheet-header.svelte",
+				"sheet-overlay.svelte",
+				"sheet-portal.svelte",
+				"sheet-title.svelte",
+				"sheet-trigger.svelte",
+				"sheet.svelte"
+			]
+		},
+		{
+			"name": "sidebar",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/Sidebar",
+			"rtlStory": true,
+			"files": [
+				"constants.ts",
+				"context.svelte.ts",
+				"index.ts",
+				"sidebar-content.svelte",
+				"sidebar-footer.svelte",
+				"sidebar-group-action.svelte",
+				"sidebar-group-content.svelte",
+				"sidebar-group-label.svelte",
+				"sidebar-group.svelte",
+				"sidebar-header.svelte",
+				"sidebar-input.svelte",
+				"sidebar-inset.svelte",
+				"sidebar-menu-action.svelte",
+				"sidebar-menu-badge.svelte",
+				"sidebar-menu-button.svelte",
+				"sidebar-menu-item.svelte",
+				"sidebar-menu-skeleton.svelte",
+				"sidebar-menu-sub-button.svelte",
+				"sidebar-menu-sub-item.svelte",
+				"sidebar-menu-sub.svelte",
+				"sidebar-menu.svelte",
+				"sidebar-provider.svelte",
+				"sidebar-rail.svelte",
+				"sidebar-separator.svelte",
+				"sidebar-trigger.svelte",
+				"sidebar.svelte"
+			]
+		},
+		{
+			"name": "skeleton",
+			"category": "feedback",
+			"source": "shadcn-adapted",
+			"story": "UI/Skeleton",
+			"rtlStory": true,
+			"files": ["index.ts", "skeleton.svelte"]
+		},
+		{
+			"name": "slider",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/Slider",
+			"rtlStory": true,
+			"files": ["index.ts", "slider.svelte"]
+		},
+		{
+			"name": "sonner",
+			"category": "feedback",
+			"source": "shadcn-registry",
+			"story": "UI/Sonner",
+			"rtlStory": true,
+			"files": ["index.ts", "sonner-demo.svelte", "sonner.svelte"]
+		},
+		{
+			"name": "spinner",
+			"category": "feedback",
+			"source": "shadcn-registry",
+			"story": "UI/Spinner",
+			"rtlStory": true,
+			"files": ["index.ts", "spinner.svelte"]
+		},
+		{
+			"name": "switch",
+			"category": "form",
+			"source": "shadcn-adapted",
+			"story": "UI/Switch",
+			"rtlStory": true,
+			"files": ["index.ts", "switch.svelte"]
+		},
+		{
+			"name": "table",
+			"category": "display",
+			"source": "shadcn-adapted",
+			"story": "UI/Table",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"table-body.svelte",
+				"table-caption.svelte",
+				"table-cell.svelte",
+				"table-footer.svelte",
+				"table-head.svelte",
+				"table-header.svelte",
+				"table-msw-demo.svelte",
+				"table-row.svelte",
+				"table.svelte"
+			]
+		},
+		{
+			"name": "tabs",
+			"category": "layout",
+			"source": "shadcn-registry",
+			"story": "UI/Tabs",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"tabs-content.svelte",
+				"tabs-list.svelte",
+				"tabs-trigger.svelte",
+				"tabs.svelte"
+			]
+		},
+		{
+			"name": "textarea",
+			"category": "form",
+			"source": "shadcn-registry",
+			"story": "UI/Textarea",
+			"rtlStory": true,
+			"files": ["index.ts", "textarea.svelte"]
+		},
+		{
+			"name": "toggle",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/Toggle",
+			"rtlStory": true,
+			"files": ["index.ts", "toggle.svelte"]
+		},
+		{
+			"name": "toggle-group",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/ToggleGroup",
+			"rtlStory": true,
+			"files": ["index.ts", "toggle-group-item.svelte", "toggle-group.svelte"]
+		},
+		{
+			"name": "tooltip",
+			"category": "overlay",
+			"source": "shadcn-registry",
+			"story": "UI/Tooltip",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"tooltip-content.svelte",
+				"tooltip-portal.svelte",
+				"tooltip-provider.svelte",
+				"tooltip-trigger.svelte",
+				"tooltip.svelte"
+			]
+		},
+		{
+			"name": "trace",
+			"category": "misc",
+			"source": "shadcn-registry",
+			"story": "UI/Trace",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"trace-collapsible-content.svelte",
+				"trace-collapsible-trigger.svelte",
+				"trace-collapsible.svelte",
+				"trace-description.svelte",
+				"trace-icon.svelte",
+				"trace-line.svelte",
+				"trace-title.svelte",
+				"trace.svelte"
+			]
+		},
+		{
+			"name": "typography",
+			"category": "display",
+			"source": "composition",
+			"story": "UI/Typography",
+			"rtlStory": true,
+			"files": ["index.ts", "typography.svelte"]
+		}
+	]
+}
