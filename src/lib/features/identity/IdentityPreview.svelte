@@ -152,7 +152,7 @@
 		</div>
 		<label class="flex items-center justify-between gap-3 text-sm">
 			الوضع الداكن
-			<Switch bind:checked={dark} />
+			<Switch bind:checked={dark} label="الوضع الداكن" />
 		</label>
 		<div class="space-y-2 border-t border-border pt-4">
 			<code dir="ltr" class="block rounded-md bg-muted p-3 text-start text-xs break-all">{command}</code>
@@ -197,7 +197,7 @@
 			</div>
 			<label class="flex items-center justify-between gap-3 text-sm">
 				تفعيل الإشعارات
-				<Switch checked />
+				<Switch checked label="تفعيل الإشعارات" />
 			</label>
 		</Card>
 
