@@ -18,31 +18,43 @@ jobs:
     name: Check, test, build, gitleaks, e2e
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      BETTER_AUTH_SECRET: ci-throwaway
+      BETTER_AUTH_URL: http://localhost:4173
+      DATABASE_URL: file:local.db
+      SEED_DEMO: "false"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
-          node-version: 22
+          node-version: "24"
+          cache: true
 
-      - name: Enable pnpm via Corepack
-        run: corepack enable
+      - name: Generate i18n
+        run: pnpm run generate:i18n
 
-      - name: Install dependencies (frozen lockfile)
-        run: pnpm install --frozen-lockfile
+      - name: Vite+ check
+        run: vp check
 
       - name: Check
         run: pnpm run check
+
+      - name: Check architecture
+        run: pnpm run check:arch
 
       - name: Test
         run: pnpm test
 
       - name: Build
         run: pnpm run build
+
+      - name: Check assets
+        run: pnpm run check:assets
 
       - name: Gitleaks
         uses: gitleaks/gitleaks-action@v2
