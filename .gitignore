@@ -24,3 +24,4 @@ coverage
 .vite
 project.inlang/cache
 *.log
+storybook-static

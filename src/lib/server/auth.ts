@@ -120,8 +120,7 @@ function createAuth(db: Db) {
 	});
 }
 
-export function getAuth() {
-	const db = getDb();
+export function getAuth(db: Db = getDb()) {
 	const key = db as unknown as object;
 	let auth = cache.get(key);
 	if (!auth) {

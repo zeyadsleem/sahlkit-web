@@ -25,7 +25,13 @@
 		"check:arch": "node scripts/arch-check.mjs",
 		"check:assets": "node scripts/check-assets.mjs",
 		"generate:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie baseLocale",
-		"generate:fixture": "node scripts/generate-test-fixture.mjs"
+		"generate:fixture": "node scripts/generate-test-fixture.mjs",
+		"test:integration": "vp test run tests/integration",
+		"test:contract": "vp test run tests/contract",
+		"test:acceptance": "vp test run tests/acceptance",
+		"test:e2e:screens": "playwright test --project=desktop-1280",
+		"storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook dev -p 6006",
+		"storybook:build": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build -o storybook-static"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",
@@ -69,6 +75,7 @@
 		"@commitlint/cli": "^21.0.0",
 		"@commitlint/config-conventional": "^21.0.0",
 		"@playwright/test": "^1.66.1",
+		"@storybook/sveltekit": "11.1.0",
 		"@sveltejs/adapter-cloudflare": "^10.0.1",
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
@@ -77,6 +84,7 @@
 		"cf": "^1.2.0",
 		"drizzle-kit": "^0.31.11",
 		"lefthook": "^2.3.3",
+		"storybook": "11.1.0",
 		"svelte": "^5.62.0",
 		"svelte-check": "^4.8.1",
 		"tailwindcss": "^4.3.5",

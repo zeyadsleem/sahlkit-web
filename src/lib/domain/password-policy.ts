@@ -64,7 +64,10 @@ export function validatePassword(
 			issues.push('equals_email');
 	}
 	if (ctx.name && ctx.name.trim().length >= 3 && p === norm(ctx.name)) issues.push('equals_name');
-	if (COMMON.has(password.toLowerCase()) || COMMON.has(p)) issues.push('common');
+	// Common base + trailing digits is still common (password1234, admin2024…).
+	const base = p.replace(/\d+$/, '');
+	if (COMMON.has(password.toLowerCase()) || COMMON.has(p) || COMMON.has(base))
+		issues.push('common');
 	if (/^(.)\1+$/.test(password)) issues.push('repeated');
 	return issues;
 }

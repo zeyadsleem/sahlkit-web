@@ -7,13 +7,14 @@ import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { z } from 'zod';
 import { RPCHandler } from '@orpc/server/fetch';
-import { getDb } from '../db';
+import { getDb, type Db } from '../db';
+import type { Auth } from '../auth';
 import { rpcRouter } from './router';
 
 const rpcHandler = new RPCHandler(rpcRouter);
 
-export function createApi() {
-	const db = getDb();
+export function createApi(deps: { db?: Db; auth?: Auth } = {}) {
+	const db = deps.db ?? getDb();
 	return new Hono()
 		.basePath('/api')
 		.use('*', async (c, next) => {
@@ -36,6 +37,7 @@ export function createApi() {
 				prefix: '/api/rpc',
 				context: {
 					db,
+					auth: deps.auth,
 					headers: c.req.raw.headers,
 					requestId: c.req.header('x-request-id') ?? ''
 				}

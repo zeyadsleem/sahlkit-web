@@ -3,7 +3,7 @@ import { implement, ORPCError } from '@orpc/server';
 import { Cause, Effect, Exit } from 'effect';
 import { contract } from '../../shared/contract';
 import type { Db } from '../db';
-import { getAuth } from '../auth';
+import { getAuth, type Auth } from '../auth';
 import { getEnv, parsedEnv } from '../env';
 import {
 	resolveTenant,
@@ -66,11 +66,13 @@ export interface RpcContext {
 	db: Db;
 	headers: Headers;
 	requestId: string;
+	/** Injectable for integration tests (in-memory DB); defaults to getAuth(db). */
+	auth?: Auth;
 }
 const os = implement(contract).$context<RpcContext>();
 
 async function requireUser(ctx: RpcContext) {
-	const session = await getAuth().api.getSession({ headers: ctx.headers });
+	const session = await (ctx.auth ?? getAuth(ctx.db)).api.getSession({ headers: ctx.headers });
 	if (!session) throw new ORPCError('UNAUTHORIZED', { message: 'unauthorized' });
 	return session.user;
 }
@@ -102,6 +104,15 @@ async function guard<T>(effect: Effect.Effect<T, ServiceFailure>): Promise<T> {
 	return mapError(Cause.squash(exit.cause));
 }
 
+/** requirePermission throws ServiceError; map it like guard() does (403, not 500). */
+function permit(tenant: Tenant, permission: Parameters<typeof requirePermission>[1]) {
+	try {
+		requirePermission(tenant, permission);
+	} catch (err) {
+		mapError(err);
+	}
+}
+
 export const rpcRouter = os.router({
 	health: os.health.handler(() => ({
 		ok: true,
@@ -109,7 +120,9 @@ export const rpcRouter = os.router({
 		time: new Date().toISOString()
 	})),
 	me: os.me.handler(async ({ context }) => {
-		const session = await getAuth().api.getSession({ headers: context.headers });
+		const session = await (context.auth ?? getAuth(context.db)).api.getSession({
+			headers: context.headers
+		});
 		if (!session) return { tenant: null, email: null };
 		const tenant = await resolveTenant(context.db, session.user.id);
 		return { tenant, email: session.user.email };
@@ -304,7 +317,7 @@ export const rpcRouter = os.router({
 		}),
 		drainOutbox: os.admin.drainOutbox.handler(async ({ context }) => {
 			const tenant = await requireTenant(context);
-			requirePermission(tenant, 'admin:read');
+			permit(tenant, 'admin:read');
 			return guard(drainOutbox(context.db, getEnv()));
 		})
 	},
@@ -317,13 +330,13 @@ export const rpcRouter = os.router({
 	billing: {
 		status: os.billing.status.handler(async ({ context }) => {
 			const tenant = await requireTenant(context);
-			requirePermission(tenant, 'billing:read');
+			permit(tenant, 'billing:read');
 			const mode = parsedEnv().PAYMENT_MODE;
 			return { mode, configured: mode !== 'none' };
 		}),
 		checkout: os.billing.checkout.handler(async ({ input, context }) => {
 			const tenant = await requireTenant(context);
-			requirePermission(tenant, 'billing:write');
+			permit(tenant, 'billing:write');
 			const adapter = createPaymentAdapter(getEnv());
 			return adapter.checkout({
 				organizationId: tenant.organizationId,

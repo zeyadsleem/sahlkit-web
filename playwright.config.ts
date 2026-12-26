@@ -5,8 +5,23 @@ export default defineConfig({
 	workers: 1, // shared local SQLite + signup rate limit
 	use: { baseURL: 'http://localhost:4173' },
 	projects: [
-		{ name: 'mobile-360', use: { ...devices['Pixel 5'], viewport: { width: 360, height: 740 } } },
-		{ name: 'mobile-320', use: { ...devices['Pixel 5'], viewport: { width: 320, height: 640 } } }
+		{
+			name: 'mobile-360',
+			testIgnore: /screens\.spec\.ts/,
+			use: { ...devices['Pixel 5'], viewport: { width: 360, height: 740 } }
+		},
+		{
+			name: 'mobile-320',
+			testIgnore: /screens\.spec\.ts/,
+			use: { ...devices['Pixel 5'], viewport: { width: 320, height: 640 } }
+		},
+		{
+			// Screen matrix (320/360/1280 × RTL/LTR × light/dark × axe) drives
+			// its own viewports from e2e/screens.spec.ts.
+			name: 'desktop-1280',
+			testMatch: /screens\.spec\.ts/,
+			use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }
+		}
 	],
 	webServer: {
 		command: './node_modules/.bin/vp preview --port 4173',
