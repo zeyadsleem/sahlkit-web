@@ -17,14 +17,15 @@
 		"dev": "vp dev",
 		"format": "vp fmt",
 		"lint": "vp lint",
-		"prepare": "pnpm run generate:i18n && svelte-kit sync && (lefthook install || true)",
+		"prepare": "pnpm run generate:i18n && pnpm run generate:fixture && svelte-kit sync && (lefthook install || true)",
 		"preview": "vp preview",
-		"test": "vp test run",
+		"test": "pnpm run generate:fixture && vp test run",
 		"test:e2e": "rm -rf .cloudflare/state && playwright test",
 		"deploy:alchemy": "ALCHEMY_DEPLOY=1 alchemy deploy --stage prod --yes",
 		"check:arch": "node scripts/arch-check.mjs",
 		"check:assets": "node scripts/check-assets.mjs",
-		"generate:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie baseLocale"
+		"generate:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie baseLocale",
+		"generate:fixture": "node scripts/generate-test-fixture.mjs"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",
