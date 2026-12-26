@@ -16,11 +16,18 @@ export default defineConfig({
 		semi: true,
 		trailingComma: 'none',
 		printWidth: 100,
-		ignorePatterns: ['migrations/**', 'pnpm-lock.yaml', '.svelte-kit/**', 'src/lib/paraglide/**']
+		ignorePatterns: [
+			'migrations/**',
+			'pnpm-lock.yaml',
+			'.svelte-kit/**',
+			'src/lib/paraglide/**',
+			'storybook-static/**'
+		]
 	},
 	lint: {
 		jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
 		rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
+		ignorePatterns: ['storybook-static/**', '.svelte-kit/**', 'src/lib/paraglide/**'],
 		options: { typeAware: true, typeCheck: true }
 	},
 	plugins: lazyPlugins(() => [
@@ -52,7 +59,9 @@ export default defineConfig({
 		}),
 		sveltekit({
 			adapter: process.env.ALCHEMY_DEPLOY ? undefined : adapter(),
-			preprocess: vitePreprocess()
+			preprocess: vitePreprocess(),
+			// SvelteKit 3 removed $lib; shadcn-svelte registry code imports it.
+			alias: { $lib: 'src/lib' }
 		})
 	]),
 	server: { port: 5173, host: true },

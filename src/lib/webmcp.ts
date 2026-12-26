@@ -116,6 +116,22 @@ export function registerWebMcpTools() {
 			}
 		},
 		{
+			name: 'sahlkit_list_components',
+			description:
+				'List the template UI components (name/category/story) from the machine-readable manifest — read-only',
+			inputSchema: {
+				type: 'object',
+				properties: { category: { type: 'string', maxLength: 40 } }
+			},
+			execute: async ({ category }) => {
+				const { componentManifest } = await import('./components/ui/manifest.ts');
+				const list = category
+					? componentManifest.filter((c) => c.category === category)
+					: componentManifest;
+				return { ok: true, count: list.length, components: list };
+			}
+		},
+		{
 			name: 'sahlkit_list_example_products',
 			description: 'List store example variants (250/500/1000g) for the signed-in org — read-only',
 			inputSchema: {

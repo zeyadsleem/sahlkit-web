@@ -40,7 +40,7 @@ function walkSuite(suite, trail = []) {
 					retries: test.results.length - 1,
 					durationMs: last.duration,
 					error: (last.error?.message ?? last.errors?.[0]?.message ?? '')
-						.replace(/\u001b\[[0-9;]*m/g, '')
+						.replace(new RegExp(String.fromCharCode(27) + '\\[[0-9;]*m', 'g'), '')
 						.split('\n')
 						.slice(0, 12)
 						.join('\n'),

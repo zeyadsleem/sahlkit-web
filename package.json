@@ -31,7 +31,13 @@
 		"test:acceptance": "vp test run tests/acceptance",
 		"test:e2e:screens": "playwright test --project=desktop-1280",
 		"storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook dev -p 6006",
-		"storybook:build": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build -o storybook-static"
+		"storybook:build": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build -o storybook-static",
+		"test:visual": "playwright test --project=visual",
+		"test:visual:update": "playwright test --project=visual --update-snapshots",
+		"e2e:dossier": "node scripts/failure-dossier.mjs",
+		"generate:manifest": "node scripts/generate-component-manifest.mjs",
+		"test:rtl": "node scripts/rtl-story-check.mjs",
+		"components:install": "node scripts/install-shadcn-registry.mjs"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",

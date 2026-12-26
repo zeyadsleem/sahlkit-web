@@ -17,7 +17,7 @@
 		class?: string;
 		href?: string;
 		ref?: HTMLButtonElement | HTMLAnchorElement | null;
-		children: Snippet;
+		children?: Snippet;
 	} & HTMLButtonAttributes &
 		HTMLAnchorAttributes;
 
@@ -37,17 +37,17 @@
 </script>
 
 {#if href}
-	<UiButton bind:ref class={classes} disabled={disabled ?? undefined} onclick={onclick
+	<UiButton class={classes} disabled={disabled ?? undefined} onclick={onclick
 			? (event) =>
 					onclick(event as MouseEvent & { currentTarget: HTMLButtonElement & HTMLAnchorElement })
 			: undefined} {...rest}>
 		{#snippet render({ props })}
-			<a {...props} {href}>{@render children()}</a>
+			<a {...props} {href}>{@render children?.()}</a>
 		{/snippet}
 	</UiButton>
 {:else}
-	<UiButton bind:ref type={type ?? 'button'} class={classes} disabled={disabled ?? undefined} onclick={onclick
+	<UiButton type={type ?? 'button'} class={classes} disabled={disabled ?? undefined} onclick={onclick
 			? (event) =>
 					onclick(event as MouseEvent & { currentTarget: HTMLButtonElement & HTMLAnchorElement })
-			: undefined} {...rest}>{@render children()}</UiButton>
+			: undefined} {...rest}>{@render children?.()}</UiButton>
 {/if}

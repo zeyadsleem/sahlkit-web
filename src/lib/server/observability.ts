@@ -42,11 +42,16 @@ function redact(value: unknown, depth = 0): unknown {
 	if (typeof value === 'object') {
 		const out: Record<string, unknown> = {};
 		for (const [key, v] of Object.entries(value as Record<string, unknown>)) {
-			out[key] = SENSITIVE_KEY.test(key) ? '[redacted]' : redact(v, depth + 1);
+			out[key] =
+				key === 'request_id' && typeof v === 'string'
+					? v.slice(0, 64)
+					: SENSITIVE_KEY.test(key)
+						? '[redacted]'
+						: redact(v, depth + 1);
 		}
 		return out;
 	}
-	return String(value);
+	return typeof value === 'bigint' || typeof value === 'symbol' ? String(value) : '[value]';
 }
 
 export interface LogFields {

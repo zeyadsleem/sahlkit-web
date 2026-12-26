@@ -14,6 +14,6 @@
 		$props();
 </script>
 
-<UiLabel bind:ref for={htmlFor} class={cn('text-sm font-medium leading-none', cls)} {...rest}>
+<UiLabel for={htmlFor} class={cn('text-sm font-medium leading-none', cls)} {...rest}>
 	{@render children()}
 </UiLabel>

@@ -4,7 +4,7 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	let {
-		ref = $bindable(null),
+		ref = $bindable(null), // registry API compat; UI SDK Input exposes no element ref
 		class: cls,
 		value = $bindable(),
 		disabled,
@@ -12,10 +12,10 @@
 		required,
 		readonly,
 		...rest
-	}: { class?: string; ref?: HTMLInputElement | null } & HTMLInputAttributes = $props();
+	}: { class?: string; ref?: HTMLElement | null } & HTMLInputAttributes = $props();
 </script>
 
-<UiInput bind:ref
+<UiInput
 	disabled={disabled ?? undefined}
 	required={required ?? undefined}
 	readonly={readonly ?? undefined}
