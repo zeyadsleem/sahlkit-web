@@ -1,0 +1,46 @@
+# Design system — shadcn-svelte + UI SDK, and the Cinder evaluation
+
+## One UI library (standing rule)
+
+SahlKit has exactly one component system: **shadcn-svelte** (registry
+components in `src/lib/components/ui/`, adapted to the project tokens in
+`src/app.css`) with **UI SDK** behaviors (`@ui-sdk/svelte`) where they are
+actually used (Button, Input, Label primitives) and **Lucide** icons only.
+Bits UI appears only as shadcn-svelte's own primitive layer underneath
+registry components — never as a second, parallel component library.
+
+## Cinder (@lostgradient/cinder) — evaluated, not adopted
+
+Steve Kinney's Svelte design system Cinder (design tokens + a
+machine-readable component manifest) was evaluated and **deliberately not
+installed**: it is a second design system, which conflicts with the
+one-UI-library rule above and would split tokens/components across two
+sources of truth. What we took instead is the idea, not the library:
+
+- **Machine-readable manifest**: `scripts/generate-component-manifest.mjs`
+  scans `src/lib/components/ui/` and emits `docs/components-manifest.json`
+  (name, category, source, files, story title) plus
+  `src/lib/components/ui/manifest.ts` for code/WebMCP consumption.
+  Regenerate with `pnpm run generate:manifest` after adding a component.
+- **Safe WebMCP**: `sahlkit_list_components` (read-only) exposes the
+  manifest names/categories to agents — look, never mutate.
+- Tokens stay single-source in `src/app.css` (light/dark customized, not
+  inverted; RTL via logical properties).
+
+## Animation — native first, reduced-motion always
+
+No animation library. The template's motion stack is:
+
+| Need              | Tool                                                                                |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| Enter/exit        | `svelte/transition` (`fade`, `fly`, `slide`, `scale`)                               |
+| List reorder      | `animate:flip` (`svelte/animate`)                                                   |
+| Value animation   | `svelte/motion` `Tween` / `Spring`                                                  |
+| Utility keyframes | `tw-animate-css` (already imported in `app.css`)                                    |
+| Page/theme change | View Transitions (layout: crossfade + circular theme reveal from the toggle center) |
+
+Rules: every animation respects `prefers-reduced-motion` (media query in
+CSS, `matchMedia` check before View Transitions, `motion-reduce:` variants
+in components); durations stay fast (~200–300ms navigation); animation
+never blocks input or hides content if it fails to run. Playwright visual
+tests disable animations and emulate reduced motion for determinism.

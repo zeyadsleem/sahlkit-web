@@ -45,7 +45,13 @@ function securityHeaders(response: Response): Response {
 }
 
 /** Log server errors with path/status so Worker logs show the root cause. */
-export const handleError: HandleServerError = ({ error, event, status }) => {
+export const handleError: HandleServerError = ({ error, event, kind }) => {
+	const status =
+		kind === 'framework' || kind === 'validation'
+			? error.status
+			: kind === 'app'
+				? (error.status ?? 500)
+				: 500;
 	logEvent('error', 'server.error', {
 		request_id: event.locals.requestId,
 		route: event.route.id ?? safeRoute(event.url.pathname),
@@ -171,13 +177,21 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// /api/* already logs in the Hono middleware; log pages/auth here so
 	// every request gets exactly one structured line.
 	if (!event.url.pathname.startsWith('/api/') || event.url.pathname.startsWith('/api/auth/')) {
-		logEvent(response.status >= 500 ? 'error' : response.status >= 400 ? 'warn' : 'info', 'http.request', {
-			request_id: event.locals.requestId,
-			method: event.request.method,
-			route: event.route.id ?? safeRoute(event.url.pathname),
-			status: response.status,
-			duration_ms: Date.now() - started
-		});
+		logEvent(
+			response.status >= 500 ? 'error' : response.status >= 400 ? 'warn' : 'info',
+			'http.request',
+			{
+				request_id: event.locals.requestId,
+				method: event.request.method,
+				route: event.route.id ?? safeRoute(event.url.pathname),
+				status: response.status,
+				duration_ms: Date.now() - started
+			}
+		);
 	}
-	return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+	return new Response(response.body, {
+		status: response.status,
+		statusText: response.statusText,
+		headers
+	});
 };

@@ -8,29 +8,13 @@
 		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
-		"types": [
-			"$app/types",
-			"@cloudflare/workers-types",
-			"webmcp-types"
-		],
+		"types": ["$app/types", "@cloudflare/workers-types", "webmcp-types"],
 		"paths": {
-			"$lib": [
-				"./src/lib"
-			],
-			"$lib/*": [
-				"./src/lib/*"
-			]
+			"$lib": ["./src/lib"],
+			"$lib/*": ["./src/lib/*"]
 		}
 	},
-	"exclude": [
-		"node_modules",
-		"src/lib/paraglide"
-	],
+	"exclude": ["node_modules", "src/lib/paraglide"],
 	"extends": "$app/tsconfig",
-	"include": [
-		"src",
-		"tests",
-		"scripts",
-		"*.ts"
-	]
+	"include": ["src", "tests", "scripts", "*.ts"]
 }
