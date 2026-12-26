@@ -11,6 +11,7 @@ import { getDb } from '#lib/server/db/index.ts';
 import { getEnv } from '#lib/server/env.ts';
 import { checkRateLimit, clientIp } from '#lib/server/services/rate-limit.ts';
 import { drainOutboxImpl } from '#lib/server/services/outbox.ts';
+import { logEvent, resolveRequestId, safeRoute } from '#lib/server/observability.ts';
 
 // Bindings from cloudflare:workers (adapter stubs in dev, real in workerd).
 registerEnv(workerEnv as SahlEnv);
@@ -44,10 +45,12 @@ function securityHeaders(response: Response): Response {
 }
 
 /** Log server errors with path/status so Worker logs show the root cause. */
-export const handleError: HandleServerError = ({ error, event }) => {
-	console.error('[sahlkit] server error', {
-		path: event.url.pathname,
-		error: error instanceof Error ? error.stack : String(error)
+export const handleError: HandleServerError = ({ error, event, status }) => {
+	logEvent('error', 'server.error', {
+		request_id: event.locals.requestId,
+		route: event.route.id ?? safeRoute(event.url.pathname),
+		status,
+		error: error instanceof Error ? error : String(error)
 	});
 	return { message: 'Internal Error' };
 };
@@ -60,7 +63,7 @@ function maybeDrain(event: Parameters<Handle>[0]['event']) {
 	if (Date.now() - lastDrainAt < 60_000) return;
 	lastDrainAt = Date.now();
 	const run = drainOutboxImpl(getDb(), getEnv()).catch((error) =>
-		console.error('[sahlkit] outbox drain failed', error)
+		logEvent('error', 'outbox.drain_failed', { error })
 	);
 	const ctx = (
 		event.platform as { ctx?: { waitUntil?: (p: Promise<unknown>) => void } } | undefined
@@ -111,13 +114,15 @@ async function loginRateLimit(request: Request): Promise<Response | null> {
 			);
 		}
 	} catch (error) {
-		console.error('[sahlkit] rate limiter error', error);
+		logEvent('error', 'auth.rate_limiter_failed', { error });
 	}
 	return null;
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
-	return paraglideMiddleware(event.request, async ({ request, locale }) => {
+	const started = Date.now();
+	event.locals.requestId = resolveRequestId(event.request.headers.get('x-request-id'));
+	const response = await paraglideMiddleware(event.request, async ({ request, locale }) => {
 		if (!building) await ensureReady();
 		if (!building) {
 			const limited = await loginRateLimit(request);
@@ -131,9 +136,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		try {
 			session = await auth.api.getSession({ headers: request.headers });
 		} catch (error) {
-			console.error('[sahlkit] getSession failed; treating as signed out', {
-				path: event.url.pathname,
-				error: error instanceof Error ? error.message : String(error)
+			logEvent('warn', 'auth.get_session_failed', {
+				request_id: event.locals.requestId,
+				route: safeRoute(event.url.pathname),
+				error
 			});
 		}
 		event.locals.user = session?.user ?? null;
@@ -160,4 +166,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 		});
 		return securityHeaders(response);
 	});
+	const headers = new Headers(response.headers);
+	if (!headers.has('x-request-id')) headers.set('x-request-id', event.locals.requestId);
+	// /api/* already logs in the Hono middleware; log pages/auth here so
+	// every request gets exactly one structured line.
+	if (!event.url.pathname.startsWith('/api/') || event.url.pathname.startsWith('/api/auth/')) {
+		logEvent(response.status >= 500 ? 'error' : response.status >= 400 ? 'warn' : 'info', 'http.request', {
+			request_id: event.locals.requestId,
+			method: event.request.method,
+			route: event.route.id ?? safeRoute(event.url.pathname),
+			status: response.status,
+			duration_ms: Date.now() - started
+		});
+	}
+	return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 };

@@ -84,7 +84,7 @@
 		"cf": "^1.2.0",
 		"drizzle-kit": "^0.31.11",
 		"lefthook": "^2.3.3",
-		"msw": "^3.0.13",
+		"msw": "^2.15.0",
 		"storybook": "11.1.0",
 		"svelte": "^5.62.0",
 		"svelte-check": "^4.8.1",

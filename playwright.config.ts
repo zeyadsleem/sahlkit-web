@@ -3,16 +3,36 @@ export default defineConfig({
 	testDir: './e2e',
 	timeout: 60_000,
 	workers: 1, // shared local SQLite + signup rate limit
-	use: { baseURL: 'http://localhost:4173' },
+	// Failure evidence for humans + agents: HTML report, machine JSON
+	// (scripts/failure-dossier.mjs summarizes it), terminal list.
+	reporter: [
+		['list'],
+		['html', { open: 'never', outputFolder: 'playwright-report' }],
+		['json', { outputFile: 'test-results/results.json' }]
+	],
+	expect: {
+		toHaveScreenshot: {
+			animations: 'disabled',
+			caret: 'hide',
+			maxDiffPixelRatio: 0.01
+		}
+	},
+	use: {
+		baseURL: 'http://localhost:4173',
+		// Keep the evidence only when something actually failed.
+		trace: 'retain-on-failure',
+		screenshot: 'only-on-failure',
+		video: 'retain-on-failure'
+	},
 	projects: [
 		{
 			name: 'mobile-360',
-			testIgnore: /screens\.spec\.ts/,
+			testIgnore: /(screens|visual)\.spec\.ts/,
 			use: { ...devices['Pixel 5'], viewport: { width: 360, height: 740 } }
 		},
 		{
 			name: 'mobile-320',
-			testIgnore: /screens\.spec\.ts/,
+			testIgnore: /(screens|visual)\.spec\.ts/,
 			use: { ...devices['Pixel 5'], viewport: { width: 320, height: 640 } }
 		},
 		{
@@ -20,6 +40,13 @@ export default defineConfig({
 			// its own viewports from e2e/screens.spec.ts.
 			name: 'desktop-1280',
 			testMatch: /screens\.spec\.ts/,
+			use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }
+		},
+		{
+			// Visual regression baselines (e2e/visual.spec.ts drives its own
+			// viewports/themes). Update: pnpm run test:visual:update
+			name: 'visual',
+			testMatch: /visual\.spec\.ts/,
 			use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }
 		}
 	],

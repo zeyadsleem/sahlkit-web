@@ -6,6 +6,7 @@ declare global {
 		interface Locals {
 			user: User | null;
 			session: Session | null;
+			requestId: string;
 		}
 		interface Platform {
 			env: SahlEnv;

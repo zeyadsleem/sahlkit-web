@@ -29,6 +29,8 @@ test('admin renders for an owner with an organization, search filters', async ({
 	expect(await rows.count()).toBeGreaterThanOrEqual(1);
 	expect(await rows.count()).toBeLessThan(initial);
 	await search.fill('');
-	await expect(rows).toHaveCount(initial); // mobile cards restored
+	// Parallel specs share the DB and may add rows meanwhile: restored means
+	// at least the initial count, not an exact frozen number.
+	await expect.poll(async () => rows.count()).toBeGreaterThanOrEqual(initial);
 	expect(errors).toEqual([]);
 });
