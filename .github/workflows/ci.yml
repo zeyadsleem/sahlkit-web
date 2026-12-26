@@ -1,6 +1,6 @@
 name: CI
 
-"on":
+'on':
   push:
     branches: [main]
   pull_request:
@@ -22,7 +22,7 @@ jobs:
       BETTER_AUTH_SECRET: ci-throwaway
       BETTER_AUTH_URL: http://localhost:4173
       DATABASE_URL: file:local.db
-      SEED_DEMO: "false"
+      SEED_DEMO: 'false'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@v1.23.1
         with:
-          node-version: "24"
+          node-version: '24'
           cache: true
 
       - name: Generate i18n
