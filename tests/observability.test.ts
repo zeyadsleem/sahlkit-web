@@ -2,7 +2,7 @@
  * Observability: structured JSON logs (level/request_id/route/duration_ms),
  * secret/PII redaction, deeper-but-safe health, log-only client errors.
  */
-import { describe, expect, it, vi } from 'vite-plus/test';
+import { describe, expect, it } from 'vite-plus/test';
 import { createApi } from '../src/lib/server/api/app';
 import {
 	logEvent,

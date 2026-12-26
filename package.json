@@ -20,7 +20,7 @@
 		"prepare": "pnpm run generate:i18n && pnpm run generate:fixture && svelte-kit sync && (lefthook install || true)",
 		"preview": "vp preview",
 		"test": "pnpm run generate:fixture && vp test run",
-		"test:e2e": "rm -rf .cloudflare/state && playwright test",
+		"test:e2e": "node scripts/generate-visual-baselines.mjs && rm -rf .cloudflare/state && playwright test",
 		"deploy:alchemy": "ALCHEMY_DEPLOY=1 alchemy deploy --stage prod --yes",
 		"check:arch": "node scripts/arch-check.mjs",
 		"check:assets": "node scripts/check-assets.mjs",
@@ -37,7 +37,8 @@
 		"e2e:dossier": "node scripts/failure-dossier.mjs",
 		"generate:manifest": "node scripts/generate-component-manifest.mjs",
 		"test:rtl": "node scripts/rtl-story-check.mjs",
-		"components:install": "node scripts/install-shadcn-registry.mjs"
+		"components:install": "node scripts/install-shadcn-registry.mjs",
+		"generate:visual": "node scripts/generate-visual-baselines.mjs"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",

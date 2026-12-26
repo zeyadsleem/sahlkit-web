@@ -15,7 +15,10 @@ pnpm dev          # http://localhost:5173 — Arabic RTL by default, EN toggle i
 pnpm test         # unit + concurrency (cross-tenant, conditional transition, idempotency)
 pnpm run check    # svelte-check (TS strict)
 pnpm run check:arch
-pnpm run build && pnpm run test:e2e   # 360px RTL + axe smoke
+pnpm run build && pnpm run test:e2e   # 360px RTL + axe smoke + visual
+pnpm run test:visual:update  # regenerate visual baselines (binary PNGs)
+pnpm run test:rtl            # every Storybook story at 360px RTL
+pnpm run e2e:dossier         # summarize Playwright failures for an agent
 ```
 
 No `.env` needed locally (local SQLite file + dev-only auth secret fallback).

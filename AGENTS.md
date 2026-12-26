@@ -27,3 +27,19 @@
   piasters, timezone slots, state machines, public tenant /t/[slug], light
   CRM are core. Screenshot never activates a payment. Effect package audit
   in docs/effect.md — core only, no sleeping packages.
+- Components (2026-12-26): all 66 official shadcn-svelte components +
+  responsive-image in src/lib/components/ui (registry style nova via
+  scripts/install-shadcn-registry.mjs; combobox/date-picker/data-table/
+  typography are docs compositions). One UI library only — Cinder was
+  evaluated and NOT adopted (docs/design-system.md); manifest instead
+  (docs/components-manifest.json, WebMCP sahlkit_list_components).
+- RTL gate (Zeyad, strict): a component/library enters only with native
+  Arabic/RTL actually tested — Arabic story per component, no physical
+  classes, cn-rtl-flip directional icons, tests/rtl-components.test.ts +
+  pnpm run test:rtl (every story 360px RTL). Failing = ideas only.
+- Observability: evlog wide events + Axiom drain (AXIOM_API_KEY +
+  AXIOM_DATASET); console-only degraded without keys, never crash boot,
+  redact before drain (docs/observability.md).
+- Testing: MSW at the network boundary (tests/mocks, Storybook loader),
+  Playwright visual baselines (binary — real git only, not text
+  connector), trace/screenshot/video retain-on-failure + failure dossier.

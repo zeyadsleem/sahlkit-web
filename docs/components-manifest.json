@@ -70,6 +70,7 @@
 				"attachment-media.svelte",
 				"attachment-title.svelte",
 				"attachment-trigger.svelte",
+				"attachment-variants.ts",
 				"attachment.svelte",
 				"index.ts"
 			]
@@ -124,7 +125,9 @@
 			"files": [
 				"bubble-content.svelte",
 				"bubble-group.svelte",
+				"bubble-reactions-variants.ts",
 				"bubble-reactions.svelte",
+				"bubble-variants.ts",
 				"bubble.svelte",
 				"index.ts"
 			]
@@ -146,6 +149,7 @@
 			"files": [
 				"button-group-separator.svelte",
 				"button-group-text.svelte",
+				"button-group-variants.ts",
 				"button-group.svelte",
 				"index.ts"
 			]
@@ -160,6 +164,7 @@
 				"calendar-caption.svelte",
 				"calendar-cell.svelte",
 				"calendar-day.svelte",
+				"calendar-demo.svelte",
 				"calendar-grid-body.svelte",
 				"calendar-grid-head.svelte",
 				"calendar-grid-row.svelte",
@@ -236,8 +241,10 @@
 				"code-block-copy-button.svelte",
 				"code-block-footer.svelte",
 				"code-block-header.svelte",
+				"code-block-line-variants.ts",
 				"code-block-line.svelte",
 				"code-block-title.svelte",
+				"code-block-variants.ts",
 				"code-block.svelte",
 				"index.ts"
 			]
@@ -525,7 +532,13 @@
 			"source": "shadcn-registry",
 			"story": "UI/Marker",
 			"rtlStory": true,
-			"files": ["index.ts", "marker-content.svelte", "marker-icon.svelte", "marker.svelte"]
+			"files": [
+				"index.ts",
+				"marker-content.svelte",
+				"marker-icon.svelte",
+				"marker-variants.ts",
+				"marker.svelte"
+			]
 		},
 		{
 			"name": "menubar",
@@ -580,6 +593,7 @@
 				"index.ts",
 				"message-scroller-button.svelte",
 				"message-scroller-content.svelte",
+				"message-scroller-demo.svelte",
 				"message-scroller-item.svelte",
 				"message-scroller-provider.svelte",
 				"message-scroller-viewport.svelte",
@@ -887,6 +901,7 @@
 			"files": [
 				"index.ts",
 				"tabs-content.svelte",
+				"tabs-list-variants.ts",
 				"tabs-list.svelte",
 				"tabs-trigger.svelte",
 				"tabs.svelte"
@@ -906,7 +921,7 @@
 			"source": "shadcn-registry",
 			"story": "UI/Toggle",
 			"rtlStory": true,
-			"files": ["index.ts", "toggle.svelte"]
+			"files": ["index.ts", "toggle-variants.ts", "toggle.svelte"]
 		},
 		{
 			"name": "toggle-group",
@@ -944,6 +959,7 @@
 				"trace-collapsible.svelte",
 				"trace-description.svelte",
 				"trace-icon.svelte",
+				"trace-line-variants.ts",
 				"trace-line.svelte",
 				"trace-title.svelte",
 				"trace.svelte"
