@@ -24,3 +24,18 @@ test('health endpoint', async ({ request }) => {
 	expect(res.status()).toBe(200);
 	expect((await res.json()).ok).toBe(true);
 });
+
+test('CSP enforced subset on pages and API, strict target report-only', async ({
+	page,
+	request
+}) => {
+	const res = await page.goto('/');
+	const enforced = res?.headers()['content-security-policy'] ?? '';
+	expect(enforced).toContain("object-src 'none'");
+	expect(enforced).toContain("frame-ancestors 'none'");
+	expect(enforced).not.toContain('unsafe-inline');
+	const reportOnly = res?.headers()['content-security-policy-report-only'] ?? '';
+	expect(reportOnly).toContain("script-src 'self'");
+	const api = await request.get('/api/health');
+	expect(api.headers()['content-security-policy'] ?? '').toContain("object-src 'none'");
+});

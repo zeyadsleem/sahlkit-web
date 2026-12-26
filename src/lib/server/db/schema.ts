@@ -17,36 +17,44 @@ export const user = sqliteTable('user', {
 	createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
 	updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull()
 });
-export const session = sqliteTable('session', {
-	id: text('id').primaryKey(),
-	expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
-	token: text('token').notNull().unique(),
-	createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
-	updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
-	ipAddress: text('ip_address'),
-	userAgent: text('user_agent'),
-	impersonatedBy: text('impersonated_by'),
-	userId: text('user_id')
-		.notNull()
-		.references(() => user.id, { onDelete: 'cascade' })
-});
-export const account = sqliteTable('account', {
-	id: text('id').primaryKey(),
-	accountId: text('account_id').notNull(),
-	providerId: text('provider_id').notNull(),
-	userId: text('user_id')
-		.notNull()
-		.references(() => user.id, { onDelete: 'cascade' }),
-	accessToken: text('access_token'),
-	refreshToken: text('refresh_token'),
-	idToken: text('id_token'),
-	accessTokenExpiresAt: integer('access_token_expires_at', { mode: 'timestamp_ms' }),
-	refreshTokenExpiresAt: integer('refresh_token_expires_at', { mode: 'timestamp_ms' }),
-	scope: text('scope'),
-	password: text('password'),
-	createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
-	updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull()
-});
+export const session = sqliteTable(
+	'session',
+	{
+		id: text('id').primaryKey(),
+		expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+		token: text('token').notNull().unique(),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+		updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
+		ipAddress: text('ip_address'),
+		userAgent: text('user_agent'),
+		impersonatedBy: text('impersonated_by'),
+		userId: text('user_id')
+			.notNull()
+			.references(() => user.id, { onDelete: 'cascade' })
+	},
+	(t) => [index('session_user_idx').on(t.userId)]
+);
+export const account = sqliteTable(
+	'account',
+	{
+		id: text('id').primaryKey(),
+		accountId: text('account_id').notNull(),
+		providerId: text('provider_id').notNull(),
+		userId: text('user_id')
+			.notNull()
+			.references(() => user.id, { onDelete: 'cascade' }),
+		accessToken: text('access_token'),
+		refreshToken: text('refresh_token'),
+		idToken: text('id_token'),
+		accessTokenExpiresAt: integer('access_token_expires_at', { mode: 'timestamp_ms' }),
+		refreshTokenExpiresAt: integer('refresh_token_expires_at', { mode: 'timestamp_ms' }),
+		scope: text('scope'),
+		password: text('password'),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+		updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull()
+	},
+	(t) => [index('account_user_idx').on(t.userId)]
+);
 export const verification = sqliteTable('verification', {
 	id: text('id').primaryKey(),
 	identifier: text('identifier').notNull(),
@@ -158,21 +166,28 @@ export const outbox = sqliteTable(
 		sentAt: integer('sent_at', { mode: 'timestamp_ms' }),
 		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull()
 	},
-	(t) => [index('outbox_status_idx').on(t.status, t.createdAt)]
+	(t) => [
+		index('outbox_status_idx').on(t.status, t.createdAt),
+		index('outbox_org_status_idx').on(t.organizationId, t.status)
+	]
 );
 
 /* Better Auth twoFactor plugin table. */
-export const twoFactor = sqliteTable('two_factor', {
-	id: text('id').primaryKey(),
-	secret: text('secret').notNull(),
-	backupCodes: text('backup_codes').notNull(),
-	userId: text('user_id')
-		.notNull()
-		.references(() => user.id, { onDelete: 'cascade' }),
-	verified: integer('verified', { mode: 'boolean' }).default(true),
-	failedVerificationCount: integer('failed_verification_count').default(0),
-	lockedUntil: integer('locked_until', { mode: 'timestamp_ms' })
-});
+export const twoFactor = sqliteTable(
+	'two_factor',
+	{
+		id: text('id').primaryKey(),
+		secret: text('secret').notNull(),
+		backupCodes: text('backup_codes').notNull(),
+		userId: text('user_id')
+			.notNull()
+			.references(() => user.id, { onDelete: 'cascade' }),
+		verified: integer('verified', { mode: 'boolean' }).default(true),
+		failedVerificationCount: integer('failed_verification_count').default(0),
+		lockedUntil: integer('locked_until', { mode: 'timestamp_ms' })
+	},
+	(t) => [index('two_factor_user_idx').on(t.userId)]
+);
 
 /* Better Auth apiKey plugin table (@better-auth/api-key). */
 export const apikey = sqliteTable('apikey', {
@@ -239,7 +254,10 @@ export const notification = sqliteTable(
 		readAt: integer('read_at', { mode: 'timestamp_ms' }),
 		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull()
 	},
-	(t) => [index('notification_user_read_idx').on(t.userId, t.readAt, t.createdAt)]
+	(t) => [
+		index('notification_user_read_idx').on(t.userId, t.readAt, t.createdAt),
+		index('notification_org_created_idx').on(t.organizationId, t.createdAt)
+	]
 );
 
 export const notificationPreference = sqliteTable('notification_preference', {
@@ -357,16 +375,20 @@ export const productVariant = sqliteTable(
 );
 
 /** Versioned cart: every mutation CAS-bumps version; stale writer = 409. */
-export const cart = sqliteTable('cart', {
-	id: text('id').primaryKey(),
-	organizationId: text('organization_id').notNull(),
-	customerName: text('customer_name').notNull().default(''),
-	phone: text('phone').notNull().default(''),
-	status: text('status').notNull().default('open'),
-	version: integer('version').notNull().default(1),
-	createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
-	updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull()
-});
+export const cart = sqliteTable(
+	'cart',
+	{
+		id: text('id').primaryKey(),
+		organizationId: text('organization_id').notNull(),
+		customerName: text('customer_name').notNull().default(''),
+		phone: text('phone').notNull().default(''),
+		status: text('status').notNull().default('open'),
+		version: integer('version').notNull().default(1),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+		updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull()
+	},
+	(t) => [index('cart_org_status_idx').on(t.organizationId, t.status)]
+);
 
 export const cartItem = sqliteTable(
 	'cart_item',
@@ -380,7 +402,10 @@ export const cartItem = sqliteTable(
 		qty: integer('qty').notNull(),
 		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull()
 	},
-	(t) => [uniqueIndex('cart_item_cart_variant_uq').on(t.cartId, t.variantId)]
+	(t) => [
+		uniqueIndex('cart_item_cart_variant_uq').on(t.cartId, t.variantId),
+		index('cart_item_org_idx').on(t.organizationId, t.cartId)
+	]
 );
 
 /**
@@ -408,18 +433,25 @@ export const shopOrder = sqliteTable(
 	]
 );
 
-export const shopOrderItem = sqliteTable('shop_order_item', {
-	id: text('id').primaryKey(),
-	organizationId: text('organization_id').notNull(),
-	orderId: text('order_id')
-		.notNull()
-		.references(() => shopOrder.id, { onDelete: 'cascade' }),
-	variantId: text('variant_id').notNull(),
-	productName: text('product_name').notNull(),
-	weightGrams: integer('weight_grams').notNull(),
-	unitPricePiasters: integer('unit_price_piasters').notNull(),
-	qty: integer('qty').notNull()
-});
+export const shopOrderItem = sqliteTable(
+	'shop_order_item',
+	{
+		id: text('id').primaryKey(),
+		organizationId: text('organization_id').notNull(),
+		orderId: text('order_id')
+			.notNull()
+			.references(() => shopOrder.id, { onDelete: 'cascade' }),
+		variantId: text('variant_id').notNull(),
+		productName: text('product_name').notNull(),
+		weightGrams: integer('weight_grams').notNull(),
+		unitPricePiasters: integer('unit_price_piasters').notNull(),
+		qty: integer('qty').notNull()
+	},
+	(t) => [
+		index('order_item_org_order_idx').on(t.organizationId, t.orderId),
+		index('order_item_order_idx').on(t.orderId)
+	]
+);
 
 /**
  * Manual payment (InstaPay/wallet): unique amount with cents + reference

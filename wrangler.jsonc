@@ -8,7 +8,16 @@
 	"compatibility_flags": ["nodejs_compat"],
 	"observability": { "enabled": true },
 	"assets": { "directory": ".wrangler-dist/assets", "binding": "ASSETS" },
+	// Durable outbox drain every 5 minutes (free tier, no extra keys):
+	// scheduled handler added by scripts/prepare-wrangler.mjs calls the
+	// secret-guarded POST /api/internal/outbox-drain.
+	"triggers": { "crons": ["*/5 * * * *"] },
 	"vars": {
+		// A wrangler deploy is production: auth fails closed without a real
+		// BETTER_AUTH_SECRET (secret) and a real BETTER_AUTH_URL below.
+		// Local `wrangler dev`: override with ENVIRONMENT=development in
+		// .dev.vars (gitignored) plus a localhost BETTER_AUTH_URL.
+		"ENVIRONMENT": "production",
 		// Placeholder (generic template): replace with your own workers.dev/custom domain.
 		"BETTER_AUTH_URL": "https://sahlkit-web.example.workers.dev",
 		"PAYMENT_MODE": "none",

@@ -6,7 +6,7 @@
  * UPDATEs with the bound in the statement, and checkout is nonce-idempotent
  * (replay returns the original order, stock moves exactly once).
  */
-import { and, asc, eq, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import { Effect } from 'effect';
 import type { Db } from '../../db';
 import * as s from '../../db/schema';
@@ -131,7 +131,8 @@ async function readCart(db: Db, tenant: Tenant, cartId: string): Promise<CartRow
 	const items = await db
 		.select({ variantId: s.cartItem.variantId, qty: s.cartItem.qty })
 		.from(s.cartItem)
-		.where(eq(s.cartItem.cartId, cartId));
+		.where(eq(s.cartItem.cartId, cartId))
+		.limit(100);
 	return { id: carts[0].id, status: carts[0].status, version: carts[0].version, items };
 }
 
@@ -235,7 +236,8 @@ async function readOrder(db: Db, tenant: Tenant, orderId: string, replayed: bool
 			qty: s.shopOrderItem.qty
 		})
 		.from(s.shopOrderItem)
-		.where(eq(s.shopOrderItem.orderId, orderId));
+		.where(eq(s.shopOrderItem.orderId, orderId))
+		.limit(100);
 	const o = orders[0];
 	return {
 		id: o.id,
@@ -331,6 +333,20 @@ async function checkoutImpl(
 			.where(and(eq(s.cart.id, input.cartId), eq(s.cart.status, 'checked_out')));
 	};
 
+	// One batched name lookup for all lines (speed-engineer: no N+1 read
+	// inside the stock-claim loop below).
+	const nameRows = await db
+		.select({ variantId: s.productVariant.id, nameAr: s.product.nameAr })
+		.from(s.productVariant)
+		.innerJoin(s.product, eq(s.product.id, s.productVariant.productId))
+		.where(
+			inArray(
+				s.productVariant.id,
+				cart.items.map((i) => i.variantId)
+			)
+		)
+		.limit(100);
+	const nameByVariant = new Map(nameRows.map((r) => [r.variantId, r.nameAr]));
 	try {
 		const lines: OrderRow['items'] = [];
 		for (const item of cart.items) {
@@ -352,13 +368,8 @@ async function checkoutImpl(
 				.returning();
 			if (!updated[0]) throw new ConflictError('insufficient stock');
 			decremented.push({ variantId: item.variantId, qty: item.qty });
-			const names = await db
-				.select({ nameAr: s.product.nameAr })
-				.from(s.product)
-				.where(eq(s.product.id, updated[0].productId))
-				.limit(1);
 			lines.push({
-				productName: names[0]?.nameAr ?? '',
+				productName: nameByVariant.get(item.variantId) ?? '',
 				weightGrams: updated[0].weightGrams,
 				unitPricePiasters: updated[0].pricePiasters,
 				qty: item.qty

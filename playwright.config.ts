@@ -54,6 +54,7 @@ export default defineConfig({
 		command: './node_modules/.bin/vp preview --port 4173',
 		env: {
 			BETTER_AUTH_SECRET: 'e2e-throwaway-secret-0123456789',
+			ENVIRONMENT: 'test',
 			BETTER_AUTH_URL: 'http://localhost:4173'
 		},
 		url: 'http://localhost:4173',

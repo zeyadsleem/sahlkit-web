@@ -59,10 +59,19 @@ procedure keeps its original shape for contract compatibility.
 `src/hooks.client.ts` reports production 5xx client errors to
 `POST /api/client-errors` (name + ≤300-char message + pathname, no query).
 The server Zod-validates, scrubs again, logs `client.error`, stores
-nothing, returns 204. Reporting is fire-and-forget (`sendBeacon`) and can
-never throw into the page. To disable: delete `src/hooks.client.ts`.
+nothing, returns 204. Abuse bounds: ≤2048-byte body (413), atomic
+20/min-per-IP rate limit (429 + `retry-after`), deterministic sampling via
+`CLIENT_ERROR_SAMPLE_RATE` (0–1, default 1; same error always kept or
+always dropped at a given rate), and a client budget of 5 reports/session
+with duplicate suppression (`src/lib/client-error-report.ts`). Reporting
+is fire-and-forget (`sendBeacon`) and can never throw into the page.
+To disable: delete `src/hooks.client.ts`.
 
 ## Tests
 
 `tests/observability.test.ts`: JSON shape, redaction/scrubbing, safe
 routes, request-id validation, deeper health, client-error 204/400.
+`tests/production-hardening.test.ts`: evlog package.json↔lockfile
+specifier gate, client-error 429/413/sampling/client budget, cron
+drain endpoint + scheduled-handler patch, CSP phases, fail-closed env,
+hosted-payment honesty, production email sender.

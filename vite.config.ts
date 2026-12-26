@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 import { imagetools } from 'vite-imagetools';
+import { CSP_ENFORCED, CSP_REPORT_ONLY } from './src/lib/csp.ts';
 
 // SvelteKit 3: config lives in the Vite plugin (no svelte.config.js).
 // Vite+ (vp) unifies Vite/Rolldown, Vitest, Oxlint, Oxfmt: vp dev|build|test|check.
@@ -61,7 +62,11 @@ export default defineConfig({
 			adapter: process.env.ALCHEMY_DEPLOY ? undefined : adapter(),
 			preprocess: vitePreprocess(),
 			// SvelteKit 3 removed $lib; shadcn-svelte registry code imports it.
-			alias: { $lib: 'src/lib' }
+			alias: { $lib: 'src/lib' },
+			// CSP enforced gradually (src/lib/csp.ts, docs/security.md):
+			// safe subset enforced now, strict target report-only until
+			// production violations are zero. Kit adds nonce/hash sources.
+			csp: { mode: 'auto', directives: CSP_ENFORCED, reportOnly: CSP_REPORT_ONLY }
 		})
 	]),
 	server: { port: 5173, host: true },
@@ -71,5 +76,10 @@ export default defineConfig({
 		assetsInlineLimit: 4096,
 		...(process.env.ALCHEMY_DEPLOY ? { rolldownOptions: { external: ['cloudflare:workers'] } } : {})
 	},
-	test: { include: ['tests/**/*.test.ts'] }
+	test: {
+		include: ['tests/**/*.test.ts'],
+		// Tests are never production, whatever deploy vars leak into the
+		// process (adapter-cloudflare syncs cloudflare.config.ts bindings).
+		env: { ENVIRONMENT: 'test' }
+	}
 });

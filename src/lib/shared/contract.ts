@@ -506,16 +506,32 @@ export const contract = {
 	},
 	billing: {
 		status: oc.output(
-			z.object({ mode: z.enum(['none', 'manual', 'mor']), configured: z.boolean() })
-		),
-		checkout: oc.input(z.object({ amountEgp: z.number().positive().max(1_000_000) })).output(
 			z.object({
 				mode: z.enum(['none', 'manual', 'mor']),
-				status: z.enum(['disabled', 'manual_pending', 'hosted']),
-				reference: z.string(),
-				instructions: z.string().optional(),
-				checkoutUrl: z.string().optional()
+				configured: z.boolean(),
+				/** True only when a real hosted driver can issue a checkoutUrl. */
+				hostedReady: z.boolean()
 			})
+		),
+		// Discriminated by status: `hosted` without a checkoutUrl is a
+		// contract violation and fails output validation, never reaches UI.
+		checkout: oc.input(z.object({ amountEgp: z.number().positive().max(1_000_000) })).output(
+			z.discriminatedUnion('status', [
+				z.object({
+					mode: z.enum(['none', 'manual', 'mor']),
+					status: z.literal('hosted'),
+					reference: z.string(),
+					checkoutUrl: z.string().url(),
+					instructions: z.string().optional()
+				}),
+				z.object({
+					mode: z.enum(['none', 'manual', 'mor']),
+					status: z.enum(['disabled', 'manual_pending']),
+					reference: z.string(),
+					instructions: z.string(),
+					degradedReason: z.string().optional()
+				})
+			])
 		)
 	}
 };

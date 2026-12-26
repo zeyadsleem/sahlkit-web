@@ -43,3 +43,10 @@
 - Testing: MSW at the network boundary (tests/mocks, Storybook loader),
   Playwright visual baselines (binary — real git only, not text
   connector), trace/screenshot/video retain-on-failure + failure dossier.
+- Performance (speed-engineer, essential 2026-12-26): profile in
+  docs/performance.md (tier S default); FK + organization_id lead an index
+  on every table, every list query server-limited, no awaited read in a
+  loop (claim UPDATEs exempt), images via asset pipeline, TanStack Query
+  staleTime per data class (money/stock never cached), skeleton/empty/
+  error part of done. `pnpm run check:perf` is a CI + pre-push gate;
+  exceptions need `// perf-allow: <reason>`.

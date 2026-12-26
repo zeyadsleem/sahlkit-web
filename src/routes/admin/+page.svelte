@@ -226,7 +226,9 @@
 	async function checkout() {
 		try {
 			const r = await rpc.billing.checkout({ amountEgp: 4000 });
-			toast.info(r.instructions ?? `${r.status} · ${r.reference}`);
+			// Only a real hosted result carries a checkoutUrl (contract-enforced).
+			if (r.status === 'hosted') location.assign(r.checkoutUrl);
+			else toast.info(r.instructions);
 		} catch {
 			toast.error(m.error_generic());
 		}

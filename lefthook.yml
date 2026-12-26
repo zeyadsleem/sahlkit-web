@@ -24,3 +24,5 @@ pre-push:
       run: pnpm run check
     unit:
       run: pnpm run test
+    perf:
+      run: pnpm run check:perf

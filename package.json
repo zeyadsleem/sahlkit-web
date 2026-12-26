@@ -24,6 +24,7 @@
 		"deploy:alchemy": "ALCHEMY_DEPLOY=1 alchemy deploy --stage prod --yes",
 		"check:arch": "node scripts/arch-check.mjs",
 		"check:assets": "node scripts/check-assets.mjs",
+		"check:perf": "node scripts/check-perf.mjs",
 		"generate:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie baseLocale",
 		"generate:fixture": "node scripts/generate-test-fixture.mjs",
 		"test:integration": "vp test run tests/integration",

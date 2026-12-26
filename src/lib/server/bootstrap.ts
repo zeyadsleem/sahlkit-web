@@ -7,6 +7,7 @@ import { getDb, type Db } from './db';
 import migration0000 from '../../../migrations/0000_init.sql?raw';
 import migration0001 from '../../../migrations/0001_features.sql?raw';
 import migration0002 from '../../../migrations/0002_p0_examples.sql?raw';
+import migration0003 from '../../../migrations/0003_perf_indexes.sql?raw';
 
 let ready: Promise<void> | null = null;
 let failures = 0;
@@ -52,6 +53,7 @@ async function bootstrap() {
 	}
 	await upgrade(db, migration0001);
 	await upgrade(db, migration0002);
+	await upgrade(db, migration0003);
 }
 
 /**

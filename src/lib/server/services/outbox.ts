@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, isNull, lte, or, sql } from 'drizzle-orm';
 import type { Db } from '../db';
 import * as s from '../db/schema';
-import { createEmailAdapter, type EmailAdapter } from '../adapters/email';
+import { createEmailAdapter, type EmailAdapter, type EmailEnv } from '../adapters/email';
 import { toEffect } from './tenant';
 
 /**
@@ -62,7 +62,7 @@ async function renderEmail(
 
 export async function drainOutboxImpl(
 	db: Db,
-	env: { EMAIL_MODE?: string; RESEND_API_KEY?: string; EMAIL_FROM?: string },
+	env: EmailEnv,
 	adapter: EmailAdapter = createEmailAdapter(env),
 	limit = 20
 ): Promise<DrainResult> {
@@ -176,7 +176,4 @@ export async function drainOutboxImpl(
 	return result;
 }
 
-export const drainOutbox = (
-	db: Db,
-	env: { EMAIL_MODE?: string; RESEND_API_KEY?: string; EMAIL_FROM?: string }
-) => toEffect(() => drainOutboxImpl(db, env));
+export const drainOutbox = (db: Db, env: EmailEnv) => toEffect(() => drainOutboxImpl(db, env));

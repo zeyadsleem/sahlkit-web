@@ -331,8 +331,15 @@ export const rpcRouter = os.router({
 		status: os.billing.status.handler(async ({ context }) => {
 			const tenant = await requireTenant(context);
 			permit(tenant, 'billing:read');
-			const mode = parsedEnv().PAYMENT_MODE;
-			return { mode, configured: mode !== 'none' };
+			const adapter = createPaymentAdapter(getEnv());
+			// `configured` means checkout can actually complete as configured:
+			// manual always can (human approval); mor only with a wired
+			// hosted driver — a provider key alone does not count.
+			return {
+				mode: adapter.mode,
+				configured: adapter.mode === 'manual' || adapter.hostedReady,
+				hostedReady: adapter.hostedReady
+			};
 		}),
 		checkout: os.billing.checkout.handler(async ({ input, context }) => {
 			const tenant = await requireTenant(context);

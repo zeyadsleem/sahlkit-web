@@ -38,6 +38,10 @@ before your first deploy:
 - `wrangler.jsonc` → `vars.BETTER_AUTH_URL` is
   `https://sahlkit-web.example.workers.dev`; set it to your own
   workers.dev/custom domain (same placeholder in `cloudflare.config.ts`).
+  Deploys set `ENVIRONMENT=production`: auth fails closed without a strong
+  `BETTER_AUTH_SECRET` (≥32 chars, `wrangler secret put`) and a real https
+  `BETTER_AUTH_URL` — missing/localhost/placeholder all refuse, by design
+  (`docs/security.md`).
   The landing canonical/OG URL in `src/routes/+page.svelte` points at the
   author's live demo — change it to your domain too.
 
@@ -84,9 +88,15 @@ Frontend feature architecture: `components/ui → features → routes (pages)`.
 - **RBAC** (`owner/admin/member/viewer`) is enforced in services/API, not hidden UI.
 - **Payments adapter:** `PAYMENT_MODE=none|manual|mor`. `none` = declared disabled,
   `manual` = InstaPay/wallet instructions + reference + human approval, `mor` = hosted
-  checkout (Paddle/Polar) when a key exists, else degrades to manual. Kashier is a future
+  checkout (Paddle/Polar) only once a real driver returns a `checkoutUrl` — a key alone
+  is not a driver, so until one is wired `mor` degrades honestly to `manual_pending`
+  with `degradedReason` named. The contract is discriminated: `hosted` without a
+  `checkoutUrl` fails output validation and never reaches the UI. Kashier is a future
   driver behind the same interface (needs a registered business).
 - **Email adapter:** `EMAIL_MODE=log|resend`; no key = log/queue via outbox table.
+  Production sender must be `EMAIL_FROM` on a provider-verified domain
+  (SPF/DKIM/DMARC); the shared `onboarding@resend.dev` sender is dev-only and
+  rejected in production (`docs/email-sender.md`).
 - **Password reset:** `/forgot-password` → emailed link (30-minute, single-use
   token) → `/reset-password`. Delivery needs `EMAIL_MODE=resend` +
   `RESEND_API_KEY` + `EMAIL_FROM`; in log mode production sends nothing and
@@ -116,9 +126,12 @@ Frontend feature architecture: `components/ui → features → routes (pages)`.
   unread count, inbox page, mark read/all, per-user preferences, dedupe
   keys); svelte-sonner toast when unread rises; outbox email drained with
   atomic claim + lease token, bounded retries with backoff, then `dead`,
-  payloads cleared on settle. Draining is opportunistic after requests
-  (throttled) + manual from admin — adapter-cloudflare exposes no cron
-  handler, documented honestly.
+  payloads cleared on settle. Draining is durable: a Cron Trigger every
+  5 minutes (`wrangler.jsonc` `triggers.crons`, free tier, no extra keys)
+  calls the secret-guarded `POST /api/internal/outbox-drain` via the
+  `scheduled` handler `scripts/prepare-wrangler.mjs` adds to the adapter
+  bundle (it fails the deploy loudly if the bundle shape changes).
+  Opportunistic draining after requests + the admin button are backups.
 - **Global search:** Cmd/Ctrl+K over items/members/notifications,
   Arabic-normalized (diacritics, ة/ه, ي/ى, إ/ا).
 - **Rate limit:** atomic DB fixed-window counters on sign-in (15/15min per
@@ -162,12 +175,19 @@ org-switching lands and the one-org unique index is dropped.
 
 ## Honest limits
 
-- Email delivery still needs `EMAIL_MODE=resend` + key; in log mode the
-  drainer marks rows `skipped` (never claims delivery) and invite links are
-  returned once to the inviter for manual sharing.
+- Email delivery still needs `EMAIL_MODE=resend` + key + verified-domain
+  `EMAIL_FROM` (`docs/email-sender.md`); in log mode the drainer marks rows
+  `skipped` (never claims delivery) and invite links are returned once to
+  the inviter for manual sharing. Bounce/complaint webhooks not wired yet.
 - No MapLibre/QR/PDF yet (`add`-module candidates). Demo items are labelled
   demo data. One organization per user (phase 1).
 - WAF/Bot rules need a custom domain; on workers.dev protection is app-level
-  (security headers, fail-closed auth, CSP report-only) — documented, not promised away.
+  (security headers, fail-closed auth, CSP enforced subset + strict
+  report-only target with a documented promotion rule, `docs/security.md`)
+  — documented, not promised away.
+- Hosted payments (`mor`) have no wired driver yet: checkout degrades to
+  `manual_pending` with the reason named, never a fake hosted claim.
 
-See `ARCHITECTURE.md`, `AGENTS.md`, `docs/effect.md`.
+See `ARCHITECTURE.md`, `AGENTS.md`, `docs/effect.md`, `docs/security.md`,
+`docs/email-sender.md`, `docs/release-upgrade.md` (versioning, compatibility
+contract, upgrade + rollback flow).

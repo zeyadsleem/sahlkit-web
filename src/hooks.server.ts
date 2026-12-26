@@ -12,22 +12,10 @@ import { getEnv } from '#lib/server/env.ts';
 import { checkRateLimit, clientIp } from '#lib/server/services/rate-limit.ts';
 import { drainOutboxImpl } from '#lib/server/services/outbox.ts';
 import { logEvent, resolveRequestId, safeRoute } from '#lib/server/observability.ts';
+import { CSP_ENFORCED_HEADER } from '#lib/csp.ts';
 
 // Bindings from cloudflare:workers (adapter stubs in dev, real in workerd).
 registerEnv(workerEnv as SahlEnv);
-
-const CSP_REPORT_ONLY = [
-	"default-src 'self'",
-	"script-src 'self' 'unsafe-inline'",
-	"style-src 'self' 'unsafe-inline'",
-	"img-src 'self' data: blob:",
-	"font-src 'self' data:",
-	"connect-src 'self'",
-	"frame-ancestors 'none'",
-	"base-uri 'self'",
-	"form-action 'self'",
-	"object-src 'none'"
-].join('; ');
 
 function securityHeaders(response: Response): Response {
 	const headers = new Headers(response.headers);
@@ -36,7 +24,12 @@ function securityHeaders(response: Response): Response {
 	headers.set('X-Frame-Options', 'DENY');
 	headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 	headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-	headers.set('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
+	// CSP: SvelteKit's csp config stamps enforced + report-only on page
+	// responses (with nonce/hash sources). Non-page responses (API/auth)
+	// get the enforced subset here — never overwrite Kit's headers.
+	if (!headers.has('Content-Security-Policy')) {
+		headers.set('Content-Security-Policy', CSP_ENFORCED_HEADER);
+	}
 	return new Response(response.body, {
 		status: response.status,
 		statusText: response.statusText,
@@ -62,8 +55,11 @@ export const handleError: HandleServerError = ({ error, event, kind }) => {
 };
 
 /** Paraglide resolves locale+RTL on the server; auth fails closed. */
-// Opportunistic outbox drain throttle (per isolate; the claim/lease in the
-// drainer makes concurrent drains safe — this only bounds frequency).
+// Outbox draining is durable via the Cron Trigger (wrangler.jsonc
+// triggers.crons → scheduled handler → POST /api/internal/outbox-drain),
+// so mail moves even with zero traffic. This opportunistic drain is only
+// a latency backup between cron ticks; the claim/lease in the drainer
+// makes concurrent drains safe — the throttle only bounds frequency.
 let lastDrainAt = 0;
 function maybeDrain(event: Parameters<Handle>[0]['event']) {
 	if (Date.now() - lastDrainAt < 60_000) return;

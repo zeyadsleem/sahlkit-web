@@ -7,13 +7,16 @@ import { admin, twoFactor } from 'better-auth/plugins';
 import { apiKey } from '@better-auth/api-key';
 import { getRequestEvent } from '$app/server';
 import { getDb, schema, type Db } from './db';
-import { getEnv, parsedEnv } from './env';
+import { DEV_AUTH_SECRET, getEnv, parsedEnv } from './env';
 import { createEmailAdapter } from './adapters/email';
 
 const cache = new WeakMap<object, ReturnType<typeof createAuth>>();
 
 function createAuth(db: Db) {
-	const { BETTER_AUTH_SECRET, BETTER_AUTH_URL, raw } = parsedEnv();
+	// parsedEnv() fails closed in production (ENVIRONMENT=production, or a
+	// production-looking URL): no secret / placeholder URL never reaches
+	// this point, so the fallbacks below are unreachable in production.
+	const { BETTER_AUTH_SECRET, BETTER_AUTH_URL, isProduction, raw } = parsedEnv();
 	const baseURL =
 		BETTER_AUTH_URL && !BETTER_AUTH_URL.includes('example.workers.dev')
 			? BETTER_AUTH_URL
@@ -21,16 +24,17 @@ function createAuth(db: Db) {
 	return betterAuth({
 		appName: 'SahlKit',
 		baseURL,
-		trustedOrigins: [
-			baseURL,
-			'http://localhost:5173',
-			'http://127.0.0.1:5173',
-			'http://localhost:4173',
-			'http://127.0.0.1:4173'
-		],
-		// Dev-only fallback so a fresh clone runs with zero keys; parsedEnv()
-		// fails closed when a production URL is set without a real secret.
-		secret: BETTER_AUTH_SECRET ?? 'sahlkit-dev-only-secret-change-me-0123456789',
+		trustedOrigins: isProduction
+			? [baseURL]
+			: [
+					baseURL,
+					'http://localhost:5173',
+					'http://127.0.0.1:5173',
+					'http://localhost:4173',
+					'http://127.0.0.1:4173'
+				],
+		// Dev-only fallback so a fresh clone runs with zero keys.
+		secret: BETTER_AUTH_SECRET ?? DEV_AUTH_SECRET,
 		database: drizzleAdapter(db, { provider: 'sqlite', schema, transaction: false }),
 		emailAndPassword: {
 			enabled: true,
@@ -42,7 +46,8 @@ function createAuth(db: Db) {
 			// token is never logged in production. Local dev prints the link
 			// so a fresh clone can complete the flow with zero keys.
 			sendResetPassword: async ({ user, url }) => {
-				const isLocal = baseURL.includes('localhost') || baseURL.includes('127.0.0.1');
+				const isLocal =
+					!isProduction && (baseURL.includes('localhost') || baseURL.includes('127.0.0.1'));
 				if (isLocal) console.log(`[auth:dev] password reset link for ${user.email}: ${url}`);
 				const result = await createEmailAdapter(raw).send({
 					to: user.email,

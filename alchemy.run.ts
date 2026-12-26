@@ -19,6 +19,7 @@ export const Site = Cloudflare.Website.SvelteKit('Site', {
 	env: {
 		DB: Database,
 		BETTER_AUTH_SECRET: Config.Redacted('BETTER_AUTH_SECRET'),
+		ENVIRONMENT: Config.String('ENVIRONMENT').pipe(Config.withDefault('production')),
 		BETTER_AUTH_URL: Config.String('BETTER_AUTH_URL'),
 		PAYMENT_MODE: Config.String('PAYMENT_MODE').pipe(Config.withDefault('none')),
 		EMAIL_MODE: Config.String('EMAIL_MODE').pipe(Config.withDefault('log')),
