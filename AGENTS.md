@@ -50,3 +50,9 @@
   staleTime per data class (money/stock never cached), skeleton/empty/
   error part of done. `pnpm run check:perf` is a CI + pre-push gate;
   exceptions need `// perf-allow: <reason>`.
+- Identity per project (2026-12-26): 8 presets (brand hue/fonts/spacing/
+  radius/shadow) in scripts/identity-presets.mjs; src/identity.css is the
+  only look file, app.css maps tokens only. Preview at /identity +
+  Storybook Identity/Preview. Contrast AA light+dark gate
+  (pnpm run check:identity, tests/identity.test.ts); spacing capped
+  0.25rem (above overflowed RTL stories). Docs: docs/identity.md.

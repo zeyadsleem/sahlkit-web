@@ -39,7 +39,9 @@
 		"generate:manifest": "node scripts/generate-component-manifest.mjs",
 		"test:rtl": "node scripts/rtl-story-check.mjs",
 		"components:install": "node scripts/install-shadcn-registry.mjs",
-		"generate:visual": "node scripts/generate-visual-baselines.mjs"
+		"generate:visual": "node scripts/generate-visual-baselines.mjs",
+		"identity": "node scripts/apply-identity.mjs",
+		"check:identity": "node scripts/apply-identity.mjs --check"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",
