@@ -7,6 +7,9 @@ vite-imagetools image pipeline (plain import → AVIF/WebP/JPEG srcsets, `docs/a
 Runs free on Cloudflare and **fully works with zero external keys** — payments/email/AI are
 optional adapters that degrade in a declared way, never crash boot.
 
+**Live Storybook (all 66 shadcn-svelte components, Arabic RTL stories):**
+https://sahlkit-storybook.pages.dev
+
 ## Quick start
 
 ```bash
