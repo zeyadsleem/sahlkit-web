@@ -10,20 +10,21 @@
 	},
 	"scripts": {
 		"build": "vp build",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check": "pnpm run generate:i18n && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"db:generate": "drizzle-kit generate",
 		"db:studio": "drizzle-kit studio",
 		"deploy": "pnpm run build && node scripts/prepare-wrangler.mjs && wrangler deploy",
 		"dev": "vp dev",
 		"format": "vp fmt",
 		"lint": "vp lint",
-		"prepare": "svelte-kit sync && (lefthook install || true)",
+		"prepare": "pnpm run generate:i18n && svelte-kit sync && (lefthook install || true)",
 		"preview": "vp preview",
 		"test": "vp test run",
 		"test:e2e": "rm -rf .cloudflare/state && playwright test",
 		"deploy:alchemy": "ALCHEMY_DEPLOY=1 alchemy deploy --stage prod --yes",
 		"check:arch": "node scripts/arch-check.mjs",
-		"check:assets": "node scripts/check-assets.mjs"
+		"check:assets": "node scripts/check-assets.mjs",
+		"generate:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie baseLocale"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",
