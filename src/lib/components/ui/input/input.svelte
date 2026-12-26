@@ -4,6 +4,7 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	let {
+		ref = $bindable(null),
 		class: cls,
 		value = $bindable(),
 		disabled,
@@ -11,10 +12,10 @@
 		required,
 		readonly,
 		...rest
-	}: { class?: string } & HTMLInputAttributes = $props();
+	}: { class?: string; ref?: HTMLInputElement | null } & HTMLInputAttributes = $props();
 </script>
 
-<UiInput
+<UiInput bind:ref
 	disabled={disabled ?? undefined}
 	required={required ?? undefined}
 	readonly={readonly ?? undefined}

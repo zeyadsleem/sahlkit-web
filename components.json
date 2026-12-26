@@ -8,7 +8,10 @@
 		"utils": "$lib/utils"
 	},
 	"registry": "https://shadcn-svelte.com/registry",
-	"style": "default",
-	"tailwind": { "baseColor": "teal", "css": "src/app.css" },
+	"style": "nova",
+	"tailwind": {
+		"baseColor": "teal",
+		"css": "src/app.css"
+	},
 	"typescript": true
 }

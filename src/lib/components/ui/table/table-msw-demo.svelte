@@ -20,7 +20,7 @@
 				body: JSON.stringify({ json: null })
 			});
 			if (!res.ok) throw new Error(String(res.status));
-			items = (await res.json()).json.items;
+			items = ((await res.json()) as { json: { items: Item[] } }).json.items;
 		} catch {
 			failed = true;
 		}

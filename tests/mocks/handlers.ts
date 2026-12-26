@@ -36,13 +36,13 @@ export const handlers = [
 			checks: { api: 'ok', db: 'ok' }
 		})
 	),
-	http.post('*/api/rpc/health', () =>
+	http.all('*/api/rpc/health', () =>
 		HttpResponse.json({
 			json: { ok: true, service: 'sahlkit-api', time: '2026-12-26T00:00:00.000Z' }
 		})
 	),
-	http.post('*/api/rpc/items/list', () => HttpResponse.json({ json: { items: mockItems } })),
-	http.post('*/api/rpc/notifications/list', () =>
+	http.all('*/api/rpc/items/list', () => HttpResponse.json({ json: { items: mockItems } })),
+	http.all('*/api/rpc/notifications/list', () =>
 		HttpResponse.json({
 			json: {
 				notifications: [
@@ -63,6 +63,6 @@ export const handlers = [
 ];
 
 /** Reusable per-test override: the items endpoint fails like production. */
-export const itemsErrorHandler = http.post('*/api/rpc/items/list', () =>
+export const itemsErrorHandler = http.all('*/api/rpc/items/list', () =>
 	HttpResponse.json({ json: { code: 'INTERNAL_SERVER_ERROR', message: 'boom' } }, { status: 500 })
 );

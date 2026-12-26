@@ -1,6 +1,16 @@
 <script lang="ts">
 	import { cn } from '#lib/utils.ts';
-	let { class: cls }: { class?: string } = $props();
+	import type { HTMLAttributes } from 'svelte/elements';
+	let {
+		class: cls,
+		ref = $bindable(null),
+		...rest
+	}: { class?: string; ref?: HTMLDivElement | null } & HTMLAttributes<HTMLDivElement> = $props();
 </script>
 
-<div aria-hidden="true" class={cn('animate-pulse rounded-xl bg-muted motion-reduce:animate-none', cls)}></div>
+<div
+	bind:this={ref}
+	aria-hidden="true"
+	class={cn('animate-pulse rounded-xl bg-muted motion-reduce:animate-none', cls)}
+	{...rest}
+></div>

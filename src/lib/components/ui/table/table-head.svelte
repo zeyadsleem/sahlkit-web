@@ -5,7 +5,7 @@
 		class: cls,
 		align = 'start',
 		children
-	}: { class?: string; align?: 'start' | 'center' | 'end'; children: Snippet } = $props();
+	}: { class?: string; align?: 'start' | 'center' | 'end'; children?: Snippet } = $props();
 	const aligns = { start: 'text-start', center: 'text-center', end: 'text-end' };
 </script>
 
@@ -17,5 +17,5 @@
 		cls
 	)}
 >
-	{@render children()}
+	{@render children?.()}
 </th>

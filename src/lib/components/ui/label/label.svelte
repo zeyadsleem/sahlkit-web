@@ -5,13 +5,15 @@
 	import type { HTMLLabelAttributes } from 'svelte/elements';
 
 	let {
+		ref = $bindable(null),
 		class: cls,
 		for: htmlFor,
 		children,
 		...rest
-	}: { class?: string; for?: string; children: Snippet } & HTMLLabelAttributes = $props();
+	}: { class?: string; for?: string; ref?: HTMLLabelElement | null; children: Snippet } & HTMLLabelAttributes =
+		$props();
 </script>
 
-<UiLabel for={htmlFor} class={cn('text-sm font-medium leading-none', cls)} {...rest}>
+<UiLabel bind:ref for={htmlFor} class={cn('text-sm font-medium leading-none', cls)} {...rest}>
 	{@render children()}
 </UiLabel>

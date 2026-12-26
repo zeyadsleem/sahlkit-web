@@ -11,15 +11,18 @@ import type { Contract } from '../src/lib/shared/contract';
 import { server } from './mocks/server';
 import { itemsErrorHandler } from './mocks/handlers';
 
-const rpc: ContractRouterClient<Contract> = createORPCClient(
-	new RPCLink({ url: 'http://sahlkit.test/api/rpc' })
-);
+let rpc: ContractRouterClient<Contract>;
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => {
+	server.listen({ onUnhandledRequest: 'error' });
+	// Create the client AFTER MSW patches fetch, or RPCLink captures the
+	// original fetch and requests escape to the real network (hang).
+	rpc = createORPCClient(new RPCLink({ url: 'http://sahlkit.test/api/rpc' }));
+});
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-describe('MSW network-boundary mocks', () => {
+describe('MSW network-boundary mocks', { timeout: 20_000 }, () => {
 	it('happy path: typed client reads health and items over mocked HTTP', async () => {
 		await expect(rpc.health()).resolves.toMatchObject({ ok: true, service: 'sahlkit-api' });
 		const { items } = await rpc.items.list();
