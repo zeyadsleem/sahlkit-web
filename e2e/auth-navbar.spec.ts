@@ -31,3 +31,31 @@ test('navbar updates on logout and login without refresh', async ({ page }) => {
 	// Signed-in navbar immediately, no reload.
 	await expect(page.locator('nav[aria-label="mobile"]')).toBeVisible();
 });
+
+// Regression (2026-12-26): Arabic mobile navbar wrapped to two rows.
+// Header must stay one row with no overlap at the project viewport
+// (320px and 360px projects), RTL and LTR.
+test('header stays one row without overlap', async ({ page, context }) => {
+	for (const locale of ['ar', 'en']) {
+		await context.addCookies([
+			{ name: 'PARAGLIDE_LOCALE', value: locale, url: 'http://localhost:4173' }
+		]);
+		await page.goto('/');
+		const boxes = await page.evaluate(() => {
+			const header = document.querySelector('header')!;
+			return [...header.querySelectorAll('a, button')]
+				.filter((el) => (el as HTMLElement).offsetParent !== null)
+				.map((el) => {
+					const r = el.getBoundingClientRect();
+					return { x: r.x, y: r.y, w: r.width, h: r.height };
+				});
+		});
+		expect(boxes.length).toBeGreaterThanOrEqual(4);
+		const tops = new Set(boxes.map((b) => Math.round(b.y)));
+		expect(tops.size).toBe(1);
+		const sorted = [...boxes].sort((a, b) => a.x - b.x);
+		for (let i = 1; i < sorted.length; i++) {
+			expect(sorted[i].x).toBeGreaterThanOrEqual(sorted[i - 1].x + sorted[i - 1].w - 0.5);
+		}
+	}
+});

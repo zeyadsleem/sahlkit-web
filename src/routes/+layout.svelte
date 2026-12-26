@@ -67,13 +67,13 @@
 <ModeWatcher />
 <QueryClientProvider client={queryClient}>
 	<div class="min-h-dvh">
-		<header class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4">
-			<a href="/" class="flex min-h-11 items-center font-display text-xl font-extrabold">{m.app_name()}</a>
-			<nav class="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
+		<header class="mx-auto flex w-full max-w-6xl flex-nowrap items-center justify-between gap-1.5 px-2.5 py-3 min-[400px]:px-3 sm:gap-2 sm:px-4 sm:py-4">
+			<a href="/" class="flex min-h-11 shrink-0 items-center whitespace-nowrap font-display text-base font-extrabold min-[400px]:text-lg sm:text-xl">{m.app_name()}</a>
+			<nav class="flex min-w-0 flex-nowrap items-center justify-end gap-1 sm:gap-1.5">
 				<Button
 					variant="outline"
 					size="sm"
-					class="rounded-full"
+					class="shrink-0 gap-1 rounded-full px-2 text-xs min-[400px]:px-2.5 min-[400px]:text-[13px] sm:px-3.5"
 					aria-label={locale === 'ar' ? 'EN / عربي — Switch to English' : 'EN / عربي — التبديل إلى العربية'}
 					onclick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}
 				>
@@ -81,7 +81,7 @@
 					<span aria-hidden="true" class="text-muted-foreground">/</span>
 					<span class={locale === 'ar' ? 'font-extrabold' : 'text-muted-foreground'}>عربي</span>
 				</Button>
-				<Button variant="ghost" size="icon" onclick={toggleTheme} aria-label="theme">
+				<Button variant="ghost" size="icon" class="h-11 w-9 shrink-0 min-[400px]:w-10 sm:w-11" onclick={toggleTheme} aria-label="theme">
 					<span class="grid transition-transform duration-500 motion-reduce:transition-none dark:rotate-180"><Sun class="hidden dark:block" /><Moon class="dark:hidden" /></span>
 				</Button>
 				{#if data.user}
@@ -89,7 +89,7 @@
 					<NotificationBell />
 					<Button href="/admin" size="sm" class="hidden sm:inline-flex"><LayoutDashboard /> {m.cta_admin()}</Button>
 				{:else}
-					<Button href="/login" variant="ghost" size="sm">{m.login()}</Button>
+					<Button href="/login" variant="ghost" size="sm" class="shrink-0 px-1.5 text-xs min-[400px]:px-2 min-[400px]:text-[13px] sm:px-3.5">{m.login()}</Button>
 					<Button href="/signup" size="sm" class="hidden min-[430px]:inline-flex">{m.signup()}</Button>
 				{/if}
 			</nav>
