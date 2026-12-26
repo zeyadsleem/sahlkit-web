@@ -1,0 +1,26 @@
+# Lefthook only (husky is frozen). Hooks are convenience; CI is enforcement.
+# pnpm: lefthook is in onlyBuiltDependencies or hooks silently never install.
+pre-commit:
+  parallel: true
+  commands:
+    format-lint-staged:
+      glob: '*.{ts,js,svelte,json,css,md}'
+      run: pnpm exec vp check --fix {staged_files}
+    no-env:
+      run: |
+        if git diff --cached --name-only | grep -E '^\.env($|\.)' | grep -v '\.env\.example$'; then
+          echo "Refusing to commit .env files"; exit 1
+        fi
+    gitleaks:
+      run: command -v gitleaks >/dev/null && gitleaks protect --staged --redact || echo "gitleaks not installed locally (CI runs it)"
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+pre-push:
+  parallel: true
+  commands:
+    typecheck:
+      run: pnpm run check
+    unit:
+      run: pnpm run test

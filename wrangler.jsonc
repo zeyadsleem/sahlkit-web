@@ -1,0 +1,28 @@
+{
+	// Default deploy: `pnpm deploy` = build (adapter-cloudflare) + `wrangler deploy`.
+	// Alchemy (alchemy.run.ts) is optional and never required to run/deploy.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "sahlkit-web",
+	"main": ".wrangler-dist/bundle/index.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": { "enabled": true },
+	"assets": { "directory": ".wrangler-dist/assets", "binding": "ASSETS" },
+	"vars": {
+		// Placeholder (generic template): replace with your own workers.dev/custom domain.
+		"BETTER_AUTH_URL": "https://sahlkit-web.example.workers.dev",
+		"PAYMENT_MODE": "none",
+		"EMAIL_MODE": "log",
+		"SEED_DEMO": "false"
+	},
+	// BETTER_AUTH_SECRET: set with `wrangler secret put BETTER_AUTH_SECRET` (never in code).
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "sahlkit-db",
+			// Placeholder (generic template): replace with the id from `wrangler d1 create sahlkit-db`.
+			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+			"migrations_dir": "migrations"
+		}
+	]
+}

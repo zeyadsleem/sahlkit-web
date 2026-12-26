@@ -1,0 +1,29 @@
+# SahlKit Web — agent rules
+
+- Ready libraries only, actually imported (grep imports before claiming the stack).
+  Never hand-build tables/forms/charts/icons/auth/i18n/toasts.
+- Backend onion domain→services→infra→Hono/oRPC; frontend UI→features→pages.
+  `pnpm run check:arch` must pass. Effect TS is essential/core in services
+  (typed errors, `Effect.gen`, bounded retry; see `docs/effect.md`) — every new
+  or rebuilt service returns `Effect<T, ServiceError>`; Zod/oRPC stay at boundaries,
+  Effect never reaches contract/client.
+- RTL: server locale/dir (Paraglide), logical properties, flip directional icons only,
+  local Fontsource, verify 360px light/dark RTL+LTR.
+- Language toggle (Zeyad, 2026-12-25, permanent): never use a language-switch icon
+  (EN/عربي glyph). Text-only capsule EN/عربي with no icon.
+- Concurrency: no read-then-write guards; conditional claims in SQL, version CAS,
+  idempotency keys with fingerprint, atomic counters, auth fail-closed, tenant from
+  session only. Simultaneous-request tests are a release gate with numbers.
+- No service requiring manual signup/keys in the base; optional adapters degrade
+  declared, never crash. No secrets in code. wrangler is the default deploy;
+  Alchemy is optional and documented (`alchemy.run.ts`, `deploy:alchemy`) for
+  teams that want infrastructure-as-code — never a requirement to run/rebuild.
+- CI gates: vp check, svelte-check, arch, unit/concurrency, build, check:assets, gitleaks, e2e axe.
+- Images (docs/assets.md): import raster plainly — vite-imagetools auto AVIF/WebP/JPEG
+  srcsets + dimensions via ResponsiveImage; never base64-inline, never reject a source
+  image; check:assets gates build output only (chunk/data-uri/emitted-image limits).
+- P0 examples/core (2026-12-26): booking+store are deletable examples
+  (docs/examples.md); manual payments, WhatsApp wa.me+reminder claim, money
+  piasters, timezone slots, state machines, public tenant /t/[slug], light
+  CRM are core. Screenshot never activates a payment. Effect package audit
+  in docs/effect.md — core only, no sleeping packages.
