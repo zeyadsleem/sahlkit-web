@@ -73,3 +73,13 @@
   as-is in a reference folder, e.g. `docs/design/stitch-export/`).
   Template is a space for creativity, not a restriction.
   Full method: docs/stitch-workflow.md.
+- Native animation + fast routing (Zeyad, 2026-12-27): page transitions use
+  the View Transitions API — header/bottom-nav are named persistent chrome
+  (held still), only page content animates ~280ms, active bottom-nav pill
+  morphs via shared view-transition-name, theme circle reveal from toggle,
+  reduced-motion respected; a failed/skipped transition never blocks
+  navigation. Bottom nav active state = aria-current + pill, matched by
+  isActivePath (home exact, sections own subroutes, sibling flows via
+  match[]) — never exact-pathname-only, never template-leftover hrefs.
+  Routing cache: preload-code=viewport + preload-data=tap (mobile has no
+  hover), TanStack Query staleTime 30s/gcTime 5m/no refetch-on-focus.

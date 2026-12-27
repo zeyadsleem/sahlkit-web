@@ -17,11 +17,14 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import NotificationBell from '#lib/features/notifications/NotificationBell.svelte';
 	import GlobalSearch from '#lib/features/search/GlobalSearch.svelte';
+	import BottomNav from '#lib/features/navigation/BottomNav.svelte';
 	import { page } from '$app/state';
 
 	let { children, data } = $props();
 	const queryClient = new QueryClient({
-		defaultOptions: { queries: { staleTime: 30_000, retry: 1 } }
+		defaultOptions: {
+			queries: { staleTime: 30_000, gcTime: 5 * 60_000, retry: 1, refetchOnWindowFocus: false }
+		}
 	});
 	const locale = getLocale();
 
@@ -51,15 +54,28 @@
 		const transition = document.startViewTransition(() => toggleMode());
 		transition.finished.finally(() => delete root.dataset.themeAnim);
 	}
+	// Native page transition (View Transitions API): only page content
+	// animates (CSS names header/bottom-nav as persistent chrome).
+	// Never blocks navigation: a skipped/failed transition resolves anyway.
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return;
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
-		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
-				resolve();
-				await navigation.complete;
-			});
+		if (!navigation.to || navigation.from?.url.pathname === navigation.to.url.pathname) return;
+		return new Promise<void>((resolve) => {
+			let resolved = false;
+			const done = () => {
+				if (!resolved) { resolved = true; resolve(); }
+			};
+			try {
+				const transition = document.startViewTransition(async () => {
+					done();
+					await navigation.complete;
+				});
+				transition.finished.catch(() => undefined);
+			} catch {
+				done();
+			}
+			setTimeout(done, 500);
 		});
 	});
 </script>
@@ -67,7 +83,7 @@
 <ModeWatcher />
 <QueryClientProvider client={queryClient}>
 	<div class="min-h-dvh">
-		<header class="canvas flex flex-nowrap items-center justify-between gap-1.5 px-2.5 py-3 min-[400px]:px-3 sm:gap-2 sm:px-4 sm:py-4">
+		<header class="app-header canvas flex flex-nowrap items-center justify-between gap-1.5 px-2.5 py-3 min-[400px]:px-3 sm:gap-2 sm:px-4 sm:py-4">
 			<a href="/" class="flex min-h-11 shrink-0 items-center whitespace-nowrap font-display text-base font-extrabold min-[400px]:text-lg sm:text-xl">{m.app_name()}</a>
 			<nav class="flex min-w-0 flex-nowrap items-center justify-end gap-1 sm:gap-1.5">
 				<Button
@@ -94,32 +110,17 @@
 				{/if}
 			</nav>
 		</header>
-		<main class="canvas pb-24 sm:pb-16">{@render children()}</main>
+		<main class="page-content canvas pb-24 sm:pb-16">{@render children()}</main>
 		{#if data.user}
-			<!-- Mobile bottom nav (max 4): clear targets, 56px tall. -->
-			<nav
-				class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-card/95 backdrop-blur sm:hidden"
-				aria-label={m.nav_mobile()}
-				style="padding-bottom: env(safe-area-inset-bottom)"
-			>
-				{#each [
+			<BottomNav
+				label={m.nav_mobile()}
+				items={[
 					{ href: '/', label: m.home(), icon: Home },
 					{ href: '/admin', label: m.cta_admin(), icon: LayoutDashboard },
 					{ href: '/notifications', label: m.notifications(), icon: Bell },
 					{ href: '/account', label: m.account(), icon: CircleUserRound }
-				] as item (item.href)}
-					<a
-						href={item.href}
-						aria-current={page.url.pathname === item.href ? 'page' : undefined}
-						class="flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold {page.url.pathname === item.href
-							? 'text-primary'
-							: 'text-muted-foreground'}"
-					>
-						<item.icon class="size-5" />
-						<span class="max-w-full truncate">{item.label}</span>
-					</a>
-				{/each}
-			</nav>
+				]}
+			/>
 		{/if}
 	</div>
 </QueryClientProvider>
