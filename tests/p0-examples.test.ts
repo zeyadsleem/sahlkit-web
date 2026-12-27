@@ -47,7 +47,7 @@ let other: Tenant;
 
 beforeAll(async () => {
 	db = drizzle(createClient({ url: ':memory:' }), { schema }) as Db;
-	for (const file of ['0000_init.sql', '0001_features.sql', '0002_p0_examples.sql']) {
+	for (const file of ['0000_init.sql', '0001_features.sql', '0002_p0_examples.sql', '0003_perf_indexes.sql', '0004_public_booking.sql']) {
 		const text = readFileSync(new URL(`../migrations/${file}`, import.meta.url), 'utf8');
 		for (const stmt of text
 			.split('--> statement-breakpoint')

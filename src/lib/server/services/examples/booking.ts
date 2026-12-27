@@ -34,7 +34,7 @@ export interface BookingRow {
  * operational error and surfaces as INTERNAL, never as a conflict. */
 export function isBookingSlotConflict(err: unknown): boolean {
 	return isUniqueViolation(err, {
-		columns: [['booking.organization_id', 'booking.starts_at']],
+		columns: [['booking.organization_id', 'booking.provider_id', 'booking.starts_at']],
 		indexNames: ['booking_slot_claim_uq']
 	});
 }
@@ -106,6 +106,7 @@ async function createBookingImpl(
 		customerName: input.customerName,
 		phone,
 		serviceName: input.serviceName ?? '',
+		providerId: '', // org-level claim (public booking uses a real provider id)
 		startsAt,
 		endsAt,
 		timezone,

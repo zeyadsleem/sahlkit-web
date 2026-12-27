@@ -9,6 +9,7 @@
 		time,
 		status,
 		statusLabel,
+		locale,
 		actions,
 		class: cls
 	}: {
@@ -17,6 +18,7 @@
 		time?: string;
 		status?: AppointmentStatus;
 		statusLabel?: string;
+		locale?: 'ar' | 'en';
 		actions?: Snippet;
 		class?: string;
 	} = $props();
@@ -33,7 +35,7 @@
 		</div>
 		<div class="flex shrink-0 items-center gap-2">
 			{#if time}<span class="type-label-lg tabular-nums">{time}</span>{/if}
-			{#if status}<StatusChip {status} label={statusLabel} />{/if}
+			{#if status}<StatusChip {status} label={statusLabel} {locale} />{/if}
 		</div>
 	</div>
 	{#if actions}

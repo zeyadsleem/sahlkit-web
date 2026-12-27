@@ -27,6 +27,18 @@
 	--color-input: var(--input);
 	--color-ring: var(--ring);
 	--color-gold: var(--gold);
+	--color-gold-foreground: var(--gold-foreground);
+	--color-brand: var(--brand);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-whatsapp: var(--whatsapp);
+	--color-whatsapp-foreground: var(--whatsapp-foreground);
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
 	--color-sidebar-primary: var(--sidebar-primary);
@@ -55,6 +67,7 @@
 	--font-sans: var(--identity-font-sans);
 	--font-display: var(--identity-font-display);
 	--font-english: 'Instrument Sans', 'Cairo', system-ui, sans-serif;
+	--font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
 }
 html,
 body {
@@ -162,8 +175,7 @@ h3 {
 	color: transparent;
 }
 @utility glass {
-	background: color-mix(in oklab, var(--card) 86%, transparent);
-	backdrop-filter: blur(16px) saturate(1.4);
+	background: color-mix(in oklab, var(--card) 94%, transparent);
 	border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
 }
 @utility shadow-lift {
@@ -264,7 +276,7 @@ h3 {
    gutter, density and type so a project can be expressive without
    forking components. Sections may opt into bleed/full-bleed freely. */
 :root {
-	--layout-max: 84rem;
+	--layout-max: 80rem; /* 1280px Stitch canvas */
 	--layout-gutter: clamp(1rem, 4vw, 2rem);
 	--section-y: clamp(3rem, 8vw, 5rem);
 	--type-display: clamp(2.5rem, 6.5vw, 4.5rem);
@@ -330,18 +342,20 @@ body { font-size: var(--type-body); line-height: var(--leading-body); }
 h1 { line-height: 1.25; }
 h2 { line-height: 1.35; }
 h3 { line-height: 1.45; }
-@utility type-caption { font-size: var(--type-caption); line-height: 1.5; }
-@utility type-meta { font-size: var(--type-meta); line-height: 1.55; }
-@utility type-body-sm { font-size: var(--type-body-sm); line-height: 1.65; }
-@utility type-lead { font-size: var(--type-lead); line-height: 1.7; }
-@utility type-title { font-size: var(--type-title); line-height: 1.45; font-weight: 700; }
-@utility type-heading { font-size: var(--type-heading); line-height: 1.35; font-weight: 800; }
-@utility type-page-title { font-size: var(--type-page-title); line-height: 1.3; font-weight: 800; text-wrap: balance; }
-@utility type-kpi { font-size: var(--type-kpi); line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
+@utility type-caption { font-size: 12px; line-height: 18px; font-weight: 400; }
+@utility type-meta { font-size: 12px; line-height: 16px; font-weight: 600; }
+@utility type-body-sm { font-size: 14px; line-height: 22px; font-weight: 400; }
+@utility type-lead { font-size: 16px; line-height: 26px; font-weight: 400; }
+@utility type-title { font-size: 18px; line-height: 26px; font-weight: 700; }
+@utility type-heading { font-size: 20px; line-height: 28px; font-weight: 700; }
+@utility type-page-title { font-size: 24px; line-height: 34px; font-weight: 700; text-wrap: balance; }
+@utility type-kpi { font-size: 28px; line-height: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
 @utility admin-shell { font-size: var(--type-body-sm); line-height: 1.6; }
 [lang='ar'] .admin-shell { font-size: 0.9375rem; line-height: 1.7; letter-spacing: 0; }
 
-/* Stitch type scale (DESIGN.md): exact size/line-height/weight per role.
+/* THE type scale (Stitch DESIGN.md): exact size/line-height/weight per role.
+   Semantic aliases above (caption/meta/body-sm/lead/title/heading/page-title/kpi)
+   resolve to these same steps — one scale, no parallel sizes, no type-caption.
    Display/headline-lg shrink to their mobile steps below 640px. */
 @utility type-display-lg { font-family: var(--font-display); font-size: 32px; line-height: 42px; letter-spacing: -0.25px; font-weight: 800; text-wrap: balance; @media (min-width: 640px) { font-size: 48px; line-height: 60px; letter-spacing: -0.5px; } }
 @utility type-display-md { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: 700; text-wrap: balance; @media (min-width: 640px) { font-size: 36px; line-height: 46px; letter-spacing: -0.25px; } }
@@ -352,9 +366,15 @@ h3 { line-height: 1.45; }
 @utility type-title-md { font-size: 16px; line-height: 24px; font-weight: 600; }
 @utility type-body-lg { font-size: 16px; line-height: 26px; font-weight: 400; }
 @utility type-body-md { font-size: 14px; line-height: 22px; font-weight: 400; }
-@utility type-body-sm2 { font-size: 12px; line-height: 18px; font-weight: 400; }
 @utility type-label-lg { font-size: 14px; line-height: 20px; font-weight: 600; }
 @utility type-label-md { font-size: 12px; line-height: 16px; font-weight: 600; }
 @utility type-label-sm { font-size: 12px; line-height: 14px; font-weight: 600; }
 @utility type-english-md { font-family: var(--font-english); font-size: 14px; line-height: 20px; font-weight: 500; }
 [lang='en'] body { font-family: var(--font-english); }
+
+/* Arabic never gets negative tracking (breaks letter joins); English
+   headings use Instrument Sans per DESIGN.md. */
+[lang='ar'] .type-display-lg, [lang='ar'] .type-display-md, [lang='ar'] .type-headline-lg { letter-spacing: 0; } /* Arabic */
+[lang='en'] h1, [lang='en'] h2, [lang='en'] h3, [lang='en'] .type-display-lg,
+[lang='en'] .type-display-md, [lang='en'] .type-headline-lg, [lang='en'] .type-headline-md,
+[lang='en'] .type-headline-sm { font-family: var(--font-english); }

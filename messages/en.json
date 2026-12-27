@@ -263,6 +263,6 @@
 	"pattern_panel_today": "Today's bookings",
 	"pattern_panel_revenue": "Today's revenue",
 	"pattern_panel_attendance": "Attendance rate",
-	"pattern_assistant": "AI assistant (24/7)",
-	"pattern_whatsapp": "Automatic WhatsApp confirmation"
+	"pattern_assistant": "Demo assistant",
+	"pattern_whatsapp": "Booking confirmation"
 }

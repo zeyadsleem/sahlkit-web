@@ -58,7 +58,12 @@ export default defineConfig({
 			BETTER_AUTH_URL: 'http://localhost:4173'
 		},
 		url: 'http://localhost:4173',
-		reuseExistingServer: !process.env.CI,
+		// Never reuse a server someone left running: a stale preview serves
+		// HTML referencing asset hashes from an older build, the stylesheet
+		// 404s, and every screen test fails on an unstyled page (phantom
+		// horizontal-overflow / axe-contrast / touch-target failures).
+		// The test:e2e* scripts build first, then this starts that build.
+		reuseExistingServer: false,
 		timeout: 120_000
 	}
 });

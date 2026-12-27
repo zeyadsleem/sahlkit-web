@@ -19,7 +19,7 @@
 		// .dev.vars (gitignored) plus a localhost BETTER_AUTH_URL.
 		"ENVIRONMENT": "production",
 		// Placeholder (generic template): replace with your own workers.dev/custom domain.
-		"BETTER_AUTH_URL": "https://sahlkit-web.example.workers.dev",
+		"BETTER_AUTH_URL": "https://sahlkit-web.zeyadsleem1.workers.dev",
 		"PAYMENT_MODE": "none",
 		"EMAIL_MODE": "log",
 		"SEED_DEMO": "false"
@@ -30,7 +30,7 @@
 			"binding": "DB",
 			"database_name": "sahlkit-db",
 			// Placeholder (generic template): replace with the id from `wrangler d1 create sahlkit-db`.
-			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+			"database_id": "21845ca6-3cd8-4324-a821-330d184e3f38",
 			"migrations_dir": "migrations"
 		}
 	]

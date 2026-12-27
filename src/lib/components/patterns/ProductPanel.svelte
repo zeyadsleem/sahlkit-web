@@ -21,6 +21,7 @@
 		question,
 		answer,
 		confirmation,
+		locale,
 		class: cls
 	}: {
 		title: string;
@@ -30,6 +31,7 @@
 		question: string;
 		answer: string;
 		confirmation: string;
+		locale?: 'ar' | 'en';
 		class?: string;
 	} = $props();
 </script>
@@ -41,14 +43,14 @@
 	<div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
 		<p class="type-label-lg flex items-center gap-2">
 			<span class="size-2.5 rounded-full bg-primary" aria-hidden="true"></span>
-			{title} — {m.pattern_panel_live()}
+			{title} — {m.pattern_panel_live({}, { locale })}
 		</p>
 		<p class="type-label-md text-muted-foreground" dir="ltr">{url}</p>
 	</div>
 
 	<div class="mt-4 grid gap-4 md:grid-cols-12">
 		<div class="flex flex-col gap-3 md:col-span-7">
-			<div class="grid grid-cols-3 gap-2.5">
+			<div class="grid gap-2.5" style="grid-template-columns: repeat({Math.min(kpis.length, 3)}, minmax(0, 1fr))">
 				{#each kpis as kpi (kpi.label)}
 					<div class="rounded-md bg-card p-3">
 						<p class="type-label-md text-muted-foreground">{kpi.label}</p>
@@ -63,6 +65,7 @@
 					time={appt.time}
 					status={appt.status}
 					statusLabel={appt.statusLabel}
+					{locale}
 					class="shadow-none"
 				/>
 			{/each}
@@ -70,10 +73,10 @@
 
 		<div class="flex flex-col gap-3 md:col-span-5">
 			<div class="flex flex-col gap-2.5 rounded-lg border bg-card p-3.5">
-				<ChatBubble from="customer" text={question} />
-				<ChatBubble from="assistant" text={answer} />
+				<ChatBubble from="customer" text={question} {locale} />
+				<ChatBubble from="assistant" text={answer} {locale} />
 			</div>
-			<ChatBubble from="whatsapp" text={confirmation} />
+			<ChatBubble from="whatsapp" text={confirmation} {locale} />
 		</div>
 	</div>
 </section>

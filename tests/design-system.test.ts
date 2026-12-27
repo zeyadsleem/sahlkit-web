@@ -13,12 +13,14 @@ const read = (p: string) => readFileSync(join(root, p), 'utf8');
 describe('Stitch design system', () => {
 	it('loads Cairo 400/600/700/800 + Instrument Sans locally, nothing else', () => {
 		const layout = read('src/routes/+layout.svelte');
-		for (const w of [400, 600, 700, 800]) expect(layout).toContain(`@fontsource/cairo/${w}.css`);
+		for (const w of [400, 500, 600, 700, 800]) expect(layout).toContain(`@fontsource/cairo/${w}.css`);
 		expect(layout).toContain('@fontsource/instrument-sans/');
 		expect(layout).not.toMatch(/tajawal|ibm-plex|fontsource-variable/i);
 		const pkg = read('package.json');
 		expect(pkg).toContain('"@fontsource/cairo"');
 		expect(pkg).toContain('"@fontsource/instrument-sans"');
+		expect(pkg).toContain('"@fontsource/source-code-pro"');
+		expect(layout).toContain('@fontsource/source-code-pro/');
 		expect(pkg).not.toMatch(/tajawal|ibm-plex|fontsource-variable/);
 	});
 
@@ -79,5 +81,81 @@ describe('Stitch design system', () => {
 		])
 			expect(stories).toContain(story);
 		expect(stories).toMatch(/[\u0600-\u06FF]/);
+	});
+
+	it('DESIGN.md (Stitch) exists at root + stitch-export reference', () => {
+		expect(existsSync(join(root, 'DESIGN.md'))).toBe(true);
+		expect(existsSync(join(root, 'docs/design/stitch-export/DESIGN.md'))).toBe(true);
+		expect(read('DESIGN.md').length).toBeGreaterThan(2000);
+	});
+
+	it('semantic tokens exist; no raw amber/emerald in core ui or patterns', () => {
+		const identity = read('src/identity.css');
+		for (const t of ['--success:', '--warning:', '--info:', '--gold-foreground:', '--destructive-foreground:', '--brand:', '--whatsapp:'])
+			expect(identity, t).toContain(t);
+		const app = read('src/app.css');
+		for (const t of ['--color-success:', '--color-warning:', '--color-info:', '--color-gold-foreground:', '--color-destructive-foreground:', '--color-brand:'])
+			expect(app, t).toContain(t);
+		const core = ['button', 'badge', 'alert', 'dialog', 'sheet', 'drawer', 'tabs', 'label', 'input', 'card', 'empty', 'typography'];
+		for (const dir of core)
+			for (const file of readdirSync(join(root, 'src/lib/components/ui', dir)))
+				if (/\.(svelte|ts)$/.test(file) && !file.includes('.stories.')) {
+					const src = readFileSync(join(root, 'src/lib/components/ui', dir, file), 'utf8');
+					expect(src, `${dir}/${file}`).not.toMatch(/\b(amber|emerald)-\d/);
+					expect(src, `${dir}/${file}`).not.toContain('cn-font-heading');
+					expect(src, `${dir}/${file}`).not.toContain('tracking-tight');
+					expect(src, `${dir}/${file}`).not.toMatch(/backdrop-blur/);
+				}
+		for (const file of readdirSync(join(root, 'src/lib/components/patterns')))
+			if (file.endsWith('.svelte') && !file.includes('.stories.')) {
+				const src = readFileSync(join(root, 'src/lib/components/patterns', file), 'utf8');
+				expect(src, file).not.toMatch(/\b(amber|emerald)-\d/);
+			}
+	});
+
+	it('core ui uses type-* scale, no ad-hoc text sizes, radius stays on scale', () => {
+		const core = ['button', 'badge', 'alert', 'dialog', 'sheet', 'drawer', 'tabs', 'label', 'input', 'card', 'empty', 'typography'];
+		for (const dir of core)
+			for (const file of readdirSync(join(root, 'src/lib/components/ui', dir)))
+				if (/\.(svelte|ts)$/.test(file) && !file.includes('.stories.')) {
+					const src = readFileSync(join(root, 'src/lib/components/ui', dir, file), 'utf8');
+					expect(src, `${dir}/${file} ad-hoc text size`).not.toMatch(
+						/(?<![\w-])text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl)(?![\w-])/
+					);
+					expect(src, `${dir}/${file} off-scale radius`).not.toMatch(
+						/rounded-(2xl|3xl|4xl)\b|rounded-\[(?!var\(--radius)/ 
+					);
+				}
+		const app = read('src/app.css');
+		expect(app).not.toContain('type-body-sm2');
+		expect(app).not.toContain('backdrop-filter');
+	});
+
+	it('manifest lists signature patterns; registry overwrite is guarded', () => {
+		const manifest = JSON.parse(read('docs/components-manifest.json'));
+		const patterns = manifest.components.filter((c: { category: string }) => c.category === 'pattern');
+		expect(patterns.map((c: { name: string }) => c.name).sort()).toEqual([
+			'AppointmentCard', 'ChatBubble', 'ProductPanel', 'StatusChip'
+		]);
+		const installer = read('scripts/install-shadcn-registry.mjs');
+		expect(installer).toContain('--force-adapted');
+		expect(installer).toContain('postInstall');
+	});
+
+	it('landing numbers match manifest + story count', () => {
+		const landing = read('src/routes/+page.svelte');
+		if (!landing.includes('stat_stories')) return; // product landings differ
+		expect(landing).toContain('componentManifest.length');
+		let stories = 0;
+		const walk = (dir: string) => {
+			for (const e of readdirSync(dir, { withFileTypes: true })) {
+				const fp = join(dir, e.name);
+				if (e.isDirectory()) walk(fp);
+				else if (e.name.endsWith('.stories.svelte'))
+					stories += (readFileSync(fp, 'utf8').match(/<Story name=/g) ?? []).length;
+			}
+		};
+		walk(join(root, 'src'));
+		expect(landing).toContain(`dir="ltr">${stories}</dd>`);
 	});
 });

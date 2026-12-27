@@ -29,6 +29,9 @@ importers:
       '@fontsource/instrument-sans':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/source-code-pro':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@hono/zod-validator':
         specifier: ^0.9.1
         version: 0.9.2(hono@5.0.5)(zod@4.6.7)
@@ -1293,6 +1296,9 @@ packages:
 
   '@fontsource/instrument-sans@6.0.0':
     resolution: {integrity: sha512-5It9zpRdEV/Wajl2mVsX9aJtpxNJYbAnfTycJk6/I5lpE+V14A8ms9BLRYH9QgHUR2zXyCyP/WUrnkBylkKbtQ==}
+
+  '@fontsource/source-code-pro@6.0.1':
+    resolution: {integrity: sha512-WOYcq4/L8VcBLfUdG+eM3hD62rCuTWQzW0wSDoR1zYkun7b0dyY5/dqo7K2ove9+S5kbAb5LG+ADBaNkHjpbgg==}
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -5970,6 +5976,8 @@ snapshots:
   '@fontsource/cairo@6.0.0': {}
 
   '@fontsource/instrument-sans@6.0.0': {}
+
+  '@fontsource/source-code-pro@6.0.1': {}
 
   '@hapi/hoek@9.3.0':
     optional: true

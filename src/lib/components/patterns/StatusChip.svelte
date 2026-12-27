@@ -7,29 +7,36 @@
 	let {
 		status,
 		label,
+		locale,
 		class: cls
-	}: { status: AppointmentStatus; label?: string; class?: string } = $props();
+	}: {
+		status: AppointmentStatus;
+		label?: string;
+		/** Render labels in this locale regardless of the app locale (stories/matrix). */
+		locale?: 'ar' | 'en';
+		class?: string;
+	} = $props();
 
 	const styles: Record<AppointmentStatus, string> = {
-		confirmed: 'bg-primary/10 text-primary',
-		pending: 'bg-gold/20 text-amber-700 dark:text-amber-300',
+		confirmed: 'bg-success/10 text-success',
+		pending: 'bg-warning/15 text-warning',
 		cancelled: 'bg-destructive/10 text-destructive',
 		completed: 'bg-secondary text-secondary-foreground',
 		no_show: 'bg-muted text-muted-foreground'
 	};
 	const dots: Record<AppointmentStatus, string> = {
-		confirmed: 'bg-primary',
-		pending: 'bg-gold',
+		confirmed: 'bg-success',
+		pending: 'bg-warning',
 		cancelled: 'bg-destructive',
 		completed: 'bg-secondary-foreground',
 		no_show: 'bg-muted-foreground'
 	};
 	const labels: Record<AppointmentStatus, () => string> = {
-		confirmed: () => m.pattern_status_confirmed(),
-		pending: () => m.pattern_status_pending(),
-		cancelled: () => m.pattern_status_cancelled(),
-		completed: () => m.pattern_status_completed(),
-		no_show: () => m.pattern_status_no_show()
+		confirmed: () => m.pattern_status_confirmed({}, { locale }),
+		pending: () => m.pattern_status_pending({}, { locale }),
+		cancelled: () => m.pattern_status_cancelled({}, { locale }),
+		completed: () => m.pattern_status_completed({}, { locale }),
+		no_show: () => m.pattern_status_no_show({}, { locale })
 	};
 </script>
 

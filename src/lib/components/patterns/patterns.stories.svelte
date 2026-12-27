@@ -9,7 +9,7 @@
 
 	const arPanel = {
 		title: 'لوحة عيادات نور لطب الأسنان',
-		url: 'mawid.app/book/noor-clinic',
+		url: 'example.com/book/noor-clinic',
 		kpis: [
 			{ label: 'حجوزات اليوم', value: '14' },
 			{ label: 'إيرادات اليوم', value: '11,400 ج.م' },
@@ -25,7 +25,7 @@
 	};
 	const enPanel = {
 		title: 'Noor Dental Clinics dashboard',
-		url: 'mawid.app/book/noor-clinic',
+		url: 'example.com/book/noor-clinic',
 		kpis: [
 			{ label: "Today's bookings", value: '14' },
 			{ label: "Today's revenue", value: 'EGP 11,400' },
@@ -41,19 +41,19 @@
 	};
 </script>
 
-{#snippet panel(data: typeof arPanel)}
-	<div class="w-[min(56rem,calc(100vw-2rem))]"><ProductPanel {...data} /></div>
+{#snippet panel(data: typeof arPanel, locale: 'ar' | 'en')}
+	<div class="w-[min(56rem,calc(100vw-2rem))]"><ProductPanel {...data} {locale} /></div>
 {/snippet}
 
-<Story name="ProductPanel Arabic Light">{@render panel(arPanel)}</Story>
+<Story name="ProductPanel Arabic Light">{@render panel(arPanel, 'ar')}</Story>
 <Story name="ProductPanel Arabic Dark">
-	<div class="dark rounded-lg bg-background p-4 text-foreground">{@render panel(arPanel)}</div>
+	<div class="dark rounded-lg bg-background p-4 text-foreground">{@render panel(arPanel, 'ar')}</div>
 </Story>
 <Story name="ProductPanel English Light">
-	<div dir="ltr" lang="en">{@render panel(enPanel)}</div>
+	<div dir="ltr" lang="en">{@render panel(enPanel, 'en')}</div>
 </Story>
 <Story name="ProductPanel English Dark">
-	<div dir="ltr" lang="en" class="dark rounded-lg bg-background p-4 text-foreground">{@render panel(enPanel)}</div>
+	<div dir="ltr" lang="en" class="dark rounded-lg bg-background p-4 text-foreground">{@render panel(enPanel, 'en')}</div>
 </Story>
 
 <Story name="AppointmentCard Arabic">
@@ -64,7 +64,7 @@
 </Story>
 <Story name="AppointmentCard English Dark">
 	<div dir="ltr" lang="en" class="dark w-[min(28rem,calc(100vw-2rem))] rounded-lg bg-background p-4 text-foreground">
-		<AppointmentCard name="Nourhan Tarek" detail="Cleaning & polish • Dr. Sara El-Naggar" time="11:30 AM" status="confirmed" statusLabel="Confirmed" />
+		<AppointmentCard name="Nourhan Tarek" detail="Cleaning & polish • Dr. Sara El-Naggar" time="11:30 AM" status="confirmed" locale="en" />
 	</div>
 </Story>
 
@@ -76,8 +76,9 @@
 </Story>
 <Story name="StatusChip English Dark">
 	<div dir="ltr" lang="en" class="dark flex flex-wrap gap-2 rounded-lg bg-background p-4 text-foreground">
-		<StatusChip status="confirmed" label="Confirmed" /><StatusChip status="pending" label="Pending" />
-		<StatusChip status="cancelled" label="Cancelled" />
+		<StatusChip status="confirmed" locale="en" /><StatusChip status="pending" locale="en" />
+		<StatusChip status="completed" locale="en" /><StatusChip status="cancelled" locale="en" />
+		<StatusChip status="no_show" locale="en" />
 	</div>
 </Story>
 
@@ -91,7 +92,36 @@
 <Story name="ChatBubble English Dark">
 	<div dir="ltr" lang="en" class="dark flex w-[min(28rem,calc(100vw-2rem))] flex-col gap-3 rounded-lg bg-background p-4 text-foreground">
 		<ChatBubble from="customer" text="Can I book tomorrow at 5 PM?" />
-		<ChatBubble from="assistant" title="AI assistant (24/7)" text="Of course — tomorrow 5:00 PM is available. Booked!" />
-		<ChatBubble from="whatsapp" title="WhatsApp confirmation" text="Your appointment is booked — tomorrow 5:00 PM" />
+		<ChatBubble from="assistant" locale="en" text="Of course — tomorrow 5:00 PM is available. Booked!" />
+		<ChatBubble from="whatsapp" locale="en" text="Your appointment is booked — tomorrow 5:00 PM" />
+	</div>
+</Story>
+
+<Story name="Matrix English Light">
+	<div dir="ltr" lang="en" class="flex w-[min(28rem,calc(100vw-2rem))] flex-col gap-3">
+		<AppointmentCard name="Nourhan Tarek" detail="Cleaning & polish • Dr. Sara El-Naggar" time="11:30 AM" status="pending" locale="en" />
+		<AppointmentCard name="Karim Abdelrahman" detail="Consultation • Dr. Omar Farouk" time="12:30 PM" status="no_show" locale="en" />
+		<div class="flex flex-wrap gap-2">
+			<StatusChip status="confirmed" locale="en" /><StatusChip status="pending" locale="en" />
+			<StatusChip status="completed" locale="en" /><StatusChip status="cancelled" locale="en" />
+			<StatusChip status="no_show" locale="en" />
+		</div>
+		<ChatBubble from="customer" locale="en" text="Can I book tomorrow at 5 PM?" />
+		<ChatBubble from="assistant" locale="en" text="Of course — tomorrow 5:00 PM is available. Booked!" />
+		<ChatBubble from="whatsapp" locale="en" text="Your appointment is booked — tomorrow 5:00 PM" />
+	</div>
+</Story>
+
+<Story name="Matrix Arabic Dark">
+	<div dir="rtl" lang="ar" class="dark flex w-[min(28rem,calc(100vw-2rem))] flex-col gap-3 rounded-lg bg-background p-4 text-foreground">
+		<AppointmentCard name="نورهان طارق" detail="تنظيف وتلميع • د. سارة النجار" time="11:30 ص" status="pending" locale="ar" />
+		<div class="flex flex-wrap gap-2">
+			<StatusChip status="confirmed" locale="ar" /><StatusChip status="pending" locale="ar" />
+			<StatusChip status="completed" locale="ar" /><StatusChip status="cancelled" locale="ar" />
+			<StatusChip status="no_show" locale="ar" />
+		</div>
+		<ChatBubble from="customer" locale="ar" text="ممكن أحجز بكرة 5 مساءً؟" />
+		<ChatBubble from="assistant" locale="ar" text="أكيد! الموعد متاح غداً 5:00 م. تم تأكيد الحجز." />
+		<ChatBubble from="whatsapp" locale="ar" text="تم حجز موعدك — غداً 5:00 م" />
 	</div>
 </Story>

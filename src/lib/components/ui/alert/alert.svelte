@@ -5,14 +5,14 @@
 	import type { Snippet } from 'svelte';
 
 	export const alertVariants = tv({
-		base: 'relative flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-start text-sm [&_svg]:mt-0.5 [&_svg]:size-5 [&_svg]:shrink-0',
+		base: 'type-body-md relative flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-start [&_svg]:mt-0.5 [&_svg]:size-5 [&_svg]:shrink-0',
 		variants: {
 			variant: {
 				default: 'border-border bg-card text-card-foreground',
-				info: 'border-primary/30 bg-primary/10 text-foreground [&>svg]:text-primary',
-				success: 'border-primary/30 bg-primary/10 text-foreground [&>svg]:text-primary',
+				info: 'border-info/30 bg-info/10 text-foreground [&>svg]:text-info',
+				success: 'border-success/30 bg-success/10 text-foreground [&>svg]:text-success',
 				warning:
-					'border-gold/50 bg-gold/15 text-foreground [&>svg]:text-amber-700 dark:[&>svg]:text-amber-300',
+					'border-warning/50 bg-warning/10 text-foreground [&>svg]:text-warning',
 				destructive: 'border-destructive/40 bg-destructive/10 text-foreground [&>svg]:text-destructive'
 			}
 		},

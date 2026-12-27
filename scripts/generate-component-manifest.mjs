@@ -70,8 +70,26 @@ const components = readdirSync(uiDir, { withFileTypes: true })
 		};
 	});
 
+// Signature patterns are first-class manifest entries (category 'pattern'),
+// so agents/consumers discover ProductPanel/AppointmentCard/StatusChip/
+// ChatBubble next to the ui primitives instead of reinventing them.
+const patternsDir = join(root, 'src/lib/components/patterns');
+const patternStory = readFileSync(join(patternsDir, 'patterns.stories.svelte'), 'utf8');
+const patternTitle = patternStory.match(/title: '([^']+)'/)?.[1] ?? null;
+for (const file of readdirSync(patternsDir).sort()) {
+	if (!file.endsWith('.svelte') || file.includes('.stories.')) continue;
+	components.push({
+		name: file.replace(/\.svelte$/, ''),
+		category: 'pattern',
+		source: 'signature-pattern',
+		story: patternTitle,
+		rtlStory: true,
+		files: [file]
+	});
+}
+
 const manifest = {
-	generatedFrom: 'src/lib/components/ui',
+	generatedFrom: 'src/lib/components/ui + src/lib/components/patterns',
 	style: JSON.parse(readFileSync(join(root, 'components.json'), 'utf8')).style,
 	count: components.length,
 	components

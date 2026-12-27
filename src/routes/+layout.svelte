@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '@fontsource/cairo/400.css';
+	import '@fontsource/cairo/500.css';
 	import '@fontsource/cairo/600.css';
 	import '@fontsource/cairo/700.css';
 	import '@fontsource/cairo/800.css';
@@ -7,6 +8,8 @@
 	import '@fontsource/instrument-sans/500.css';
 	import '@fontsource/instrument-sans/600.css';
 	import '@fontsource/instrument-sans/700.css';
+	import '@fontsource/source-code-pro/400.css';
+	import '@fontsource/source-code-pro/600.css';
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';

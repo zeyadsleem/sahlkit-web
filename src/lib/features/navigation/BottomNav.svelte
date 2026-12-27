@@ -17,7 +17,7 @@
      that morphs between tabs via a shared view-transition-name (native
      web animation), plus a CSS transition fallback. -->
 <nav
-	class="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid border-t bg-card/95 backdrop-blur sm:hidden"
+	class="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid border-t bg-card sm:hidden"
 	style="grid-template-columns: repeat({items.length}, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom)"
 	aria-label={label}
 >

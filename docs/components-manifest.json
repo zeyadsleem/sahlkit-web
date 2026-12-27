@@ -1,7 +1,7 @@
 {
-	"generatedFrom": "src/lib/components/ui",
+	"generatedFrom": "src/lib/components/ui + src/lib/components/patterns",
 	"style": "nova",
-	"count": 67,
+	"count": 71,
 	"components": [
 		{
 			"name": "accordion",
@@ -23,7 +23,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Alert",
 			"rtlStory": true,
-			"files": ["alert.svelte", "index.ts"]
+			"files": [
+				"alert.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "alert-dialog",
@@ -53,7 +56,10 @@
 			"source": "shadcn-registry",
 			"story": "UI/AspectRatio",
 			"rtlStory": true,
-			"files": ["aspect-ratio.svelte", "index.ts"]
+			"files": [
+				"aspect-ratio.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "attachment",
@@ -97,7 +103,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Badge",
 			"rtlStory": true,
-			"files": ["badge.svelte", "index.ts"]
+			"files": [
+				"badge.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "breadcrumb",
@@ -138,7 +147,11 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Button",
 			"rtlStory": true,
-			"files": ["button-variants.ts", "button.svelte", "index.ts"]
+			"files": [
+				"button-variants.ts",
+				"button.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "button-group",
@@ -189,7 +202,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Card",
 			"rtlStory": true,
-			"files": ["card.svelte", "index.ts"]
+			"files": [
+				"card.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "carousel",
@@ -227,7 +243,10 @@
 			"source": "shadcn-registry",
 			"story": "UI/Checkbox",
 			"rtlStory": true,
-			"files": ["checkbox.svelte", "index.ts"]
+			"files": [
+				"checkbox.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "code-block",
@@ -268,7 +287,10 @@
 			"source": "composition",
 			"story": "UI/Combobox",
 			"rtlStory": true,
-			"files": ["combobox.svelte", "index.ts"]
+			"files": [
+				"combobox.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "command",
@@ -323,7 +345,11 @@
 			"source": "composition",
 			"story": "UI/DataTable",
 			"rtlStory": true,
-			"files": ["data-table-demo.svelte", "data-table.svelte", "index.ts"]
+			"files": [
+				"data-table-demo.svelte",
+				"data-table.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "date-picker",
@@ -331,7 +357,10 @@
 			"source": "composition",
 			"story": "UI/DatePicker",
 			"rtlStory": true,
-			"files": ["date-picker.svelte", "index.ts"]
+			"files": [
+				"date-picker.svelte",
+				"index.ts"
+			]
 		},
 		{
 			"name": "dialog",
@@ -457,7 +486,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Input",
 			"rtlStory": true,
-			"files": ["index.ts", "input.svelte"]
+			"files": [
+				"index.ts",
+				"input.svelte"
+			]
 		},
 		{
 			"name": "input-group",
@@ -516,7 +548,11 @@
 			"source": "shadcn-registry",
 			"story": "UI/Kbd",
 			"rtlStory": true,
-			"files": ["index.ts", "kbd-group.svelte", "kbd.svelte"]
+			"files": [
+				"index.ts",
+				"kbd-group.svelte",
+				"kbd.svelte"
+			]
 		},
 		{
 			"name": "label",
@@ -524,7 +560,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Label",
 			"rtlStory": true,
-			"files": ["index.ts", "label.svelte"]
+			"files": [
+				"index.ts",
+				"label.svelte"
+			]
 		},
 		{
 			"name": "marker",
@@ -675,7 +714,10 @@
 			"source": "shadcn-registry",
 			"story": "UI/Progress",
 			"rtlStory": true,
-			"files": ["index.ts", "progress.svelte"]
+			"files": [
+				"index.ts",
+				"progress.svelte"
+			]
 		},
 		{
 			"name": "questionnaire",
@@ -708,7 +750,11 @@
 			"source": "shadcn-registry",
 			"story": "UI/RadioGroup",
 			"rtlStory": true,
-			"files": ["index.ts", "radio-group-item.svelte", "radio-group.svelte"]
+			"files": [
+				"index.ts",
+				"radio-group-item.svelte",
+				"radio-group.svelte"
+			]
 		},
 		{
 			"name": "range-calendar",
@@ -744,7 +790,11 @@
 			"source": "shadcn-registry",
 			"story": "UI/Resizable",
 			"rtlStory": true,
-			"files": ["index.ts", "resizable-handle.svelte", "resizable-pane-group.svelte"]
+			"files": [
+				"index.ts",
+				"resizable-handle.svelte",
+				"resizable-pane-group.svelte"
+			]
 		},
 		{
 			"name": "responsive-image",
@@ -752,7 +802,11 @@
 			"source": "composition",
 			"story": "UI/ResponsiveImage",
 			"rtlStory": true,
-			"files": ["index.ts", "responsive-image.svelte", "types.ts"]
+			"files": [
+				"index.ts",
+				"responsive-image.svelte",
+				"types.ts"
+			]
 		},
 		{
 			"name": "scroll-area",
@@ -760,7 +814,11 @@
 			"source": "shadcn-registry",
 			"story": "UI/ScrollArea",
 			"rtlStory": true,
-			"files": ["index.ts", "scroll-area-scrollbar.svelte", "scroll-area.svelte"]
+			"files": [
+				"index.ts",
+				"scroll-area-scrollbar.svelte",
+				"scroll-area.svelte"
+			]
 		},
 		{
 			"name": "select",
@@ -768,7 +826,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Select",
 			"rtlStory": true,
-			"files": ["index.ts", "select.svelte"]
+			"files": [
+				"index.ts",
+				"select.svelte"
+			]
 		},
 		{
 			"name": "separator",
@@ -776,7 +837,10 @@
 			"source": "shadcn-registry",
 			"story": "UI/Separator",
 			"rtlStory": true,
-			"files": ["index.ts", "separator.svelte"]
+			"files": [
+				"index.ts",
+				"separator.svelte"
+			]
 		},
 		{
 			"name": "sheet",
@@ -839,7 +903,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Skeleton",
 			"rtlStory": true,
-			"files": ["index.ts", "skeleton.svelte"]
+			"files": [
+				"index.ts",
+				"skeleton.svelte"
+			]
 		},
 		{
 			"name": "slider",
@@ -847,7 +914,10 @@
 			"source": "shadcn-registry",
 			"story": "UI/Slider",
 			"rtlStory": true,
-			"files": ["index.ts", "slider.svelte"]
+			"files": [
+				"index.ts",
+				"slider.svelte"
+			]
 		},
 		{
 			"name": "sonner",
@@ -855,7 +925,11 @@
 			"source": "shadcn-registry",
 			"story": "UI/Sonner",
 			"rtlStory": true,
-			"files": ["index.ts", "sonner-demo.svelte", "sonner.svelte"]
+			"files": [
+				"index.ts",
+				"sonner-demo.svelte",
+				"sonner.svelte"
+			]
 		},
 		{
 			"name": "spinner",
@@ -863,7 +937,10 @@
 			"source": "shadcn-registry",
 			"story": "UI/Spinner",
 			"rtlStory": true,
-			"files": ["index.ts", "spinner.svelte"]
+			"files": [
+				"index.ts",
+				"spinner.svelte"
+			]
 		},
 		{
 			"name": "switch",
@@ -871,7 +948,10 @@
 			"source": "shadcn-adapted",
 			"story": "UI/Switch",
 			"rtlStory": true,
-			"files": ["index.ts", "switch.svelte"]
+			"files": [
+				"index.ts",
+				"switch.svelte"
+			]
 		},
 		{
 			"name": "table",
@@ -913,7 +993,10 @@
 			"source": "shadcn-registry",
 			"story": "UI/Textarea",
 			"rtlStory": true,
-			"files": ["index.ts", "textarea.svelte"]
+			"files": [
+				"index.ts",
+				"textarea.svelte"
+			]
 		},
 		{
 			"name": "toggle",
@@ -921,7 +1004,11 @@
 			"source": "shadcn-registry",
 			"story": "UI/Toggle",
 			"rtlStory": true,
-			"files": ["index.ts", "toggle-variants.ts", "toggle.svelte"]
+			"files": [
+				"index.ts",
+				"toggle-variants.ts",
+				"toggle.svelte"
+			]
 		},
 		{
 			"name": "toggle-group",
@@ -929,7 +1016,11 @@
 			"source": "shadcn-registry",
 			"story": "UI/ToggleGroup",
 			"rtlStory": true,
-			"files": ["index.ts", "toggle-group-item.svelte", "toggle-group.svelte"]
+			"files": [
+				"index.ts",
+				"toggle-group-item.svelte",
+				"toggle-group.svelte"
+			]
 		},
 		{
 			"name": "tooltip",
@@ -971,7 +1062,50 @@
 			"source": "composition",
 			"story": "UI/Typography",
 			"rtlStory": true,
-			"files": ["index.ts", "typography.svelte"]
+			"files": [
+				"index.ts",
+				"typography.svelte"
+			]
+		},
+		{
+			"name": "AppointmentCard",
+			"category": "pattern",
+			"source": "signature-pattern",
+			"story": "Patterns/Signature",
+			"rtlStory": true,
+			"files": [
+				"AppointmentCard.svelte"
+			]
+		},
+		{
+			"name": "ChatBubble",
+			"category": "pattern",
+			"source": "signature-pattern",
+			"story": "Patterns/Signature",
+			"rtlStory": true,
+			"files": [
+				"ChatBubble.svelte"
+			]
+		},
+		{
+			"name": "ProductPanel",
+			"category": "pattern",
+			"source": "signature-pattern",
+			"story": "Patterns/Signature",
+			"rtlStory": true,
+			"files": [
+				"ProductPanel.svelte"
+			]
+		},
+		{
+			"name": "StatusChip",
+			"category": "pattern",
+			"source": "signature-pattern",
+			"story": "Patterns/Signature",
+			"rtlStory": true,
+			"files": [
+				"StatusChip.svelte"
+			]
 		}
 	]
 }

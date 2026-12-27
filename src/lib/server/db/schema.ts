@@ -325,6 +325,12 @@ export const booking = sqliteTable(
 		customerName: text('customer_name').notNull(),
 		phone: text('phone').notNull(),
 		serviceName: text('service_name').notNull().default(''),
+		// Public guest booking (0004): provider-scoped slot claim + idempotency.
+		serviceId: text('service_id'),
+		providerId: text('provider_id'),
+		pricePiasters: integer('price_piasters').notNull().default(0),
+		paidPiasters: integer('paid_piasters').notNull().default(0),
+		idempotencyKey: text('idempotency_key'),
 		startsAt: integer('starts_at', { mode: 'timestamp_ms' }).notNull(),
 		endsAt: integer('ends_at', { mode: 'timestamp_ms' }).notNull(),
 		timezone: text('timezone').notNull().default('Africa/Cairo'),

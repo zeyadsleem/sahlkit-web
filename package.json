@@ -48,6 +48,7 @@
 		"@better-auth/api-key": "1.7.32",
 		"@fontsource/cairo": "^6.0.0",
 		"@fontsource/instrument-sans": "^6.0.0",
+		"@fontsource/source-code-pro": "^6.0.1",
 		"@hono/zod-validator": "^0.9.1",
 		"@inlang/paraglide-js": "^3.5.1",
 		"@internationalized/date": "^3.12.4",

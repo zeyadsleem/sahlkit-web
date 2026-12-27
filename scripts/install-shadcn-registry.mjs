@@ -22,6 +22,37 @@ const config = JSON.parse(readFileSync(join(root, 'components.json'), 'utf8'));
 const style = config.style ?? 'nova';
 const registryBase = `${config.registry ?? 'https://shadcn-svelte.com/registry'}/styles/${style}`;
 const overwrite = process.argv.includes('--overwrite');
+const forceAdapted = process.argv.includes('--force-adapted');
+// Components carrying SahlKit adaptations (type-* scale, semantic tokens,
+// RTL). Overwriting them with raw registry files erases the design system,
+// so it needs BOTH flags, named explicitly by a human/agent decision.
+const ADAPTED = new Set([
+	'button', 'input', 'label', 'select', 'switch', 'badge', 'card',
+	'skeleton', 'alert', 'table', 'dialog', 'sheet', 'drawer', 'tabs',
+	'empty', 'typography'
+]);
+if (overwrite && !forceAdapted) {
+	console.error(
+		'Refusing --overwrite: it would erase SahlKit adaptations in ' +
+			[...ADAPTED].join(', ') +
+			'. Re-run with --overwrite --force-adapted only if you intend to ' +
+			're-apply the type-*/token/RTL adaptations afterwards (post-install ' +
+			'transforms below cover the mechanical part).'
+	);
+	process.exit(2);
+}
+
+/** Mechanical post-install transforms: re-apply design-system rules to
+ *  freshly installed registry files (dead cn-font-heading, Arabic
+ *  tracking-tight, backdrop blur, raw amber). */
+function postInstall(content) {
+	return content
+		.replace(/cn-font-heading\s*/g, '')
+		.replace(/\s*tracking-tight/g, '')
+		.replace(/\s*supports-backdrop-filter:backdrop-blur-xs/g, '')
+		.replace(/text-amber-700 dark:text-amber-300/g, 'text-warning')
+		.replace(/text-amber-950/g, 'text-gold-foreground');
+}
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 
 const aliasMap = [
@@ -99,7 +130,7 @@ for (const item of uiItems) {
 		const target = file.target.replace(/^\$UI\$\//, '');
 		const dest = join(root, 'src/lib/components/ui', target);
 		mkdirSync(dirname(dest), { recursive: true });
-		writeFileSync(dest, transformIcons(applyAliases(file.content)));
+		writeFileSync(dest, postInstall(transformIcons(applyAliases(file.content))));
 	}
 	installed++;
 	console.log(`installed ${item.name}`);

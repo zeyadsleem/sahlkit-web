@@ -12,6 +12,6 @@
 <DialogPrimitive.Title
 	bind:ref
 	data-slot="dialog-title"
-	class={cn("cn-font-heading text-base leading-none font-medium", className)}
+	class={cn("type-title-md", className)}
 	{...restProps}
 />
