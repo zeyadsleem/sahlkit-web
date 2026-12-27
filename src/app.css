@@ -160,7 +160,10 @@ h3 {
 }
 @utility pattern-bg {
 	background-image:
-		radial-gradient(color-mix(in oklab, var(--brand, var(--primary)) 16%, transparent) 1.2px, transparent 1.3px),
+		radial-gradient(
+			color-mix(in oklab, var(--brand, var(--primary)) 16%, transparent) 1.2px,
+			transparent 1.3px
+		),
 		radial-gradient(color-mix(in oklab, var(--gold) 22%, transparent) 1.2px, transparent 1.3px);
 	background-size:
 		34px 34px,

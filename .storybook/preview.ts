@@ -39,8 +39,14 @@ export default definePreview({
 	globalTypes: {
 		dir: { description: 'Direction', toolbar: { title: 'Dir', items: ['rtl', 'ltr'] } },
 		theme: { description: 'Theme', toolbar: { title: 'Theme', items: ['light', 'dark'] } },
-		density: { description: 'Density', toolbar: { title: 'Density', items: ['comfortable', 'compact'] } },
-		radius: { description: 'Radius', toolbar: { title: 'Radius', items: ['0.375rem', '0rem', '0.75rem'] } }
+		density: {
+			description: 'Density',
+			toolbar: { title: 'Density', items: ['comfortable', 'compact'] }
+		},
+		radius: {
+			description: 'Radius',
+			toolbar: { title: 'Radius', items: ['0.375rem', '0rem', '0.75rem'] }
+		}
 	},
 	initialGlobals: { dir: 'rtl', theme: 'light', density: 'comfortable', radius: '0.375rem' },
 	decorators: [
