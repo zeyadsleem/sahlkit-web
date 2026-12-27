@@ -52,8 +52,11 @@
 	--font-sans: var(--identity-font-sans);
 	--font-display: var(--identity-font-display);
 }
+html,
 body {
 	overflow-x: clip;
+}
+body {
 	background: var(--background);
 	color: var(--foreground);
 	font-family: var(--font-sans);
@@ -246,6 +249,12 @@ h3 {
 /* Flexible canvas (Stitch design-system lesson): tokens drive width,
    gutter, density and type so a project can be expressive without
    forking components. Sections may opt into bleed/full-bleed freely. */
+:root {
+	--layout-max: 84rem;
+	--layout-gutter: clamp(1rem, 4vw, 2rem);
+	--section-y: clamp(3rem, 8vw, 5rem);
+	--type-display: clamp(2.6rem, 8vw, 5.5rem);
+}
 @utility canvas {
 	width: 100%;
 	max-width: var(--layout-max);

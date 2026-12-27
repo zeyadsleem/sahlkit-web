@@ -54,7 +54,7 @@
 	})}<\/script>`}
 </svelte:head>
 
-<section class="mesh-bg relative -mx-4 overflow-hidden rounded-lg sm:-mx-6 lg:-mx-8">
+<section class="mesh-bg relative overflow-hidden rounded-lg">
 	<div class="pattern-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]" aria-hidden="true"></div>
 	<div class="relative grid items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:px-14 lg:py-20">
 		<div class="animate-fade-up text-center lg:text-start">
