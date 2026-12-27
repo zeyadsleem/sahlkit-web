@@ -61,5 +61,8 @@
   assets/icon generously first; generate ALL pages mobile+desktop,
   dark+light, every state; review against the need (no old/duplicate);
   then copy Stitch `DESIGN.md` verbatim into the repo — mandatory, not
-  optional. Template is a space for creativity, not a restriction.
+  optional. If Stitch exports code, take that code as the implementation
+  base together with `DESIGN.md` and save both in the repo (export kept
+  as-is in a reference folder, e.g. `docs/design/stitch-export/`).
+  Template is a space for creativity, not a restriction.
   Full method: docs/stitch-workflow.md.
