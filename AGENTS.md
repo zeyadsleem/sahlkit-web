@@ -56,3 +56,10 @@
   Storybook Identity/Preview. Contrast AA light+dark gate
   (pnpm run check:identity, tests/identity.test.ts); spacing capped
   0.25rem (above overflowed RTL stories). Docs: docs/identity.md.
+- Stitch workflow (Zeyad, 2026-12-27, basic step): before building any UI,
+  give Stitch the PRD, user flows per role, and Muse-generated project
+  assets/icon generously first; generate ALL pages mobile+desktop,
+  dark+light, every state; review against the need (no old/duplicate);
+  then copy Stitch `DESIGN.md` verbatim into the repo — mandatory, not
+  optional. Template is a space for creativity, not a restriction.
+  Full method: docs/stitch-workflow.md.
