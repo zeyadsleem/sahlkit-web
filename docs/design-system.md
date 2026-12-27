@@ -44,3 +44,6 @@ CSS, `matchMedia` check before View Transitions, `motion-reduce:` variants
 in components); durations stay fast (~200–300ms navigation); animation
 never blocks input or hides content if it fails to run. Playwright visual
 tests disable animations and emulate reduced motion for determinism.
+
+## Component library review (2026-12-27)
+Evaluated shadcn-svelte/Bits UI (adopted), Skeleton, Flowbite Svelte, Melt UI, SMUI. Keeping one UI library: shadcn-svelte on Bits UI, already Arabic RTL tested in Storybook; adding a second styled system would duplicate components and break the RTL gate. Default radius is now 0.375rem across identity presets.
