@@ -67,7 +67,7 @@
 <ModeWatcher />
 <QueryClientProvider client={queryClient}>
 	<div class="min-h-dvh">
-		<header class="mx-auto flex w-full max-w-6xl flex-nowrap items-center justify-between gap-1.5 px-2.5 py-3 min-[400px]:px-3 sm:gap-2 sm:px-4 sm:py-4">
+		<header class="canvas flex flex-nowrap items-center justify-between gap-1.5 px-2.5 py-3 min-[400px]:px-3 sm:gap-2 sm:px-4 sm:py-4">
 			<a href="/" class="flex min-h-11 shrink-0 items-center whitespace-nowrap font-display text-base font-extrabold min-[400px]:text-lg sm:text-xl">{m.app_name()}</a>
 			<nav class="flex min-w-0 flex-nowrap items-center justify-end gap-1 sm:gap-1.5">
 				<Button
@@ -94,7 +94,7 @@
 				{/if}
 			</nav>
 		</header>
-		<main class="mx-auto w-full max-w-6xl px-4 pb-24 sm:pb-16">{@render children()}</main>
+		<main class="canvas pb-24 sm:pb-16">{@render children()}</main>
 		{#if data.user}
 			<!-- Mobile bottom nav (max 4): clear targets, 56px tall. -->
 			<nav

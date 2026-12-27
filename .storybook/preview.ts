@@ -33,6 +33,32 @@ async function ensureWorker() {
 }
 
 export default definePreview({
+	// Kinney/Storybook review: stories are the design-system contract.
+	// Toolbar globals exercise every story RTL/LTR, light/dark, density
+	// and radius without editing component code.
+	globalTypes: {
+		dir: { description: 'Direction', toolbar: { title: 'Dir', items: ['rtl', 'ltr'] } },
+		theme: { description: 'Theme', toolbar: { title: 'Theme', items: ['light', 'dark'] } },
+		density: { description: 'Density', toolbar: { title: 'Density', items: ['comfortable', 'compact'] } },
+		radius: { description: 'Radius', toolbar: { title: 'Radius', items: ['0.375rem', '0rem', '0.75rem'] } }
+	},
+	initialGlobals: { dir: 'rtl', theme: 'light', density: 'comfortable', radius: '0.375rem' },
+	decorators: [
+		(story, context) => {
+			if (typeof document !== 'undefined') {
+				const g = context.globals as Record<string, string>;
+				document.documentElement.dir = g.dir ?? 'rtl';
+				document.documentElement.lang = g.dir === 'ltr' ? 'en' : 'ar';
+				document.documentElement.classList.toggle('dark', g.theme === 'dark');
+				document.documentElement.style.setProperty('--radius', g.radius ?? '0.375rem');
+				document.documentElement.style.setProperty(
+					'--identity-spacing',
+					g.density === 'compact' ? '0.2rem' : '0.25rem'
+				);
+			}
+			return story();
+		}
+	],
 	loaders: [
 		async (context) => {
 			try {
@@ -49,6 +75,13 @@ export default definePreview({
 	],
 	parameters: {
 		layout: 'centered',
+		viewport: {
+			options: {
+				mobile360: { name: 'Mobile 360', styles: { width: '360px', height: '740px' } },
+				mobile320: { name: 'Mobile 320', styles: { width: '320px', height: '640px' } },
+				desktop1280: { name: 'Desktop 1280', styles: { width: '1280px', height: '800px' } }
+			}
+		},
 		backgrounds: {
 			options: {
 				light: { name: 'Light', value: 'oklch(0.975 0.012 95)' },

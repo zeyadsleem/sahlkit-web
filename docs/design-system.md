@@ -47,3 +47,11 @@ tests disable animations and emulate reduced motion for determinism.
 
 ## Component library review (2026-12-27)
 Evaluated shadcn-svelte/Bits UI (adopted), Skeleton, Flowbite Svelte, Melt UI, SMUI. Keeping one UI library: shadcn-svelte on Bits UI, already Arabic RTL tested in Storybook; adding a second styled system would duplicate components and break the RTL gate. Default radius is now 0.375rem across identity presets.
+
+## Stitch flexibility + Kinney Storybook review (2026-12-27)
+Design system is tokens, not a cage: `--layout-max/--layout-gutter/
+--density/--type-display/--section-y` in identity.css plus `canvas`,
+`bleed`, `section-y`, `display-xl`, `density-*`, `surface-*` utilities.
+Storybook toolbar globals exercise every story RTL/LTR, light/dark,
+density and radius; viewports 320/360/1280; `Design System/Flexibility`
+story proves the system together. Stories remain Arabic-first contract.
