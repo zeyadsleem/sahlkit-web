@@ -144,19 +144,19 @@ h3 {
 	color: transparent;
 }
 @utility glass {
-	background: color-mix(in oklch, var(--card) 86%, transparent);
+	background: color-mix(in oklab, var(--card) 86%, transparent);
 	backdrop-filter: blur(16px) saturate(1.4);
-	border: 1px solid color-mix(in oklch, var(--border) 85%, transparent);
+	border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
 }
 @utility shadow-lift {
 	box-shadow:
-		0 2px 4px oklch(0.25 0.04 190 / 0.06),
+		0 2px 4px color-mix(in oklab, var(--foreground) 6%, transparent),
 		0 20px 44px -16px color-mix(in oklab, var(--brand, var(--primary)) 38%, transparent);
 }
 .dark .shadow-lift {
 	box-shadow:
-		0 2px 4px oklch(0 0 0 / 0.35),
-		0 20px 44px -16px oklch(0 0 0 / 0.6);
+		0 2px 4px color-mix(in oklab, black 35%, transparent),
+		0 20px 44px -16px color-mix(in oklab, black 60%, transparent);
 }
 @utility pattern-bg {
 	background-image:
@@ -208,7 +208,7 @@ h3 {
 			color-mix(in oklab, var(--brand, var(--primary)) 82%, black),
 			color-mix(in oklab, var(--brand, var(--primary)) 55%, black)
 		);
-	color: oklch(0.98 0.01 140);
+	color: var(--primary-foreground);
 }
 @keyframes floaty {
 	0%,

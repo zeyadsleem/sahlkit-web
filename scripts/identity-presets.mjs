@@ -29,7 +29,7 @@ export const PRESETS = {
 		hue: 175,
 		accentHue: 85,
 		font: 'inter',
-		radius: '1rem',
+		radius: '0.375rem',
 		spacing: '0.25rem',
 		shadow: 'soft'
 	},
