@@ -44,7 +44,10 @@ beforeAll(async () => {
 		'0004_public_booking.sql'
 	]) {
 		const text = readFileSync(new URL(`../migrations/${file}`, import.meta.url), 'utf8');
-		for (const stmt of text.split('--> statement-breakpoint').map((s) => s.trim()).filter(Boolean))
+		for (const stmt of text
+			.split('--> statement-breakpoint')
+			.map((s) => s.trim())
+			.filter(Boolean))
 			await db.run(sql.raw(stmt));
 	}
 	await db.insert(schema.organization).values({

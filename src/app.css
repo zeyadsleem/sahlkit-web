@@ -90,10 +90,18 @@ h3 {
    The active bottom-nav pill shares one view-transition-name across
    tabs, so the browser morphs it to the newly active tab.
    Theme toggle keeps the circular reveal from the button. */
-.app-header { view-transition-name: app-header; }
-.app-bottom-nav { view-transition-name: app-bottom-nav; }
-.page-content { view-transition-name: page-content; }
-.bottom-nav-indicator { view-transition-name: bottom-nav-indicator; }
+.app-header {
+	view-transition-name: app-header;
+}
+.app-bottom-nav {
+	view-transition-name: app-bottom-nav;
+}
+.page-content {
+	view-transition-name: page-content;
+}
+.bottom-nav-indicator {
+	view-transition-name: bottom-nav-indicator;
+}
 @media (prefers-reduced-motion: no-preference) {
 	::view-transition-old(root),
 	::view-transition-new(root),
@@ -128,14 +136,24 @@ h3 {
 		animation: vt-theme 550ms ease-in-out both;
 	}
 	@keyframes vt-out {
-		to { opacity: 0; transform: translateY(-6px); }
+		to {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
 	}
 	@keyframes vt-in {
-		from { opacity: 0; transform: translateY(10px); }
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
 	}
 	@keyframes vt-theme {
-		from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); }
-		to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 0)); }
+		from {
+			clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0));
+		}
+		to {
+			clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 0));
+		}
 	}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -337,44 +355,186 @@ h3 {
 	--leading-body: 1.65;
 	--leading-arabic: 1.8;
 }
-body { font-size: var(--type-body); line-height: var(--leading-body); }
-[lang='ar'] body, body:lang(ar) { line-height: var(--leading-arabic); }
-h1 { line-height: 1.25; }
-h2 { line-height: 1.35; }
-h3 { line-height: 1.45; }
-@utility type-caption { font-size: 12px; line-height: 18px; font-weight: 400; }
-@utility type-meta { font-size: 12px; line-height: 16px; font-weight: 600; }
-@utility type-body-sm { font-size: 14px; line-height: 22px; font-weight: 400; }
-@utility type-lead { font-size: 16px; line-height: 26px; font-weight: 400; }
-@utility type-title { font-size: 18px; line-height: 26px; font-weight: 700; }
-@utility type-heading { font-size: 20px; line-height: 28px; font-weight: 700; }
-@utility type-page-title { font-size: 24px; line-height: 34px; font-weight: 700; text-wrap: balance; }
-@utility type-kpi { font-size: 28px; line-height: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
-@utility admin-shell { font-size: var(--type-body-sm); line-height: 1.6; }
-[lang='ar'] .admin-shell { font-size: 0.9375rem; line-height: 1.7; letter-spacing: 0; }
+body {
+	font-size: var(--type-body);
+	line-height: var(--leading-body);
+}
+[lang='ar'] body,
+body:lang(ar) {
+	line-height: var(--leading-arabic);
+}
+h1 {
+	line-height: 1.25;
+}
+h2 {
+	line-height: 1.35;
+}
+h3 {
+	line-height: 1.45;
+}
+@utility type-caption {
+	font-size: 12px;
+	line-height: 18px;
+	font-weight: 400;
+}
+@utility type-meta {
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 600;
+}
+@utility type-body-sm {
+	font-size: 14px;
+	line-height: 22px;
+	font-weight: 400;
+}
+@utility type-lead {
+	font-size: 16px;
+	line-height: 26px;
+	font-weight: 400;
+}
+@utility type-title {
+	font-size: 18px;
+	line-height: 26px;
+	font-weight: 700;
+}
+@utility type-heading {
+	font-size: 20px;
+	line-height: 28px;
+	font-weight: 700;
+}
+@utility type-page-title {
+	font-size: 24px;
+	line-height: 34px;
+	font-weight: 700;
+	text-wrap: balance;
+}
+@utility type-kpi {
+	font-size: 28px;
+	line-height: 36px;
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+}
+@utility admin-shell {
+	font-size: var(--type-body-sm);
+	line-height: 1.6;
+}
+[lang='ar'] .admin-shell {
+	font-size: 0.9375rem;
+	line-height: 1.7;
+	letter-spacing: 0;
+}
 
 /* THE type scale (Stitch DESIGN.md): exact size/line-height/weight per role.
    Semantic aliases above (caption/meta/body-sm/lead/title/heading/page-title/kpi)
    resolve to these same steps — one scale, no parallel sizes, no type-caption.
    Display/headline-lg shrink to their mobile steps below 640px. */
-@utility type-display-lg { font-family: var(--font-display); font-size: 32px; line-height: 42px; letter-spacing: -0.25px; font-weight: 800; text-wrap: balance; @media (min-width: 640px) { font-size: 48px; line-height: 60px; letter-spacing: -0.5px; } }
-@utility type-display-md { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: 700; text-wrap: balance; @media (min-width: 640px) { font-size: 36px; line-height: 46px; letter-spacing: -0.25px; } }
-@utility type-headline-lg { font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700; text-wrap: balance; @media (min-width: 640px) { font-size: 34px; line-height: 44px; } }
-@utility type-headline-md { font-family: var(--font-display); font-size: 24px; line-height: 34px; font-weight: 700; }
-@utility type-headline-sm { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 700; }
-@utility type-title-lg { font-size: 18px; line-height: 26px; font-weight: 700; }
-@utility type-title-md { font-size: 16px; line-height: 24px; font-weight: 600; }
-@utility type-body-lg { font-size: 16px; line-height: 26px; font-weight: 400; }
-@utility type-body-md { font-size: 14px; line-height: 22px; font-weight: 400; }
-@utility type-label-lg { font-size: 14px; line-height: 20px; font-weight: 600; }
-@utility type-label-md { font-size: 12px; line-height: 16px; font-weight: 600; }
-@utility type-label-sm { font-size: 12px; line-height: 14px; font-weight: 600; }
-@utility type-english-md { font-family: var(--font-english); font-size: 14px; line-height: 20px; font-weight: 500; }
-[lang='en'] body { font-family: var(--font-english); }
+@utility type-display-lg {
+	font-family: var(--font-display);
+	font-size: 32px;
+	line-height: 42px;
+	letter-spacing: -0.25px;
+	font-weight: 800;
+	text-wrap: balance;
+	@media (min-width: 640px) {
+		font-size: 48px;
+		line-height: 60px;
+		letter-spacing: -0.5px;
+	}
+}
+@utility type-display-md {
+	font-family: var(--font-display);
+	font-size: 28px;
+	line-height: 36px;
+	font-weight: 700;
+	text-wrap: balance;
+	@media (min-width: 640px) {
+		font-size: 36px;
+		line-height: 46px;
+		letter-spacing: -0.25px;
+	}
+}
+@utility type-headline-lg {
+	font-family: var(--font-display);
+	font-size: 24px;
+	line-height: 32px;
+	font-weight: 700;
+	text-wrap: balance;
+	@media (min-width: 640px) {
+		font-size: 34px;
+		line-height: 44px;
+	}
+}
+@utility type-headline-md {
+	font-family: var(--font-display);
+	font-size: 24px;
+	line-height: 34px;
+	font-weight: 700;
+}
+@utility type-headline-sm {
+	font-family: var(--font-display);
+	font-size: 20px;
+	line-height: 28px;
+	font-weight: 700;
+}
+@utility type-title-lg {
+	font-size: 18px;
+	line-height: 26px;
+	font-weight: 700;
+}
+@utility type-title-md {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+}
+@utility type-body-lg {
+	font-size: 16px;
+	line-height: 26px;
+	font-weight: 400;
+}
+@utility type-body-md {
+	font-size: 14px;
+	line-height: 22px;
+	font-weight: 400;
+}
+@utility type-label-lg {
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 600;
+}
+@utility type-label-md {
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 600;
+}
+@utility type-label-sm {
+	font-size: 12px;
+	line-height: 14px;
+	font-weight: 600;
+}
+@utility type-english-md {
+	font-family: var(--font-english);
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+}
+[lang='en'] body {
+	font-family: var(--font-english);
+}
 
 /* Arabic never gets negative tracking (breaks letter joins); English
    headings use Instrument Sans per DESIGN.md. */
-[lang='ar'] .type-display-lg, [lang='ar'] .type-display-md, [lang='ar'] .type-headline-lg { letter-spacing: 0; } /* Arabic */
-[lang='en'] h1, [lang='en'] h2, [lang='en'] h3, [lang='en'] .type-display-lg,
-[lang='en'] .type-display-md, [lang='en'] .type-headline-lg, [lang='en'] .type-headline-md,
-[lang='en'] .type-headline-sm { font-family: var(--font-english); }
+[lang='ar'] .type-display-lg,
+[lang='ar'] .type-display-md,
+[lang='ar'] .type-headline-lg {
+	letter-spacing: 0;
+} /* Arabic */
+[lang='en'] h1,
+[lang='en'] h2,
+[lang='en'] h3,
+[lang='en'] .type-display-lg,
+[lang='en'] .type-display-md,
+[lang='en'] .type-headline-lg,
+[lang='en'] .type-headline-md,
+[lang='en'] .type-headline-sm {
+	font-family: var(--font-english);
+}

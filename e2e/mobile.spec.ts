@@ -123,7 +123,9 @@ test('app pages at mobile width: admin cards, account, notifications, invite', a
 	await page.screenshot({ path: `test-results/admin-${width}-dark.png`, fullPage: true });
 
 	// Bottom nav present on mobile with 4 targets.
-	const bottomNav = page.getByRole('navigation', { name: /التنقل الرئيسي|Main navigation/ }).locator('a');
+	const bottomNav = page
+		.getByRole('navigation', { name: /التنقل الرئيسي|Main navigation/ })
+		.locator('a');
 	await expect(bottomNav).toHaveCount(4);
 	expect(errors).toEqual([]);
 });

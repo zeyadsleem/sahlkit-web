@@ -27,9 +27,22 @@ const forceAdapted = process.argv.includes('--force-adapted');
 // RTL). Overwriting them with raw registry files erases the design system,
 // so it needs BOTH flags, named explicitly by a human/agent decision.
 const ADAPTED = new Set([
-	'button', 'input', 'label', 'select', 'switch', 'badge', 'card',
-	'skeleton', 'alert', 'table', 'dialog', 'sheet', 'drawer', 'tabs',
-	'empty', 'typography'
+	'button',
+	'input',
+	'label',
+	'select',
+	'switch',
+	'badge',
+	'card',
+	'skeleton',
+	'alert',
+	'table',
+	'dialog',
+	'sheet',
+	'drawer',
+	'tabs',
+	'empty',
+	'typography'
 ]);
 if (overwrite && !forceAdapted) {
 	console.error(

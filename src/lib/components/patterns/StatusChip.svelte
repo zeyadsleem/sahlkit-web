@@ -2,7 +2,7 @@
 	import { cn } from '#lib/utils.ts';
 	import { m } from '#lib/paraglide/messages.js';
 
-	export type AppointmentStatus = 'confirmed' | 'pending' | 'cancelled' | 'completed' | 'no_show';
+	import type { AppointmentStatus } from './types.ts';
 
 	let {
 		status,

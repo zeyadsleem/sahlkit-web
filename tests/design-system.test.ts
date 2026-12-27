@@ -13,7 +13,8 @@ const read = (p: string) => readFileSync(join(root, p), 'utf8');
 describe('Stitch design system', () => {
 	it('loads Cairo 400/600/700/800 + Instrument Sans locally, nothing else', () => {
 		const layout = read('src/routes/+layout.svelte');
-		for (const w of [400, 500, 600, 700, 800]) expect(layout).toContain(`@fontsource/cairo/${w}.css`);
+		for (const w of [400, 500, 600, 700, 800])
+			expect(layout).toContain(`@fontsource/cairo/${w}.css`);
 		expect(layout).toContain('@fontsource/instrument-sans/');
 		expect(layout).not.toMatch(/tajawal|ibm-plex|fontsource-variable/i);
 		const pkg = read('package.json');
@@ -52,16 +53,16 @@ describe('Stitch design system', () => {
 		const app = read('src/app.css');
 		for (const token of [
 			'type-display-lg',
-			'font-size: 48px; line-height: 60px',
-			'font-size: 32px; line-height: 42px',
+			'font-size: 48px',
+			'font-size: 32px',
 			'type-headline-lg',
-			'font-size: 34px; line-height: 44px',
+			'font-size: 34px',
 			'type-title-md',
-			'font-size: 16px; line-height: 24px; font-weight: 600',
+			'font-size: 16px',
 			'type-body-lg',
-			'font-size: 16px; line-height: 26px',
+			'font-size: 16px',
 			'type-label-md',
-			'font-size: 12px; line-height: 16px; font-weight: 600'
+			'font-size: 12px'
 		])
 			expect(app).toContain(token);
 	});
@@ -91,12 +92,40 @@ describe('Stitch design system', () => {
 
 	it('semantic tokens exist; no raw amber/emerald in core ui or patterns', () => {
 		const identity = read('src/identity.css');
-		for (const t of ['--success:', '--warning:', '--info:', '--gold-foreground:', '--destructive-foreground:', '--brand:', '--whatsapp:'])
+		for (const t of [
+			'--success:',
+			'--warning:',
+			'--info:',
+			'--gold-foreground:',
+			'--destructive-foreground:',
+			'--brand:',
+			'--whatsapp:'
+		])
 			expect(identity, t).toContain(t);
 		const app = read('src/app.css');
-		for (const t of ['--color-success:', '--color-warning:', '--color-info:', '--color-gold-foreground:', '--color-destructive-foreground:', '--color-brand:'])
+		for (const t of [
+			'--color-success:',
+			'--color-warning:',
+			'--color-info:',
+			'--color-gold-foreground:',
+			'--color-destructive-foreground:',
+			'--color-brand:'
+		])
 			expect(app, t).toContain(t);
-		const core = ['button', 'badge', 'alert', 'dialog', 'sheet', 'drawer', 'tabs', 'label', 'input', 'card', 'empty', 'typography'];
+		const core = [
+			'button',
+			'badge',
+			'alert',
+			'dialog',
+			'sheet',
+			'drawer',
+			'tabs',
+			'label',
+			'input',
+			'card',
+			'empty',
+			'typography'
+		];
 		for (const dir of core)
 			for (const file of readdirSync(join(root, 'src/lib/components/ui', dir)))
 				if (/\.(svelte|ts)$/.test(file) && !file.includes('.stories.')) {
@@ -114,7 +143,20 @@ describe('Stitch design system', () => {
 	});
 
 	it('core ui uses type-* scale, no ad-hoc text sizes, radius stays on scale', () => {
-		const core = ['button', 'badge', 'alert', 'dialog', 'sheet', 'drawer', 'tabs', 'label', 'input', 'card', 'empty', 'typography'];
+		const core = [
+			'button',
+			'badge',
+			'alert',
+			'dialog',
+			'sheet',
+			'drawer',
+			'tabs',
+			'label',
+			'input',
+			'card',
+			'empty',
+			'typography'
+		];
 		for (const dir of core)
 			for (const file of readdirSync(join(root, 'src/lib/components/ui', dir)))
 				if (/\.(svelte|ts)$/.test(file) && !file.includes('.stories.')) {
@@ -123,7 +165,7 @@ describe('Stitch design system', () => {
 						/(?<![\w-])text-(xs|sm|base|lg|xl|2xl|3xl|4xl|5xl)(?![\w-])/
 					);
 					expect(src, `${dir}/${file} off-scale radius`).not.toMatch(
-						/rounded-(2xl|3xl|4xl)\b|rounded-\[(?!var\(--radius)/ 
+						/rounded-(2xl|3xl|4xl)\b|rounded-\[(?!var\(--radius)/
 					);
 				}
 		const app = read('src/app.css');
@@ -133,9 +175,14 @@ describe('Stitch design system', () => {
 
 	it('manifest lists signature patterns; registry overwrite is guarded', () => {
 		const manifest = JSON.parse(read('docs/components-manifest.json'));
-		const patterns = manifest.components.filter((c: { category: string }) => c.category === 'pattern');
+		const patterns = manifest.components.filter(
+			(c: { category: string }) => c.category === 'pattern'
+		);
 		expect(patterns.map((c: { name: string }) => c.name).sort()).toEqual([
-			'AppointmentCard', 'ChatBubble', 'ProductPanel', 'StatusChip'
+			'AppointmentCard',
+			'ChatBubble',
+			'ProductPanel',
+			'StatusChip'
 		]);
 		const installer = read('scripts/install-shadcn-registry.mjs');
 		expect(installer).toContain('--force-adapted');

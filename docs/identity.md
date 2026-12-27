@@ -7,9 +7,9 @@ switching identity cannot break RTL or layout.
 
 ## Presets (8)
 
-| Preset     | Look           | Radius   | Spacing | Fonts                 | Shadow |
-| ---------- | -------------- | -------- | ------- | --------------------- | ------ |
-| `sahl`     | teal (default) | 0.625rem     | 0.25rem | Cairo + Instrument Sans | soft   |
+| Preset     | Look           | Radius   | Spacing | Fonts                   | Shadow |
+| ---------- | -------------- | -------- | ------- | ----------------------- | ------ |
+| `sahl`     | teal (default) | 0.625rem | 0.25rem | Cairo + Instrument Sans | soft   |
 | `layl`     | indigo night   | 0.625rem | 0.25rem | Cairo + Instrument Sans | lifted |
 | `ward`     | rose           | 1.25rem  | 0.25rem | Cairo + Instrument Sans | soft   |
 | `raml`     | amber sand     | 0.5rem   | 0.25rem | Cairo + Instrument Sans | flat   |

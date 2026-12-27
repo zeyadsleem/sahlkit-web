@@ -8,10 +8,7 @@ import { json, type RequestHandler } from '@sveltejs/kit';
 import { Effect, Exit, Cause } from 'effect';
 import { z } from 'zod';
 import { getDb } from '#lib/server/db/index.ts';
-import {
-	createPublicBooking,
-	listTakenSlots
-} from '#lib/server/services/public-booking.ts';
+import { createPublicBooking, listTakenSlots } from '#lib/server/services/public-booking.ts';
 import { checkRateLimit, clientIp } from '#lib/server/services/rate-limit.ts';
 import { ServiceError } from '#lib/domain/errors.ts';
 
@@ -29,7 +26,13 @@ const bodySchema = z.object({
 function fail(err: unknown): Response {
 	if (err instanceof ServiceError) {
 		const status =
-			err.code === 'not_found' ? 404 : err.code === 'conflict' ? 409 : err.code === 'invalid' ? 422 : 500;
+			err.code === 'not_found'
+				? 404
+				: err.code === 'conflict'
+					? 409
+					: err.code === 'invalid'
+						? 422
+						: 500;
 		return json({ ok: false, code: err.code, message: err.message }, { status });
 	}
 	return json({ ok: false, code: 'internal', message: 'booking failed' }, { status: 500 });

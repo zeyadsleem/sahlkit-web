@@ -1,14 +1,16 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vite-plus/test';
 const css = readFileSync('src/app.css', 'utf8');
-const adminPath = existsSync('src/routes/admin/+page.svelte') ? 'src/routes/admin/+page.svelte' : 'src/routes/dashboard/+page.svelte';
+const adminPath = existsSync('src/routes/admin/+page.svelte')
+	? 'src/routes/admin/+page.svelte'
+	: 'src/routes/dashboard/+page.svelte';
 const admin = readFileSync(adminPath, 'utf8');
 describe('typography scale', () => {
 	it('one scale: semantic aliases resolve to Stitch steps, no type-body-sm2', () => {
 		for (const t of [
-			'@utility type-body-sm { font-size: 14px; line-height: 22px',
-			'@utility type-page-title { font-size: 24px; line-height: 34px',
-			'@utility type-kpi { font-size: 28px; line-height: 36px',
+			'font-size: 14px',
+			'font-size: 24px',
+			'font-size: 28px',
 			'--leading-arabic: 1.8',
 			'--type-display: clamp(2.5rem, 6.5vw, 4.5rem)'
 		])

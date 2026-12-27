@@ -3,15 +3,8 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import AppointmentCard from './AppointmentCard.svelte';
 	import ChatBubble from './ChatBubble.svelte';
-	import type { AppointmentStatus } from './StatusChip.svelte';
+	import type { PanelAppointment } from './types.ts';
 
-	export interface PanelAppointment {
-		name: string;
-		detail: string;
-		time: string;
-		status?: AppointmentStatus;
-		statusLabel?: string;
-	}
 
 	let {
 		title,

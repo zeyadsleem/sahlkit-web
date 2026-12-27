@@ -52,10 +52,7 @@ export const getPublicOrg = (db: Db, slug: string) =>
 	});
 
 /** Taken wall-clock times for one provider on one tenant-local day. */
-export const listTakenSlots = (
-	db: Db,
-	input: { slug: string; providerId: string; date: string }
-) =>
+export const listTakenSlots = (db: Db, input: { slug: string; providerId: string; date: string }) =>
 	toEffect(async () => {
 		const org = await orgBySlug(db, input.slug);
 		if (!BOOKING_PROVIDERS.some((p) => p.id === input.providerId))
@@ -76,8 +73,8 @@ export const listTakenSlots = (
 			)
 			.limit(100);
 		const taken = new Set(rows.map((r) => r.startsAt.getTime()));
-		return BOOKING_SLOTS.filter(
-			(t) => taken.has(zonedTimeToUtc(input.date, t, org.timezone).getTime())
+		return BOOKING_SLOTS.filter((t) =>
+			taken.has(zonedTimeToUtc(input.date, t, org.timezone).getTime())
 		);
 	});
 
@@ -91,9 +88,12 @@ const toPublic = (
 	serviceId: r.serviceId ?? '',
 	providerId: r.providerId ?? '',
 	date: dayKeyInTimezone(r.startsAt, r.timezone),
-	time: BOOKING_SLOTS.find(
-		(t) => zonedTimeToUtc(dayKeyInTimezone(r.startsAt, r.timezone), t, r.timezone).getTime() === r.startsAt.getTime()
-	) ?? '',
+	time:
+		BOOKING_SLOTS.find(
+			(t) =>
+				zonedTimeToUtc(dayKeyInTimezone(r.startsAt, r.timezone), t, r.timezone).getTime() ===
+				r.startsAt.getTime()
+		) ?? '',
 	status: r.status,
 	pricePiasters: r.pricePiasters,
 	paidPiasters: r.paidPiasters,
@@ -133,10 +133,7 @@ async function createPublicBookingImpl(
 		.select()
 		.from(s.booking)
 		.where(
-			and(
-				eq(s.booking.organizationId, org.id),
-				eq(s.booking.idempotencyKey, input.idempotencyKey)
-			)
+			and(eq(s.booking.organizationId, org.id), eq(s.booking.idempotencyKey, input.idempotencyKey))
 		)
 		.limit(1);
 	if (existing[0]) return toPublic(existing[0], org.slug, true);

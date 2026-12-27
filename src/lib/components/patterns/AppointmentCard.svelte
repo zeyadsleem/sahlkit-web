@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from '#lib/utils.ts';
-	import StatusChip, { type AppointmentStatus } from './StatusChip.svelte';
+	import StatusChip from './StatusChip.svelte';
+	import type { AppointmentStatus } from './types.ts';
 
 	let {
 		name,
