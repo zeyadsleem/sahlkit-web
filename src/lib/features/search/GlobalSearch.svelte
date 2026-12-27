@@ -54,7 +54,7 @@
 {#if open}
 	<div class="fixed inset-0 z-[60] bg-black/50 p-3 pt-[8dvh]" role="presentation" onclick={() => (open = false)}>
 		<div
-			class="mx-auto w-full max-w-lg rounded-2xl border bg-card p-3 shadow-soft"
+			class="mx-auto w-full max-w-lg rounded-lg border bg-card p-3 shadow-soft"
 			role="dialog"
 			aria-modal="true"
 			aria-label={m.search()}

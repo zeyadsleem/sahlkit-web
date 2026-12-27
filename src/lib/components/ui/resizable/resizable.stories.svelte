@@ -9,6 +9,6 @@
 	});
 </script>
 
-<Story name="Default" args={{ direction: 'horizontal', class: 'w-96 rounded-2xl border' }}>
+<Story name="Default" args={{ direction: 'horizontal', class: 'w-96 rounded-lg border' }}>
 	<Resizable.Pane defaultSize={50}><div class="grid h-40 place-items-center">يمين</div></Resizable.Pane><Resizable.Handle withHandle /><Resizable.Pane defaultSize={50}><div class="grid h-40 place-items-center">شمال</div></Resizable.Pane>
 </Story>

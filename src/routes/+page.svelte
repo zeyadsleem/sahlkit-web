@@ -74,11 +74,11 @@
 		<div class="animate-fade-up relative" style="animation-delay:120ms">
 			<div class="absolute inset-8 rounded-lg bg-gradient-to-br from-primary/30 to-amber-400/25 blur-2xl" aria-hidden="true"></div>
 			<ResponsiveImage picture={heroImg} alt={m.hero_img_alt()} priority sizes="(min-width:1024px) 50vw, 100vw" class="relative aspect-[4/3] w-full rounded-lg object-cover shadow-lift ring-1 ring-primary/10" />
-			<div class="glass absolute -bottom-4 start-4 flex items-center gap-3 rounded-2xl p-3.5 shadow-lift">
+			<div class="glass absolute -bottom-4 start-4 flex items-center gap-3 rounded-lg p-3.5 shadow-lift">
 				<span class="flex size-10 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"><BadgeCheck class="size-5" /></span>
 				<span class="text-sm font-bold">{m.hero_card1()}</span>
 			</div>
-			<div class="glass absolute -top-4 end-4 hidden items-center gap-3 rounded-2xl p-3.5 shadow-lift sm:flex">
+			<div class="glass absolute -top-4 end-4 hidden items-center gap-3 rounded-lg p-3.5 shadow-lift sm:flex">
 				<span class="brand-panel flex size-10 items-center justify-center rounded-full"><DashIcon class="size-5" /></span>
 				<span class="text-sm font-bold">{m.hero_card2()}</span>
 			</div>

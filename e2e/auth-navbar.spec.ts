@@ -18,7 +18,7 @@ test('navbar updates on logout and login without refresh', async ({ page }) => {
 	await expect(page).toHaveURL('/');
 	// Signed-out navbar immediately, no reload.
 	await expect(page.getByRole('link', { name: /تسجيل الدخول|Log in/ }).first()).toBeVisible();
-	await expect(page.locator('nav[aria-label="mobile"]')).toHaveCount(0);
+	await expect(page.getByRole('navigation', { name: /التنقل الرئيسي|Main navigation/ })).toHaveCount(0);
 
 	await page
 		.getByRole('link', { name: /تسجيل الدخول|Log in/ })
@@ -29,7 +29,7 @@ test('navbar updates on logout and login without refresh', async ({ page }) => {
 	await page.getByRole('button', { name: /تسجيل الدخول|Log in/ }).click();
 	await expect(page).toHaveURL(/\/admin/);
 	// Signed-in navbar immediately, no reload.
-	await expect(page.locator('nav[aria-label="mobile"]')).toBeVisible();
+	await expect(page.getByRole('navigation', { name: /التنقل الرئيسي|Main navigation/ })).toBeVisible();
 });
 
 // Regression (2026-12-26): Arabic mobile navbar wrapped to two rows.

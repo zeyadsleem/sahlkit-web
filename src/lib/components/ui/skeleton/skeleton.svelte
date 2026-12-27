@@ -11,6 +11,6 @@
 <div
 	bind:this={ref}
 	aria-hidden="true"
-	class={cn('animate-pulse rounded-xl bg-muted motion-reduce:animate-none', cls)}
+	class={cn('animate-pulse rounded-lg bg-muted motion-reduce:animate-none', cls)}
 	{...rest}
 ></div>

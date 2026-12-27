@@ -56,7 +56,7 @@
 	</Button>
 	{#if open}
 		<div
-			class="absolute end-0 top-full z-50 mt-2 w-[min(92vw,360px)] rounded-2xl border bg-card p-3 shadow-soft"
+			class="absolute end-0 top-full z-50 mt-2 w-[min(92vw,360px)] rounded-lg border bg-card p-3 shadow-soft"
 			role="dialog"
 			aria-label={m.notifications()}
 		>

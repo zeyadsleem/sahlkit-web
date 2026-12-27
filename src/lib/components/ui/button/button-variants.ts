@@ -1,7 +1,7 @@
 import { tv, type VariantProps } from 'tailwind-variants';
 
 export const buttonVariants = tv({
-	base: 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-[18px] [&_svg]:shrink-0 cursor-pointer select-none',
+	base: 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-[18px] [&_svg]:shrink-0 cursor-pointer select-none',
 	variants: {
 		variant: {
 			default:
@@ -16,13 +16,13 @@ export const buttonVariants = tv({
 		},
 		size: {
 			default: 'min-h-11 px-5 py-2.5',
-			sm: 'min-h-11 px-3.5 py-2 text-[13px] rounded-lg sm:min-h-9',
-			lg: 'min-h-[52px] px-7 py-3 text-base rounded-2xl',
-			icon: 'h-11 w-11 rounded-xl',
-			xs: 'min-h-9 px-2.5 py-1.5 text-xs rounded-lg',
-			'icon-xs': 'h-9 w-9 rounded-lg',
-			'icon-sm': 'h-10 w-10 rounded-lg sm:h-9 sm:w-9',
-			'icon-lg': 'h-12 w-12 rounded-2xl'
+			sm: 'min-h-11 px-3.5 py-2 text-[13px] rounded-md sm:min-h-9',
+			lg: 'min-h-[52px] px-7 py-3 text-base rounded-md',
+			icon: 'h-11 w-11 rounded-md',
+			xs: 'min-h-9 px-2.5 py-1.5 text-xs rounded-md',
+			'icon-xs': 'h-9 w-9 rounded-md',
+			'icon-sm': 'h-10 w-10 rounded-md sm:h-9 sm:w-9',
+			'icon-lg': 'h-12 w-12 rounded-md'
 		}
 	},
 	defaultVariants: { variant: 'default', size: 'default' }

@@ -17,7 +17,7 @@
 
 <section class="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
 	<div
-		class="animate-in fade-in zoom-in-95 bg-accent text-accent-foreground mb-6 grid size-20 place-items-center rounded-3xl duration-500"
+		class="animate-in fade-in zoom-in-95 bg-accent text-accent-foreground mb-6 grid size-20 place-items-center rounded-xl duration-500"
 		aria-hidden="true"
 	>
 		{#if status === 404}

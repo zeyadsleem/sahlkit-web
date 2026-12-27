@@ -23,15 +23,12 @@ importers:
       '@better-auth/api-key':
         specifier: 1.7.32
         version: 1.7.32(@better-auth/core@1.7.32(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(better-auth@1.7.32(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.63.0))(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.63.0)(typescript@6.0.3))(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261223.1)(@libsql/client@0.18.0)(kysely@0.29.10))(react@19.3.1)(svelte@5.63.0)(vitest@5.1.2))(better-call@1.4.6(zod@4.6.7))
-      '@fontsource-variable/cairo':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource-variable/inter':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@fontsource/tajawal':
-        specifier: ^5.3.1
-        version: 5.3.1
+      '@fontsource/cairo':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/instrument-sans':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@hono/zod-validator':
         specifier: ^0.9.1
         version: 0.9.2(hono@5.0.5)(zod@4.6.7)
@@ -1291,14 +1288,11 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource-variable/cairo@5.3.1':
-    resolution: {integrity: sha512-OK1b4jHy0QU2Wuf/+BvO2rMjQjU9cXiiAq1D0tYewk6IS8ryLhbZf4JO8kbOQVu1DY34TcW9M90KTHk2e1DlMA==}
+  '@fontsource/cairo@6.0.0':
+    resolution: {integrity: sha512-Hvir4MqTzWp3c09EiBaIpu3Y7jBHPNsiRoYNaK3IfFmgCplfB8FHYg9hqQLrZHK0+eCxQW6nCCul196b4tN8LQ==}
 
-  '@fontsource-variable/inter@5.3.2':
-    resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
-
-  '@fontsource/tajawal@5.3.1':
-    resolution: {integrity: sha512-xsjllR8xOSK9j0mM4XU9+bSwkaPrE6mOWhG/rsdmmsag3npuPfHV+4OLTQDG+5mx6btyg1CkR/dDO0Tpm8zZfA==}
+  '@fontsource/instrument-sans@6.0.0':
+    resolution: {integrity: sha512-5It9zpRdEV/Wajl2mVsX9aJtpxNJYbAnfTycJk6/I5lpE+V14A8ms9BLRYH9QgHUR2zXyCyP/WUrnkBylkKbtQ==}
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -5973,11 +5967,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource-variable/cairo@5.3.1': {}
+  '@fontsource/cairo@6.0.0': {}
 
-  '@fontsource-variable/inter@5.3.2': {}
-
-  '@fontsource/tajawal@5.3.1': {}
+  '@fontsource/instrument-sans@6.0.0': {}
 
   '@hapi/hoek@9.3.0':
     optional: true

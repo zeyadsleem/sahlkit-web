@@ -4,8 +4,8 @@
 :root {
 	--radius: 0.875rem;
 	--identity-spacing: 0.25rem;
-	--identity-font-sans: 'Tajawal', system-ui, sans-serif;
-	--identity-font-display: 'Tajawal', system-ui, sans-serif;
+	--identity-font-sans: 'Instrument Sans', 'Cairo', system-ui, sans-serif;
+	--identity-font-display: 'Cairo', 'Instrument Sans', system-ui, sans-serif;
 	--identity-shadow-soft: 0 8px 30px -12px rgb(0 0 0 / 0.18);
 	--background: oklch(0.975 0.012 95);
 	--foreground: oklch(0.24 0.03 125);

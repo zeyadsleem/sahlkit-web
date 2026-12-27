@@ -5,7 +5,7 @@
 	import type { Snippet } from 'svelte';
 
 	export const alertVariants = tv({
-		base: 'relative flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-start text-sm [&_svg]:mt-0.5 [&_svg]:size-5 [&_svg]:shrink-0',
+		base: 'relative flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-start text-sm [&_svg]:mt-0.5 [&_svg]:size-5 [&_svg]:shrink-0',
 		variants: {
 			variant: {
 				default: 'border-border bg-card text-card-foreground',
@@ -62,7 +62,7 @@
 			<button
 				type="button"
 				aria-label="إغلاق"
-				class="-me-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-muted-foreground transition hover:bg-accent hover:text-foreground sm:size-9"
+				class="-me-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground transition hover:bg-accent hover:text-foreground sm:size-9"
 				onclick={() => {
 					visible = false;
 					ondismiss?.();

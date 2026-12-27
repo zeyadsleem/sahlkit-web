@@ -1,7 +1,11 @@
-import '@fontsource-variable/cairo';
-import '@fontsource/tajawal/400.css';
-import '@fontsource/tajawal/700.css';
-import '@fontsource-variable/inter';
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/700.css';
+import '@fontsource/cairo/800.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-sans/700.css';
 import '../src/app.css';
 import { definePreview } from '@storybook/sveltekit';
 import { handlers } from '../tests/mocks/handlers';
@@ -45,10 +49,10 @@ export default definePreview({
 		},
 		radius: {
 			description: 'Radius',
-			toolbar: { title: 'Radius', items: ['0.375rem', '0rem', '0.75rem'] }
+			toolbar: { title: 'Radius', items: ['0.625rem', '0.375rem', '0.75rem'] }
 		}
 	},
-	initialGlobals: { dir: 'rtl', theme: 'light', density: 'comfortable', radius: '0.375rem' },
+	initialGlobals: { dir: 'rtl', theme: 'light', density: 'comfortable', radius: '0.625rem' },
 	decorators: [
 		(story, context) => {
 			if (typeof document !== 'undefined') {
@@ -56,7 +60,7 @@ export default definePreview({
 				document.documentElement.dir = g.dir ?? 'rtl';
 				document.documentElement.lang = g.dir === 'ltr' ? 'en' : 'ar';
 				document.documentElement.classList.toggle('dark', g.theme === 'dark');
-				document.documentElement.style.setProperty('--radius', g.radius ?? '0.375rem');
+				document.documentElement.style.setProperty('--radius', g.radius ?? '0.625rem');
 				document.documentElement.style.setProperty(
 					'--identity-spacing',
 					g.density === 'compact' ? '0.2rem' : '0.25rem'

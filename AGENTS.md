@@ -88,3 +88,10 @@
   page-title clamp 22–24px, KPI clamp 26–32px, Arabic leading 1.8;
   display clamp max 4.5rem for marketing only. No ad-hoc text-3xl+
   in admin, no 12px body copy. tests/typography.test.ts guards it.
+- Stitch system (2026-12-27): translate DESIGN.md whole — Cairo
+  400/600/700/800 + Instrument Sans Fontsource only, exact type-* scale,
+  one radius scale sm6/DEFAULT10/md12/lg16/xl24 (controls md, cards lg,
+  modals xl, chips full; no rounded-2xl/3xl in ui), signature patterns
+  ProductPanel/AppointmentCard/StatusChip/ChatBubble in
+  src/lib/components/patterns + Arabic/English light/dark stories.
+  tests/design-system.test.ts is the gate.

@@ -9,6 +9,6 @@
 	});
 </script>
 
-<Story name="Default" args={{ class: 'w-80 rounded-2xl border' }}>
+<Story name="Default" args={{ class: 'w-80 rounded-lg border' }}>
 	<Command.Input placeholder="ابحث عن إجراء…" /><Command.List><Command.Empty>لا توجد نتائج</Command.Empty><Command.Group heading="إجراءات"><Command.Item>حجز جديد</Command.Item><Command.Item>إضافة عميل</Command.Item></Command.Group></Command.List>
 </Story>

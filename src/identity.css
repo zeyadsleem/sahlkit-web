@@ -2,10 +2,10 @@
    Edit tokens here for this project only; components read tokens, never raw colors.
    Regenerate/switch: pnpm run identity -- --preset <name> (see docs/identity.md). */
 :root {
-	--radius: 0.375rem;
+	--radius: 0.625rem;
 	--identity-spacing: 0.25rem;
-	--identity-font-sans: 'Inter Variable', 'Tajawal', system-ui, sans-serif;
-	--identity-font-display: 'Cairo Variable', 'Tajawal', system-ui, sans-serif;
+	--identity-font-sans: 'Cairo', 'Instrument Sans', system-ui, sans-serif;
+	--identity-font-display: 'Cairo', 'Instrument Sans', system-ui, sans-serif;
 	--identity-shadow-soft: 0 8px 30px -12px rgb(0 0 0 / 0.18);
 	--background: oklch(0.975 0.012 95);
 	--foreground: oklch(0.24 0.03 175);

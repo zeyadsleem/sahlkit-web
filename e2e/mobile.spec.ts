@@ -74,7 +74,7 @@ test('public pages: no overflow, 44px targets, screenshots light/dark', async ({
 
 test('theme reveal origin is the toggle button center (mobile)', async ({ page }) => {
 	await page.goto('/');
-	const toggle = page.getByRole('button', { name: 'theme' });
+	const toggle = page.getByRole('button', { name: /بدّل المظهر|Toggle theme/ });
 	const box = await toggle.boundingBox();
 	expect(box).not.toBeNull();
 	await toggle.click();
@@ -123,7 +123,7 @@ test('app pages at mobile width: admin cards, account, notifications, invite', a
 	await page.screenshot({ path: `test-results/admin-${width}-dark.png`, fullPage: true });
 
 	// Bottom nav present on mobile with 4 targets.
-	const bottomNav = page.locator('nav[aria-label="mobile"] a');
+	const bottomNav = page.getByRole('navigation', { name: /التنقل الرئيسي|Main navigation/ }).locator('a');
 	await expect(bottomNav).toHaveCount(4);
 	expect(errors).toEqual([]);
 });

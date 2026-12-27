@@ -3,7 +3,7 @@
 </script>
 
 <MessageScroller.Provider>
-	<MessageScroller.Root class="h-48 w-72 max-w-full rounded-2xl border">
+	<MessageScroller.Root class="h-48 w-72 max-w-full rounded-lg border">
 		<MessageScroller.Viewport>
 			<MessageScroller.Content>
 				<p class="p-4">رسالة أولى</p>

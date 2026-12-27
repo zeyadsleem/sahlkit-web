@@ -31,9 +31,8 @@
 		hajar: { label: () => m.identity_preset_hajar(), css: hajar, hue: 240 }
 	};
 	const FONTS: Record<string, { sans: string; display: string }> = {
-		cairo: { sans: "'Tajawal', system-ui, sans-serif", display: "'Cairo Variable', 'Tajawal', sans-serif" },
-		tajawal: { sans: "'Tajawal', system-ui, sans-serif", display: "'Tajawal', system-ui, sans-serif" },
-		inter: { sans: "'Inter Variable', 'Tajawal', system-ui, sans-serif", display: "'Cairo Variable', 'Tajawal', sans-serif" }
+		cairo: { sans: "'Cairo', 'Instrument Sans', system-ui, sans-serif", display: "'Cairo', 'Instrument Sans', sans-serif" },
+		instrument: { sans: "'Instrument Sans', 'Cairo', system-ui, sans-serif", display: "'Cairo', 'Instrument Sans', sans-serif" }
 	};
 	const SHADOWS: Record<string, string> = {
 		soft: '0 8px 30px -12px rgb(0 0 0 / 0.18)',
@@ -44,9 +43,9 @@
 	let preset = $state('sahl');
 	let dark = $state(false);
 	let hue = $state(175);
-	let radius = $state(1);
+	let radius = $state(0.625);
 	let spacing = $state(0.25);
-	let font = $state('inter');
+	let font = $state('cairo');
 	let shadow = $state('soft');
 	let copied = $state(false);
 
@@ -91,11 +90,13 @@
 		parts.push(`--font-sans: ${FONTS[font].sans}`);
 		parts.push(`--font-display: ${FONTS[font].display}`);
 		parts.push(`--shadow-soft: ${SHADOWS[shadow]}`);
-		parts.push(`--radius-lg: ${radius}rem`);
-		parts.push(`--radius-md: max(0px, calc(${radius}rem - 2px))`);
+		// One radius scale from --radius (DEFAULT): sm-4 / md+2 / lg+6 / xl+14.
 		parts.push(`--radius-sm: max(0px, calc(${radius}rem - 4px))`);
-		parts.push(`--radius-xl: calc(${radius}rem + 4px)`);
-		parts.push(`--radius-2xl: calc(${radius}rem + 8px)`);
+		parts.push(`--radius-md: calc(${radius}rem + 2px)`);
+		parts.push(`--radius-lg: calc(${radius}rem + 6px)`);
+		parts.push(`--radius-xl: calc(${radius}rem + 14px)`);
+		parts.push(`--radius-2xl: calc(${radius}rem + 14px)`);
+		parts.push(`--radius-3xl: calc(${radius}rem + 14px)`);
 		return parts.join('; ');
 	});
 
@@ -145,8 +146,7 @@
 			<Label for="font">{m.identity_fonts()}</Label>
 			<select id="font" bind:value={font} class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
 				<option value="cairo">{m.identity_font_cairo()}</option>
-				<option value="tajawal">{m.identity_font_tajawal()}</option>
-				<option value="inter">{m.identity_font_inter()}</option>
+				<option value="instrument">{m.identity_font_instrument()}</option>
 			</select>
 		</div>
 		<div class="space-y-2">

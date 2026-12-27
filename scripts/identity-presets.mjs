@@ -5,18 +5,16 @@
 // new project gets its own identity without breaking RTL or contrast.
 // Every preset is contrast-gated (WCAG AA) in tests/identity.test.ts.
 
+// Stitch type system (2026-12-27): Cairo 400/600/700/800 leads Arabic +
+// bilingual UI; Instrument Sans is the English companion. No other families.
 const FONTS = {
 	cairo: {
-		sans: "'Tajawal', 'Inter Variable', system-ui, sans-serif",
-		display: "'Cairo Variable', 'Tajawal', system-ui, sans-serif"
+		sans: "'Cairo', 'Instrument Sans', system-ui, sans-serif",
+		display: "'Cairo', 'Instrument Sans', system-ui, sans-serif"
 	},
-	tajawal: {
-		sans: "'Tajawal', system-ui, sans-serif",
-		display: "'Tajawal', system-ui, sans-serif"
-	},
-	inter: {
-		sans: "'Inter Variable', 'Tajawal', system-ui, sans-serif",
-		display: "'Cairo Variable', 'Tajawal', system-ui, sans-serif"
+	instrument: {
+		sans: "'Instrument Sans', 'Cairo', system-ui, sans-serif",
+		display: "'Cairo', 'Instrument Sans', system-ui, sans-serif"
 	}
 };
 
@@ -28,8 +26,8 @@ export const PRESETS = {
 		label: 'Sahl (teal, default)',
 		hue: 175,
 		accentHue: 85,
-		font: 'inter',
-		radius: '0.375rem',
+		font: 'cairo',
+		radius: '0.625rem',
 		spacing: '0.25rem',
 		shadow: 'soft'
 	},
@@ -46,7 +44,7 @@ export const PRESETS = {
 		label: 'Ward (rose)',
 		hue: 10,
 		accentHue: 45,
-		font: 'tajawal',
+		font: 'instrument',
 		radius: '1.25rem',
 		spacing: '0.25rem',
 		shadow: 'soft'
@@ -64,7 +62,7 @@ export const PRESETS = {
 		label: 'Bahr (deep blue)',
 		hue: 230,
 		accentHue: 175,
-		font: 'inter',
+		font: 'instrument',
 		radius: '0.375rem',
 		spacing: '0.23rem',
 		shadow: 'flat'
@@ -73,7 +71,7 @@ export const PRESETS = {
 		label: 'Zaytun (olive)',
 		hue: 125,
 		accentHue: 70,
-		font: 'tajawal',
+		font: 'instrument',
 		radius: '0.875rem',
 		spacing: '0.25rem',
 		shadow: 'soft'
@@ -91,7 +89,7 @@ export const PRESETS = {
 		label: 'Hajar (slate, compact)',
 		hue: 240,
 		accentHue: 175,
-		font: 'inter',
+		font: 'instrument',
 		radius: '0.25rem',
 		spacing: '0.22rem',
 		shadow: 'flat',

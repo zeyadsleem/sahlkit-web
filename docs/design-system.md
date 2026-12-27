@@ -68,3 +68,19 @@ Arabic admin body 15px/1.7, leading up to 1.8, body 1.65, headings 1.25–1.45. 
 `admin-shell` + `type-page-title/type-title/type-kpi/type-meta`;
 no `text-3xl+` KPI/title jumps and no 12px body copy in admin.
 Guarded by `tests/typography.test.ts`.
+
+## Stitch system translation (2026-12-27)
+
+DESIGN.md is translated whole, never colors-only: Cairo 400/600/700/800 +
+Instrument Sans (Fontsource local, no other families), exact type scale
+utilities `type-display-lg/md`, `type-headline-lg/md/sm`, `type-title-lg/md`,
+`type-body-lg/md`, `type-label-lg/md/sm` (size/line-height/weight per
+DESIGN.md, mobile steps under 640px), and ONE radius scale derived from
+`--radius` (DEFAULT): sm −4 / md +2 / lg +6 / xl +14, 2xl/3xl capped at xl —
+at the default `--radius: 0.625rem` exactly sm6/DEFAULT10/md12/lg16/xl24.
+Controls (Button/Input/Select/Tabs) = rounded-md, cards = rounded-lg,
+modals/hero panels = rounded-xl, chips/badges = rounded-full; no fixed
+`rounded-2xl/3xl` in ui. Signature patterns live in
+`src/lib/components/patterns` (ProductPanel, AppointmentCard, StatusChip,
+ChatBubble) with Storybook `Patterns/Signature` stories Arabic/English ×
+light/dark. Guarded by `tests/design-system.test.ts`.

@@ -4,4 +4,4 @@
 	let value = $state<DateValue | undefined>(undefined);
 </script>
 
-<Calendar type="single" locale="ar-EG" bind:value class="rounded-2xl border" />
+<Calendar type="single" locale="ar-EG" bind:value class="rounded-lg border" />

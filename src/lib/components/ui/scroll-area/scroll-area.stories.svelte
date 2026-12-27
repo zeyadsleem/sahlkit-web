@@ -9,6 +9,6 @@
 	});
 </script>
 
-<Story name="Default" args={{ class: 'h-48 w-64 rounded-2xl border' }}>
+<Story name="Default" args={{ class: 'h-48 w-64 rounded-lg border' }}>
 	<div class="space-y-2 p-4">{#each Array.from({ length: 12 }, (_, i) => i + 1) as n (n)}<p>عنصر {n}</p>{/each}</div>
 </Story>

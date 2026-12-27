@@ -9,16 +9,16 @@ switching identity cannot break RTL or layout.
 
 | Preset     | Look           | Radius   | Spacing | Fonts                 | Shadow |
 | ---------- | -------------- | -------- | ------- | --------------------- | ------ |
-| `sahl`     | teal (default) | 1rem     | 0.25rem | Inter+Tajawal / Cairo | soft   |
-| `layl`     | indigo night   | 0.625rem | 0.25rem | Tajawal / Cairo       | lifted |
-| `ward`     | rose           | 1.25rem  | 0.25rem | Tajawal               | soft   |
-| `raml`     | amber sand     | 0.5rem   | 0.25rem | Tajawal / Cairo       | flat   |
-| `bahr`     | deep blue      | 0.375rem | 0.23rem | Inter+Tajawal / Cairo | flat   |
-| `zaytun`   | olive          | 0.875rem | 0.25rem | Tajawal               | soft   |
-| `banafsaj` | violet         | 1.125rem | 0.24rem | Tajawal / Cairo       | lifted |
-| `hajar`    | slate, compact | 0.25rem  | 0.22rem | Inter+Tajawal / Cairo | flat   |
+| `sahl`     | teal (default) | 0.625rem     | 0.25rem | Cairo + Instrument Sans | soft   |
+| `layl`     | indigo night   | 0.625rem | 0.25rem | Cairo + Instrument Sans | lifted |
+| `ward`     | rose           | 1.25rem  | 0.25rem | Cairo + Instrument Sans | soft   |
+| `raml`     | amber sand     | 0.5rem   | 0.25rem | Cairo + Instrument Sans | flat   |
+| `bahr`     | deep blue      | 0.375rem | 0.23rem | Cairo + Instrument Sans | flat   |
+| `zaytun`   | olive          | 0.875rem | 0.25rem | Cairo + Instrument Sans | soft   |
+| `banafsaj` | violet         | 1.125rem | 0.24rem | Cairo + Instrument Sans | lifted |
+| `hajar`    | slate, compact | 0.25rem  | 0.22rem | Cairo + Instrument Sans | flat   |
 
-Fonts are local Fontsource only (Cairo Variable, Tajawal, Inter Variable) —
+Fonts are local Fontsource only (Cairo 400/600/700/800 + Instrument Sans 400/500/600/700, the Stitch type system) —
 no Google Fonts, no layout shift. Add a font package first if a project
 needs another Arabic face, then point the tokens at it.
 

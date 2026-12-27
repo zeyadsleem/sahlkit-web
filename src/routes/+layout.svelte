@@ -1,9 +1,12 @@
 <script lang="ts">
-	import '@fontsource-variable/cairo';
-	import '@fontsource/tajawal/400.css';
-	import '@fontsource/tajawal/500.css';
-	import '@fontsource/tajawal/700.css';
-	import '@fontsource-variable/inter';
+	import '@fontsource/cairo/400.css';
+	import '@fontsource/cairo/600.css';
+	import '@fontsource/cairo/700.css';
+	import '@fontsource/cairo/800.css';
+	import '@fontsource/instrument-sans/400.css';
+	import '@fontsource/instrument-sans/500.css';
+	import '@fontsource/instrument-sans/600.css';
+	import '@fontsource/instrument-sans/700.css';
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';

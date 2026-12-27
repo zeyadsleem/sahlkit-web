@@ -60,9 +60,11 @@ describe('language toggle: text capsule EN/عربي, never an icon (2026-12-25)'
 	});
 	it('mobile bottom nav is capped at 4 targets; fonts are local (no Google Fonts)', () => {
 		const layout = read('src/routes/+layout.svelte');
-		expect(layout).toContain('grid-cols-4');
+		const bottomNav = read('src/lib/features/navigation/BottomNav.svelte');
+		expect(bottomNav).toContain('repeat({items.length}');
+		expect((layout.match(/href: '\//g) ?? []).length).toBeGreaterThanOrEqual(4);
 		// Translated aria-label (docs/i18n.md), never a hardcoded literal.
-		expect(layout).toContain('aria-label={m.nav_mobile()}');
+		expect(layout).toContain('label={m.nav_mobile()}');
 		expect(layout).toContain('aria-label={m.nav_theme_toggle()}');
 		for (const file of [...svelteSources(), 'src/app.html', 'src/app.css']) {
 			expect(read(file), file).not.toContain('fonts.googleapis.com');

@@ -16,7 +16,7 @@
 
 <div class="fixed end-4 bottom-20 z-50 sm:bottom-6">
 	{#if open}
-		<section class="glass mb-3 w-[min(22rem,calc(100vw-2rem))] rounded-3xl p-4 shadow-lift" aria-label={m.assistant_title()}>
+		<section class="glass mb-3 w-[min(22rem,calc(100vw-2rem))] rounded-xl p-4 shadow-lift" aria-label={m.assistant_title()}>
 			<header class="flex items-center gap-3">
 				<span class="brand-panel flex size-10 items-center justify-center rounded-full"><Bot class="size-5" /></span>
 				<div class="min-w-0 flex-1">
@@ -26,9 +26,9 @@
 				<Button variant="ghost" size="icon" class="size-11" onclick={() => (open = false)} aria-label={m.assistant_close()}><X class="size-5" /></Button>
 			</header>
 			<div class="mt-4 max-h-72 space-y-2 overflow-y-auto" aria-live="polite">
-				<p class="max-w-[85%] rounded-2xl rounded-ss-sm bg-muted px-3.5 py-2.5 text-sm leading-relaxed">{m.assistant_hello()}</p>
+				<p class="max-w-[85%] rounded-lg rounded-ss-sm bg-muted px-3.5 py-2.5 text-sm leading-relaxed">{m.assistant_hello()}</p>
 				{#each log as msg, i (i)}
-					<p class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed {msg.from === 'user' ? 'ms-auto rounded-se-sm bg-primary text-primary-foreground' : 'rounded-ss-sm bg-muted'}">{msg.text}</p>
+					<p class="max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed {msg.from === 'user' ? 'ms-auto rounded-se-sm bg-primary text-primary-foreground' : 'rounded-ss-sm bg-muted'}">{msg.text}</p>
 				{/each}
 			</div>
 			<div class="mt-4 flex flex-wrap gap-2">
