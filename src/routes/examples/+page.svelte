@@ -163,7 +163,7 @@
 
 <section class="space-y-6 py-6">
 	<div>
-		<h1 class="text-3xl font-extrabold">{m.examples_title()}</h1>
+		<h1 class="type-page-title">{m.examples_title()}</h1>
 		<p class="mt-2 text-muted-foreground">{m.examples_note()}</p>
 		<p class="mt-2 text-sm">
 			{m.ex_public_page()}:

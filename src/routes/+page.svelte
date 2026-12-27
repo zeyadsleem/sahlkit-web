@@ -88,7 +88,7 @@
 
 <section class="grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1.2fr]">
 	<div class="text-center lg:text-start">
-		<h2 class="text-3xl font-extrabold text-balance sm:text-4xl">{m.showcase_title()}</h2>
+		<h2 class="type-heading text-balance sm:text-4xl">{m.showcase_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-loose text-muted-foreground lg:mx-0">{m.showcase_body()}</p>
 		<Button href="/admin" size="lg" variant="outline" class="mt-6">{m.cta_admin()}</Button>
 	</div>
@@ -96,7 +96,7 @@
 </section>
 
 <section>
-	<h2 class="text-2xl font-bold">{m.features_title()}</h2>
+	<h2 class="type-heading">{m.features_title()}</h2>
 	<div class="mt-8 grid gap-5 pb-16 sm:grid-cols-2 lg:grid-cols-3">
 		{#each features as f (f.text())}
 			<Card class="p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lift">

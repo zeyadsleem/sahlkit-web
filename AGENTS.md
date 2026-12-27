@@ -83,3 +83,8 @@
   match[]) — never exact-pathname-only, never template-leftover hrefs.
   Routing cache: preload-code=viewport + preload-data=tap (mobile has no
   hover), TanStack Query staleTime 30s/gcTime 5m/no refetch-on-focus.
+- Typography/admin (Zeyad, 2026-12-27): semantic type roles only
+  (docs/design-system.md) — admin/data UI 12–32px band, body-sm 14px,
+  page-title clamp 22–24px, KPI clamp 26–32px, Arabic leading 1.8;
+  display clamp max 4.5rem for marketing only. No ad-hoc text-3xl+
+  in admin, no 12px body copy. tests/typography.test.ts guards it.

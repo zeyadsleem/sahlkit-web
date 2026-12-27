@@ -16,7 +16,7 @@
 <MetaTags title={tenant.name} description={tenant.name} />
 <section class="space-y-6 py-10">
 	<div class="rounded-2xl p-8 text-center text-white" style={`background:${tenant.brandColor}`}>
-		<h1 class="text-4xl font-extrabold">{tenant.name}</h1>
+		<h1 class="type-page-title sm:text-4xl">{tenant.name}</h1>
 		{#if tenant.whatsappLink}
 			<Button href={tenant.whatsappLink} size="lg" variant="secondary" class="mt-6">
 				<MessageCircle /> {m.public_book_whatsapp()}
@@ -24,7 +24,7 @@
 		{/if}
 	</div>
 	{#if tenant.products.length}
-		<h2 class="text-2xl font-bold">{m.public_products()}</h2>
+		<h2 class="type-heading">{m.public_products()}</h2>
 		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each tenant.products as product (product.nameAr)}
 				<Card class="space-y-3 p-5">

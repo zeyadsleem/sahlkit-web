@@ -57,3 +57,14 @@ Design system is tokens, not a cage: `--layout-max/--layout-gutter/
 Storybook toolbar globals exercise every story RTL/LTR, light/dark,
 density and radius; viewports 320/360/1280; `Design System/Flexibility`
 story proves the system together. Stories remain Arabic-first contract.
+
+## Typography + admin scale (2026-12-27, Kinney review)
+
+Semantic roles in `src/app.css`, never ad-hoc jumps: caption 12px,
+meta 13px, body-sm 14px (admin/tables/forms), body 16px, lead 18px,
+title 17px, heading clamp 20–24px, page-title clamp 22–24px,
+KPI clamp 26–32px. Marketing display alone may reach clamp 40–72px.
+Arabic admin body 15px/1.7, leading up to 1.8, body 1.65, headings 1.25–1.45. Admin pages use
+`admin-shell` + `type-page-title/type-title/type-kpi/type-meta`;
+no `text-3xl+` KPI/title jumps and no 12px body copy in admin.
+Guarded by `tests/typography.test.ts`.

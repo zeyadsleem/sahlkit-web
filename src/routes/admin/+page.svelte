@@ -274,15 +274,15 @@
 	</div>
 {/snippet}
 
-<div class="space-y-5">
+<div class="admin-shell space-y-4 sm:space-y-5">
 	<header class="flex flex-wrap items-center justify-between gap-3">
 		<div class="min-w-0">
-			<h1 class="text-2xl font-bold">{m.admin_title()}</h1>
-			<p class="truncate text-sm text-muted-foreground">{data.tenant.organizationName} · {roleLabel(data.tenant.role)}</p>
+			<h1 class="type-page-title">{m.admin_title()}</h1>
+			<p class="type-body-sm truncate text-muted-foreground">{data.tenant.organizationName} · {roleLabel(data.tenant.role)}</p>
 		</div>
 		<Button variant="ghost" size="sm" onclick={logout}><LogOut /> {m.logout()}</Button>
 	</header>
-	<p class="text-xs text-muted-foreground">{m.demo_note()}</p>
+	<p class="type-meta text-muted-foreground">{m.demo_note()}</p>
 
 	{#if canManage}
 		{#if overviewQuery.isPending}
@@ -300,15 +300,15 @@
 					{ label: m.kpi_members(), value: k.members },
 					{ label: m.kpi_pending_invites(), value: k.pendingInvites }
 				] as kpi (kpi.label)}
-					<Card class="p-4">
-						<p class="text-xs font-semibold text-muted-foreground">{kpi.label}</p>
-						<p class="mt-1 text-3xl font-extrabold">{kpi.value}</p>
+					<Card class="p-4 sm:p-5">
+						<p class="type-meta font-semibold text-muted-foreground">{kpi.label}</p>
+						<p class="type-kpi mt-1">{kpi.value}</p>
 					</Card>
 				{/each}
 			</div>
 			<div class="grid gap-4 lg:grid-cols-5">
 				<Card class="min-w-0 p-4 sm:p-5 lg:col-span-3">
-					<h2 class="font-bold">{m.activity_14d()}</h2>
+					<h2 class="type-title">{m.activity_14d()}</h2>
 					<div class="mt-2"><ActivityChart series={overviewQuery.data.series} /></div>
 					<div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
 						<span>{m.outbox_pending()}: <bdi>{k.outboxPending}</bdi></span>
@@ -318,7 +318,7 @@
 					</div>
 				</Card>
 				<Card class="min-w-0 p-4 sm:p-5 lg:col-span-2">
-					<h2 class="font-bold">{m.audit_timeline()}</h2>
+					<h2 class="type-title">{m.audit_timeline()}</h2>
 					{#if overviewQuery.data.audit.length}
 						<div bind:this={auditScrollEl} class="mt-3 max-h-64 overflow-y-auto">
 							<ul class="relative w-full" style="height: {$auditVirtualizer.getTotalSize()}px">
@@ -327,7 +327,7 @@
 									{#if entry}
 										<li data-index={vRow.index} use:$auditVirtualizer.measureElement class="absolute start-0 top-0 w-full border-b py-2" style="transform: translateY({vRow.start}px)">
 											<p class="truncate text-sm font-medium"><bdi>{entry.action}</bdi> · {entry.actor}</p>
-											<p class="text-xs text-muted-foreground">{new Date(entry.createdAt).toLocaleString()}</p>
+											<p class="type-meta text-muted-foreground">{new Date(entry.createdAt).toLocaleString()}</p>
 										</li>
 									{/if}
 								{/each}
@@ -401,7 +401,7 @@
 							<p class="min-w-0 flex-1 font-medium leading-snug">{item.title}</p>
 							{@render statusCell({ item })}
 						</div>
-						<p class="text-xs text-muted-foreground">{format(new Date(item.createdAt), 'yyyy-MM-dd')}</p>
+						<p class="type-meta text-muted-foreground">{format(new Date(item.createdAt), 'yyyy-MM-dd')}</p>
 						{@render actionsCell({ item })}
 					</li>
 				{:else}
@@ -450,7 +450,7 @@
 	{#if canManage}
 		<div class="grid gap-4 lg:grid-cols-2">
 			<Card class="min-w-0 p-4 sm:p-5">
-				<h2 class="font-bold">{m.members()}</h2>
+				<h2 class="type-title">{m.members()}</h2>
 				{#if membersQuery.isPending}
 					<div class="mt-3"><States kind="loading" /></div>
 				{:else if membersQuery.isError}
@@ -462,7 +462,7 @@
 								<div class="flex items-center justify-between gap-2">
 									<span class="min-w-0">
 										<span class="block truncate font-medium">{member.name}</span>
-										<span class="block truncate text-xs text-muted-foreground" dir="ltr">{member.email}</span>
+										<span class="type-meta block truncate text-muted-foreground" dir="ltr">{member.email}</span>
 									</span>
 									<Badge variant="secondary">{roleLabel(member.role)}</Badge>
 								</div>
@@ -494,7 +494,7 @@
 				{/if}
 
 				<form class="mt-4 space-y-3 border-t pt-4" onsubmit={submitInvite}>
-					<h3 class="flex items-center gap-2 font-bold"><UserPlus class="size-5" /> {m.invite_member()}</h3>
+					<h3 class="type-title flex items-center gap-2"><UserPlus class="size-5" /> {m.invite_member()}</h3>
 					<div class="flex flex-wrap items-end gap-2">
 						<div class="min-w-0 flex-1 basis-48 space-y-1.5">
 							<Label for="invite-email">{m.invite_email()}</Label>
@@ -514,20 +514,20 @@
 					{/if}
 					{#if lastInvitePath}
 						<div class="flex flex-wrap items-center gap-2">
-							<p class="min-w-0 flex-1 truncate rounded-xl bg-muted p-3 text-xs" dir="ltr">{lastInvitePath}</p>
+							<p class="type-meta min-w-0 flex-1 truncate rounded-md bg-muted p-3" dir="ltr">{lastInvitePath}</p>
 							<Button type="button" variant="outline" size="sm" onclick={copyInvite}>{m.copy_link()}</Button>
 						</div>
 					{/if}
 				</form>
 
 				{#if invitationsQuery.data?.length}
-					<h3 class="mt-4 border-t pt-4 font-bold">{m.invitations()}</h3>
+					<h3 class="type-title mt-4 border-t pt-4">{m.invitations()}</h3>
 					<ul class="divide-y">
 						{#each invitationsQuery.data as invitation (invitation.id)}
 							<li class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
 								<span class="min-w-0">
 									<span class="block truncate font-medium" dir="ltr">{invitation.email}</span>
-									<span class="block text-xs text-muted-foreground">
+									<span class="type-meta block text-muted-foreground">
 										{roleLabel(invitation.role)} · {invitation.status === 'pending' ? m.pending() : invitation.status === 'accepted' ? m.accepted() : invitation.status === 'revoked' ? m.revoked() : m.expired()}
 									</span>
 								</span>
