@@ -1,9 +1,10 @@
 <script lang="ts">
 	import IdentityPreview from '$lib/features/identity/IdentityPreview.svelte';
+	import { m } from '#lib/paraglide/messages.js';
 </script>
 
 <svelte:head>
-	<title>معاينة الهوية — SahlKit</title>
+	<title>{m.identity_page_title()}</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

@@ -41,7 +41,8 @@
 		"components:install": "node scripts/install-shadcn-registry.mjs",
 		"generate:visual": "node scripts/generate-visual-baselines.mjs",
 		"identity": "node scripts/apply-identity.mjs",
-		"check:identity": "node scripts/apply-identity.mjs --check"
+		"check:identity": "node scripts/apply-identity.mjs --check",
+		"check:i18n": "node scripts/check-i18n.mjs"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",

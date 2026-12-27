@@ -74,14 +74,14 @@
 					variant="outline"
 					size="sm"
 					class="shrink-0 gap-1 rounded-full px-2 text-xs min-[400px]:px-2.5 min-[400px]:text-[13px] sm:px-3.5"
-					aria-label={locale === 'ar' ? 'EN / عربي — Switch to English' : 'EN / عربي — التبديل إلى العربية'}
+					aria-label={locale === 'ar' ? m.nav_lang_switch_en() : m.nav_lang_switch_ar()}
 					onclick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}
 				>
 					<span class={locale === 'en' ? 'font-extrabold' : 'text-muted-foreground'}>EN</span>
 					<span aria-hidden="true" class="text-muted-foreground">/</span>
 					<span class={locale === 'ar' ? 'font-extrabold' : 'text-muted-foreground'}>عربي</span>
 				</Button>
-				<Button variant="ghost" size="icon" class="h-11 w-9 shrink-0 min-[400px]:w-10 sm:w-11" onclick={toggleTheme} aria-label="theme">
+				<Button variant="ghost" size="icon" class="h-11 w-9 shrink-0 min-[400px]:w-10 sm:w-11" onclick={toggleTheme} aria-label={m.nav_theme_toggle()}>
 					<span class="grid transition-transform duration-500 motion-reduce:transition-none dark:rotate-180"><Sun class="hidden dark:block" /><Moon class="dark:hidden" /></span>
 				</Button>
 				{#if data.user}
@@ -99,7 +99,7 @@
 			<!-- Mobile bottom nav (max 4): clear targets, 56px tall. -->
 			<nav
 				class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-card/95 backdrop-blur sm:hidden"
-				aria-label="mobile"
+				aria-label={m.nav_mobile()}
 				style="padding-bottom: env(safe-area-inset-bottom)"
 			>
 				{#each [

@@ -11,6 +11,10 @@
   local Fontsource, verify 360px light/dark RTL+LTR.
 - Language toggle (Zeyad, 2026-12-25, permanent): never use a language-switch icon
   (EN/عربي glyph). Text-only capsule EN/عربي with no icon.
+- i18n gate: every visible string via Paraglide `m.*()` (ar+en keys together);
+  `pnpm run check:i18n` in CI fails on hardcoded ar/en copy in routes/features,
+  key/placeholder drift, unknown m.* keys. Rules: docs/i18n.md. Never widen its
+  allowlist to silence it — add message keys.
 - Concurrency: no read-then-write guards; conditional claims in SQL, version CAS,
   idempotency keys with fingerprint, atomic counters, auth fail-closed, tenant from
   session only. Simultaneous-request tests are a release gate with numbers.
@@ -60,7 +64,9 @@
   for existing projects give Stitch the live working site itself as the
   reference, plus the PRD, user flows per role, and Muse-generated project
   assets/icon generously first; generate ALL pages mobile+desktop,
-  dark+light, every state; review against the need (no old/duplicate);
+  dark+light, every state, and full Arabic RTL + English LTR (text-only
+  EN/عربي toggle, every string via Paraglide at implementation,
+  check:i18n green); review against the need (no old/duplicate);
   then copy Stitch `DESIGN.md` verbatim into the repo — mandatory, not
   optional. If Stitch exports code, take that code as the implementation
   base together with `DESIGN.md` and save both in the repo (export kept
