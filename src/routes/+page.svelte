@@ -10,7 +10,11 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { ResponsiveImage } from '#lib/components/ui/responsive-image/index.ts';
 	import AssistantWidget from '#lib/features/assistant/AssistantWidget.svelte';
-	import heroImg from '#lib/assets/hero-workspace.webp';
+	// Snapshot-safe text asset (binary photos cannot ride text pushes).
+	const heroImg = {
+		sources: { svg: '/hero-workspace.svg 1200w' },
+		img: { src: '/hero-workspace.svg', w: 1200, h: 900 }
+	};
 	import { BadgeCheck, LayoutDashboard as DashIcon } from '@lucide/svelte';
 
 	const features = [
