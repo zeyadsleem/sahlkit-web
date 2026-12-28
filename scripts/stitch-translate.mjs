@@ -55,12 +55,24 @@ export function parseYamlBlocks(markdown) {
 	return { blocks, unrecognized };
 }
 
-const KNOWN_SECTIONS = new Set(['colors', 'typography', 'spacing', 'rounded', 'name', 'description']);
+const KNOWN_SECTIONS = new Set([
+	'colors',
+	'typography',
+	'spacing',
+	'rounded',
+	'name',
+	'description'
+]);
 
 /** Parse a Stitch DESIGN.md into design tokens + an unrecognized list. */
 export function parseDesignMd(markdown) {
 	const { blocks, unrecognized } = parseYamlBlocks(markdown);
-	const tokens = { colors: { shared: {}, light: {}, dark: {} }, typography: {}, spacing: {}, rounded: {} };
+	const tokens = {
+		colors: { shared: {}, light: {}, dark: {} },
+		typography: {},
+		spacing: {},
+		rounded: {}
+	};
 	for (const block of blocks) {
 		for (const [section, value] of Object.entries(block)) {
 			if (!KNOWN_SECTIONS.has(section)) {
@@ -86,7 +98,11 @@ export function parseDesignMd(markdown) {
 	// not silently ignored.
 	for (const heading of markdown.matchAll(/^##\s+(.+)$/gm)) {
 		const name = heading[1].trim();
-		if (!/overview|colors|typography|layout|spacing|elevation|depth|shapes|motion|voice|components|do/i.test(name))
+		if (
+			!/overview|colors|typography|layout|spacing|elevation|depth|shapes|motion|voice|components|do/i.test(
+				name
+			)
+		)
 			unrecognized.push(`prose section: ${name}`);
 	}
 	return { tokens, unrecognized };
@@ -153,7 +169,13 @@ function colorBlock(colors, shared) {
 /** Translate parsed tokens into a src/identity.css for the project. */
 export function translateToIdentityCss({ tokens }, sourceName = 'DESIGN.md') {
 	const { colors, typography, spacing, rounded } = tokens;
-	const fonts = [...new Set(Object.values(typography).map((t) => t?.fontFamily).filter(Boolean))];
+	const fonts = [
+		...new Set(
+			Object.values(typography)
+				.map((t) => t?.fontFamily)
+				.filter(Boolean)
+		)
+	];
 	const displayFont = typography['display-lg']?.fontFamily ?? typography['headline-lg']?.fontFamily;
 	const bodyFont = typography['body-md']?.fontFamily ?? typography['body-lg']?.fontFamily;
 	const monoFont = Object.entries(typography).find(([k]) => k.startsWith('mono'))?.[1]?.fontFamily;
@@ -187,8 +209,7 @@ export function translateToIdentityCss({ tokens }, sourceName = 'DESIGN.md') {
 		''
 	].join('\n');
 
-	const fontsourcePackage = (f) =>
-		`@fontsource/${f.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+	const fontsourcePackage = (f) => `@fontsource/${f.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 	return {
 		css,
 		report: {

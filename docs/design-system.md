@@ -13,9 +13,9 @@ lost and only colors transferred.
   rules, CI gates, asset pipeline, behavioral primitives, the Stitch
   translator, and universal floor gates (`docs/ui-quality.md`).
 - **Project = design.** Authority is the project's Stitch `DESIGN.md`
-  + exported screen code. Tokens are generated into `src/identity.css`
-  by `scripts/stitch-translate.mjs`; patterns are extracted from the
-  exported HTML into the project's own Svelte components.
+  - exported screen code. Tokens are generated into `src/identity.css`
+    by `scripts/stitch-translate.mjs`; patterns are extracted from the
+    exported HTML into the project's own Svelte components.
 - **Storybook = verification harness** for the components a project
   actually has (states × ar/en × light/dark × 320/360/1280), not a
   catalog imposed before the design exists.

@@ -42,8 +42,8 @@ const ADAPTED = new Set([
 	'badge',
 	'card',
 	'skeleton',
-	'alert',
-	]);
+	'alert'
+]);
 
 const components = readdirSync(uiDir, { withFileTypes: true })
 	.filter((d) => d.isDirectory())

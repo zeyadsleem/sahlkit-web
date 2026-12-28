@@ -21,7 +21,10 @@ describe('template is an engine, not a look', () => {
 	it('keeps only actually-used ui components, each with an Arabic story', () => {
 		expect(uiDirs.length).toBeLessThanOrEqual(12);
 		for (const name of uiDirs)
-			expect(existsSync(join(root, `src/lib/components/ui/${name}/${name}.stories.svelte`)), name).toBe(true);
+			expect(
+				existsSync(join(root, `src/lib/components/ui/${name}/${name}.stories.svelte`)),
+				name
+			).toBe(true);
 		expect(existsSync(join(root, 'src/lib/components/patterns'))).toBe(false);
 	});
 

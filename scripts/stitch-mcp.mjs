@@ -54,17 +54,27 @@ async function rpc(method, params) {
 	const text = await res.text();
 	if (!res.ok) throw new Error(`Stitch MCP ${method} -> HTTP ${res.status}: ${text.slice(0, 400)}`);
 	// Streamable HTTP may answer as SSE; take the last data: line.
-	const line = text.startsWith('event:') || text.includes('\ndata:')
-		? text.split('\n').filter((l) => l.startsWith('data:')).at(-1)?.slice(5)
-		: text;
+	const line =
+		text.startsWith('event:') || text.includes('\ndata:')
+			? text
+					.split('\n')
+					.filter((l) => l.startsWith('data:'))
+					.at(-1)
+					?.slice(5)
+			: text;
 	const json = JSON.parse(line);
-	if (json.error) throw new Error(`Stitch MCP ${method}: ${JSON.stringify(json.error).slice(0, 400)}`);
+	if (json.error)
+		throw new Error(`Stitch MCP ${method}: ${JSON.stringify(json.error).slice(0, 400)}`);
 	return json.result;
 }
 
 const callTool = (name, args) => rpc('tools/call', { name, arguments: args });
 const slug = (s) =>
-	String(s || 'screen').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || 'screen';
+	String(s || 'screen')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')
+		.slice(0, 80) || 'screen';
 
 async function main() {
 	const [cmd, projectId, outArg] = process.argv.slice(2);
@@ -88,12 +98,24 @@ async function main() {
 	if (cmd === 'pull') {
 		const outDir = outArg || 'docs/design/stitch-export/agent';
 		const listed = await callTool('list_screens', { projectId });
-		const screens = listed?.structuredContent?.screens ?? listed?.screens ?? JSON.parse(listed?.content?.[0]?.text ?? '{}').screens ?? [];
-		if (!screens.length) throw new Error(`list_screens returned no screens: ${JSON.stringify(listed).slice(0, 400)}`);
-		const manifest = { projectId, pulledAt: new Date().toISOString(), batchSize: BATCH, screens: [] };
+		const screens =
+			listed?.structuredContent?.screens ??
+			listed?.screens ??
+			JSON.parse(listed?.content?.[0]?.text ?? '{}').screens ??
+			[];
+		if (!screens.length)
+			throw new Error(`list_screens returned no screens: ${JSON.stringify(listed).slice(0, 400)}`);
+		const manifest = {
+			projectId,
+			pulledAt: new Date().toISOString(),
+			batchSize: BATCH,
+			screens: []
+		};
 		for (let i = 0; i < screens.length; i += BATCH) {
 			const batch = screens.slice(i, i + BATCH);
-			console.log(`batch ${i / BATCH + 1}: screens ${i + 1}-${i + batch.length} of ${screens.length}`);
+			console.log(
+				`batch ${i / BATCH + 1}: screens ${i + 1}-${i + batch.length} of ${screens.length}`
+			);
 			for (const screen of batch) {
 				// Verified 2026-12-27 against the live MCP: get_screen takes the
 				// resource name projects/{id}/screens/{screen}; the HTML itself
@@ -109,11 +131,19 @@ async function main() {
 					const dl = await callTool('download_file', { name: fileName });
 					html = dl?.structuredContent?.html ?? null;
 					if (!html && dl?.content?.[0]?.text) {
-						try { html = JSON.parse(dl.content[0].text).html ?? null; } catch {}
+						try {
+							html = JSON.parse(dl.content[0].text).html ?? null;
+						} catch {}
 					}
 				}
 				if (html) await writeFile(join(dir, 'code.html'), html);
-				manifest.screens.push({ name: screen.name, title: screen.title ?? null, deviceType: screen.deviceType ?? null, dir, htmlBytes: html ? Buffer.byteLength(html) : 0 });
+				manifest.screens.push({
+					name: screen.name,
+					title: screen.title ?? null,
+					deviceType: screen.deviceType ?? null,
+					dir,
+					htmlBytes: html ? Buffer.byteLength(html) : 0
+				});
 			}
 		}
 		await mkdir(outDir, { recursive: true });

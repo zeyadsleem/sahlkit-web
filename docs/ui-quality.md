@@ -11,17 +11,17 @@ prints the measured values. Exceptions need
 
 ## The floors (all enforced)
 
-| Rule | Floor |
-| --- | --- |
-| Smallest text | ≥12px; no `text-xs`, no arbitrary size below 12px |
-| Body type | default body ≥14px |
-| Colors | design tokens only in page code; no raw hex/rgb/hsl/oklch |
-| Dark parity | every light identity token exists in `.dark` (dark designed, not inverted) |
-| RTL | logical properties only (`ms/me/ps/pe`, `text-start/end`); no physical direction classes |
-| Touch | default button ≥44px, bottom-nav targets ≥56px |
-| Chrome | bottom nav ≤4 items, ≤1 global search, text-only EN/عربي toggle (never an icon) |
+| Rule                  | Floor                                                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Smallest text         | ≥12px; no `text-xs`, no arbitrary size below 12px                                                                 |
+| Body type             | default body ≥14px                                                                                                |
+| Colors                | design tokens only in page code; no raw hex/rgb/hsl/oklch                                                         |
+| Dark parity           | every light identity token exists in `.dark` (dark designed, not inverted)                                        |
+| RTL                   | logical properties only (`ms/me/ps/pe`, `text-start/end`); no physical direction classes                          |
+| Touch                 | default button ≥44px, bottom-nav targets ≥56px                                                                    |
+| Chrome                | bottom nav ≤4 items, ≤1 global search, text-only EN/عربي toggle (never an icon)                                   |
 | Overflow/contrast/axe | e2e 320/360/1280 × ar/en × light/dark, zero overflow, axe 0 critical/serious, contrast AA ≥4.5 (`check:identity`) |
-| i18n | full ar/en, every string via Paraglide (`check:i18n`) |
+| i18n                  | full ar/en, every string via Paraglide (`check:i18n`)                                                             |
 
 ## Not template law (project DESIGN.md decides)
 
