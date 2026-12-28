@@ -11,7 +11,9 @@ optional adapters that degrade in a declared way, never crash boot.
 belongs to each project's Stitch `DESIGN.md` + exported code, translated
 into tokens by `scripts/stitch-translate.mjs`; Storybook verifies the
 components a project actually has. See root `DESIGN.md` and
-`docs/stitch-workflow.md`.
+`docs/stitch-workflow.md`. UI UX Pro Max runs before design (proposed
+design system into Stitch) and after it (critical review of screens and
+implementation): `docs/ui-ux-pro-max.md`.
 
 ## Quick start
 

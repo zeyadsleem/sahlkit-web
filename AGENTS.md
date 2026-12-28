@@ -99,3 +99,22 @@
   section rhythm are the project DESIGN.md's decisions, verified by
   visual comparison vs its Stitch screens (360/1280, ar/en, dark/light,
   numbered differences) — never template law. docs/ui-quality.md.
+- UI UX Pro Max before AND after design (Zeyad, 2026-12-28, mandatory
+  twice): (1) before Stitch, generate the proposed design system with
+  `--design-system --rtl --persist` (Master + page overrides) from the
+  PRD/flows and feed it to Stitch with the assets; (2) after Stitch,
+  critically review screens + DESIGN.md against that system and the
+  skill checklist (contrast, touch, states, anti-patterns, RTL,
+  responsive), recording numbered differences and accept/reject
+  decisions, then review again after implementation on screenshots
+  with check:ui/check:i18n before delivery. The skill is design
+  guidance, never authority: project identity, Stitch DESIGN.md and
+  Zeyad's rules (local Fontsource, Lucide only, text-only EN/عربي,
+  one-language brand, full-width hero) win every conflict. Pinned
+  reference, not vendored, no global install. Full method:
+  docs/ui-ux-pro-max.md.
+- Unslop checklist (gokhan @gkurttech, Zeyad 2026-12-28): no colored
+  left card/alert borders, no nested modals, whole-row click instead
+  of small View buttons, plus delete surplus text/badges, plain copy,
+  no layout shift, one unified skeleton. Full list with
+  existing-vs-new marks: docs/ui-quality.md + docs/ui-ux-pro-max.md.
