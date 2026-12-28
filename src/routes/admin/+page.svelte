@@ -22,7 +22,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Card } from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
-	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Input, InputGroup } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Select } from '#lib/components/ui/select/index.ts';
 	import { ActivityChart } from '#lib/features/admin/index.ts';
@@ -366,10 +366,10 @@
 
 	<Card class="overflow-hidden">
 		<div class="flex flex-wrap items-center gap-2 border-b p-4">
-			<div class="flex min-w-0 flex-1 basis-48 items-center gap-2">
-				<Search class="size-5 shrink-0 text-muted-foreground" />
-				<Input placeholder={m.search()} value={search} oninput={onSearch} aria-label={m.search()} />
-			</div>
+			<InputGroup class="basis-48">
+				{#snippet icon()}<Search />{/snippet}
+				<Input class="ps-11" placeholder={m.search()} value={search} oninput={onSearch} aria-label={m.search()} />
+			</InputGroup>
 			<Select value={statusFilter} onchange={onStatusFilter} aria-label={m.status()} class="w-auto">
 				<option value="">{m.filter_status()}</option>
 				<option value="draft">{m.draft()}</option>
@@ -417,7 +417,7 @@
 								{#each group.headers as header (header.id)}
 									<th class="px-4 py-3 text-start font-bold text-muted-foreground">
 										{#if header.column.getCanSort()}
-											<button type="button" class="min-h-11 cursor-pointer" onclick={header.column.getToggleSortingHandler()}>
+											<button type="button" class="min-h-11 min-w-11 cursor-pointer text-start" onclick={header.column.getToggleSortingHandler()}>
 												<FlexRender {header} /> {header.column.getIsSorted() === 'asc' ? '↑' : header.column.getIsSorted() === 'desc' ? '↓' : ''}
 											</button>
 										{:else}<FlexRender {header} />{/if}

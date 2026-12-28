@@ -38,6 +38,8 @@ that is not a floor is a suggestion, never a gate.
 4. UI UX Pro Max after design + unslop checklist on screenshots; fix,
    then implement on this engine. Project DESIGN.md wins every conflict
    with the skill or this template.
+   Geometry/a11y review: `web_design_guidelines` skill (Vercel, adapted)
+   + automated bounding-box gate `e2e/geometry.spec.ts`.
 5. Template keeps only components its own screens import; Storybook
    verifies a project's components, it is not a catalog to fill.
 

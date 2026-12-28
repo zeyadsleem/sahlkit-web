@@ -5,10 +5,17 @@
 	import { rpc } from '#lib/rpc-client.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Input, InputGroup } from '#lib/components/ui/input/index.ts';
 	import { States } from '#lib/features/states/index.ts';
 
 	let open = $state(false);
+	let dialogEl = $state<HTMLElement | null>(null);
+
+	// Focus the field when the dialog opens (autofocus attr alone is
+	// unreliable once the dialog mounts after a click).
+	$effect(() => {
+		if (open && dialogEl) dialogEl.querySelector('input')?.focus();
+	});
 	let q = $state('');
 	let debounced = $state('');
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -47,30 +54,32 @@
 	});
 </script>
 
-<Button variant="ghost" size="icon" aria-label={m.search()} title={m.search_hint()} onclick={() => (open = true)}>
+<Button variant="ghost" size="icon" aria-label={m.search()} aria-haspopup="dialog" aria-expanded={open} title={m.search_hint()} onclick={() => (open = true)}>
 	<Search />
 </Button>
 
 {#if open}
 	<div class="fixed inset-0 z-[60] bg-black/50 p-3 pt-[8dvh]" role="presentation" onclick={() => (open = false)}>
 		<div
-			class="mx-auto w-full max-w-lg rounded-lg border bg-card p-3 shadow-soft"
+			bind:this={dialogEl}
+			class="mx-auto max-h-[84dvh] w-full max-w-lg overflow-y-auto rounded-lg border bg-popover p-3 text-popover-foreground shadow-soft"
 			role="dialog"
 			aria-modal="true"
 			aria-label={m.search()}
 			onclick={(e) => e.stopPropagation()}
-			onkeydown={(e) => e.stopPropagation()}
 			tabindex="-1"
 		>
 			<div class="flex items-center gap-2">
-				<Search class="size-5 shrink-0 text-muted-foreground" />
-				<Input
-					placeholder={m.search_global()}
-					value={q}
-					oninput={onInput}
-					autofocus
-					aria-label={m.search()}
-				/>
+				<InputGroup>
+					{#snippet icon()}<Search />{/snippet}
+					<Input
+						class="ps-11"
+						placeholder={m.search_global()}
+						value={q}
+						oninput={onInput}
+						aria-label={m.search()}
+					/>
+				</InputGroup>
 				<Button variant="ghost" size="icon" aria-label={m.close()} onclick={() => (open = false)}>
 					<X />
 				</Button>

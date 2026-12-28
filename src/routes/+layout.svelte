@@ -89,7 +89,7 @@
 <ModeWatcher />
 <QueryClientProvider client={queryClient}>
 	<div class="min-h-dvh">
-		<header class="app-header canvas flex flex-nowrap items-center justify-between gap-1.5 px-2.5 py-3 min-[400px]:px-3 sm:gap-2 sm:px-4 sm:py-4">
+		<header class="app-header canvas relative z-50 flex flex-nowrap items-center justify-between gap-1.5 px-2.5 py-3 min-[400px]:px-3 sm:gap-2 sm:px-4 sm:py-4">
 			<a href="/" class="flex min-h-11 shrink-0 items-center whitespace-nowrap font-display text-base font-extrabold min-[400px]:text-lg sm:text-xl">{m.app_name()}</a>
 			<nav class="flex min-w-0 flex-nowrap items-center justify-end gap-1 sm:gap-1.5">
 				<Button
@@ -103,7 +103,7 @@
 					<span aria-hidden="true" class="text-muted-foreground">/</span>
 					<span class={locale === 'ar' ? 'font-extrabold' : 'text-muted-foreground'}>عربي</span>
 				</Button>
-				<Button variant="ghost" size="icon" class="h-11 w-9 shrink-0 min-[400px]:w-10 sm:w-11" onclick={toggleTheme} aria-label={m.nav_theme_toggle()}>
+				<Button variant="ghost" size="icon" class="h-11 w-11 shrink-0" onclick={toggleTheme} aria-label={m.nav_theme_toggle()}>
 					<span class="grid transition-transform duration-500 motion-reduce:transition-none dark:rotate-180"><Sun class="hidden dark:block" /><Moon class="dark:hidden" /></span>
 				</Button>
 				{#if data.user}
@@ -111,7 +111,7 @@
 					<NotificationBell />
 					<Button href="/admin" size="sm" class="hidden sm:inline-flex"><LayoutDashboard /> {m.cta_admin()}</Button>
 				{:else}
-					<Button href="/login" variant="ghost" size="sm" class="shrink-0 px-1.5 type-label-md min-[400px]:px-2 sm:px-3.5">{m.login()}</Button>
+					<Button href="/login" variant="ghost" size="sm" class="min-w-11 shrink-0 px-1.5 type-label-md min-[400px]:px-2 sm:px-3.5">{m.login()}</Button>
 					<Button href="/signup" size="sm" class="hidden min-[430px]:inline-flex">{m.signup()}</Button>
 				{/if}
 			</nav>

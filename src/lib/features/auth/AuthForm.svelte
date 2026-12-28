@@ -88,10 +88,10 @@
 	</form>
 	{#if mode === 'login'}
 		<p class="mt-4 text-center text-sm">
-			<a class="inline-flex min-h-11 items-center underline" href="/forgot-password">{m.forgot_password()}</a>
+			<a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/forgot-password">{m.forgot_password()}</a>
 		</p>
 	{/if}
 	<p class="mt-4 text-center text-sm text-muted-foreground">
-		{#if mode === 'signup'}<a class="inline-flex min-h-11 items-center underline" href="/login">{m.login()}</a>{:else}<a class="inline-flex min-h-11 items-center underline" href="/signup">{m.signup()}</a>{/if}
+		{#if mode === 'signup'}<a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/login">{m.login()}</a>{:else}<a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/signup">{m.signup()}</a>{/if}
 	</p>
 </Card>

@@ -49,6 +49,6 @@
 		</form>
 	{/if}
 	<p class="mt-4 text-center text-sm text-muted-foreground">
-		<a class="inline-flex min-h-11 items-center underline" href="/login">{m.back_to_login()}</a>
+		<a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/login">{m.back_to_login()}</a>
 	</p>
 </Card>

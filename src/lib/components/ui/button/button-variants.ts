@@ -16,12 +16,12 @@ export const buttonVariants = tv({
 		},
 		size: {
 			default: 'min-h-11 px-5 py-2.5',
-			sm: 'type-label-md min-h-11 px-3.5 py-2 rounded-md sm:min-h-9',
+			sm: 'type-label-md min-h-11 min-w-11 px-3.5 py-2 rounded-md',
 			lg: 'type-title-md min-h-[52px] px-7 py-3 rounded-md',
 			icon: 'h-11 w-11 rounded-md',
-			xs: 'type-label-md min-h-9 px-2.5 py-1.5 rounded-md',
-			'icon-xs': 'h-9 w-9 rounded-md',
-			'icon-sm': 'h-10 w-10 rounded-md sm:h-9 sm:w-9',
+			xs: 'type-label-md min-h-11 min-w-11 px-2.5 py-1.5 rounded-md',
+			'icon-xs': 'h-11 w-11 rounded-md',
+			'icon-sm': 'h-11 w-11 rounded-md',
 			'icon-lg': 'h-12 w-12 rounded-md'
 		}
 	},

@@ -27,19 +27,19 @@ export default defineConfig({
 	projects: [
 		{
 			name: 'mobile-360',
-			testIgnore: /(screens|visual)\.spec\.ts/,
+			testIgnore: /(screens|visual|geometry)\.spec\.ts/,
 			use: { ...devices['Pixel 5'], viewport: { width: 360, height: 740 } }
 		},
 		{
 			name: 'mobile-320',
-			testIgnore: /(screens|visual)\.spec\.ts/,
+			testIgnore: /(screens|visual|geometry)\.spec\.ts/,
 			use: { ...devices['Pixel 5'], viewport: { width: 320, height: 640 } }
 		},
 		{
 			// Screen matrix (320/360/1280 × RTL/LTR × light/dark × axe) drives
 			// its own viewports from e2e/screens.spec.ts.
 			name: 'desktop-1280',
-			testMatch: /screens\.spec\.ts/,
+			testMatch: /(screens|geometry)\.spec\.ts/,
 			use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }
 		},
 		{

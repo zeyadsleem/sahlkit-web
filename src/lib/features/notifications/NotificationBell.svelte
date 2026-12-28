@@ -9,6 +9,24 @@
 
 	const queryClient = useQueryClient();
 	let open = $state(false);
+	let rootEl = $state<HTMLElement | null>(null);
+
+	// Close on outside click / Escape (dropdown must never trap the page).
+	$effect(() => {
+		if (!open) return;
+		const onDoc = (e: MouseEvent) => {
+			if (rootEl && !rootEl.contains(e.target as Node)) open = false;
+		};
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') open = false;
+		};
+		document.addEventListener('mousedown', onDoc);
+		document.addEventListener('keydown', onKey);
+		return () => {
+			document.removeEventListener('mousedown', onDoc);
+			document.removeEventListener('keydown', onKey);
+		};
+	});
 	let lastUnread = $state<number | null>(null);
 
 	const query = createQuery(() => ({
@@ -38,25 +56,27 @@
 	}));
 </script>
 
-<div class="relative">
+<div class="relative" bind:this={rootEl}>
 	<Button
 		variant="ghost"
 		size="icon"
+		class="relative"
 		aria-label={m.notifications()}
+		aria-haspopup="dialog"
 		aria-expanded={open}
 		onclick={() => (open = !open)}
 	>
 		<Bell />
 		{#if unread > 0}
 			<span
-				class="absolute -top-0.5 -end-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 type-label-md font-bold text-white"
+				class="absolute end-0.5 top-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 type-label-md font-bold text-white"
 				aria-label="{m.unread()}: {unread}">{unread > 99 ? '99+' : unread}</span
 			>
 		{/if}
 	</Button>
 	{#if open}
 		<div
-			class="absolute end-0 top-full z-50 mt-2 w-[min(92vw,360px)] rounded-lg border bg-card p-3 shadow-soft"
+			class="fixed inset-x-3 top-[4.75rem] z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-lg border bg-popover p-3 text-popover-foreground shadow-soft sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[min(92vw,360px)]"
 			role="dialog"
 			aria-label={m.notifications()}
 		>

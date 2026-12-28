@@ -62,7 +62,7 @@
 			<button
 				type="button"
 				aria-label="إغلاق"
-				class="-me-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground transition hover:bg-accent hover:text-foreground sm:size-9"
+				class="-me-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground transition hover:bg-accent hover:text-foreground size-11"
 				onclick={() => {
 					visible = false;
 					ondismiss?.();

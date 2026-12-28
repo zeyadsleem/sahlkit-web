@@ -42,7 +42,7 @@
 	{#if invalid}
 		<p class="mt-5 text-sm">{m.reset_invalid()}</p>
 		<p class="mt-4 text-center text-sm">
-			<a class="inline-flex min-h-11 items-center underline" href="/forgot-password">{m.send_reset_link()}</a>
+			<a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/forgot-password">{m.send_reset_link()}</a>
 		</p>
 	{:else}
 		<form class="mt-5 space-y-4" onsubmit={submit}>
@@ -62,6 +62,6 @@
 		</form>
 	{/if}
 	<p class="mt-4 text-center text-sm text-muted-foreground">
-		<a class="inline-flex min-h-11 items-center underline" href="/login">{m.back_to_login()}</a>
+		<a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/login">{m.back_to_login()}</a>
 	</p>
 </Card>

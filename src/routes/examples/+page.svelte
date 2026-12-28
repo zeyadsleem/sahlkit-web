@@ -167,7 +167,7 @@
 		<p class="mt-2 text-muted-foreground">{m.examples_note()}</p>
 		<p class="mt-2 text-sm">
 			{m.ex_public_page()}:
-			<a class="font-semibold text-primary underline" href={`/t/${data.tenant.organizationSlug}`}>
+			<a class="inline-flex min-h-11 items-center break-all font-semibold text-primary underline" href={`/t/${data.tenant.organizationSlug}`}>
 				/t/{data.tenant.organizationSlug}
 			</a>
 		</p>

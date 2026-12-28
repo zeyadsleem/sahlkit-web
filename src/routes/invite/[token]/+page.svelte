@@ -44,6 +44,6 @@
 		{#if busy}<LoaderCircle class="animate-spin motion-reduce:animate-none" /> {m.saving()}{:else}{m.accept_invite()}{/if}
 	</Button>
 	<p class="mt-4 text-sm text-muted-foreground">
-		<a class="inline-flex min-h-11 items-center underline" href="/login">{m.login()}</a> · <a class="inline-flex min-h-11 items-center underline" href="/signup">{m.signup()}</a>
+		<a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/login">{m.login()}</a> · <a class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline" href="/signup">{m.signup()}</a>
 	</p>
 </Card>
