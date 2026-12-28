@@ -79,6 +79,7 @@
 		"sveltekit-superforms": "3.1.0",
 		"tailwind-merge": "^3.7.3",
 		"tailwind-variants": "^4.1.0",
+		"three": "^0.188.0",
 		"tw-animate-css": "^1.5.0",
 		"zod": "^4.6.7"
 	},
@@ -95,6 +96,7 @@
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
+		"@types/three": "^0.188.0",
 		"alchemy": "2.0.0-beta.88",
 		"cf": "^1.2.0",
 		"drizzle-kit": "^0.31.11",

@@ -10,13 +10,13 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { ResponsiveImage } from '#lib/components/ui/responsive-image/index.ts';
 	import { AssistantWidget } from '#lib/features/assistant/index.ts';
+	import { ModularScene } from '#lib/features/landing/index.ts';
 	import { componentManifest } from '#lib/components/ui/manifest.ts';
 	// Snapshot-safe text asset (binary photos cannot ride text pushes).
 	const heroImg = {
 		sources: { svg: '/hero-workspace.svg 1200w' },
 		img: { src: '/hero-workspace.svg', w: 1200, h: 900 }
 	};
-	import { BadgeCheck, LayoutDashboard as DashIcon } from '@lucide/svelte';
 
 	const features = [
 		{ icon: ShieldCheck, text: () => m.f_auth() },
@@ -73,16 +73,7 @@
 			</dl>
 		</div>
 		<div class="animate-fade-up relative" style="animation-delay:120ms">
-			<div class="absolute inset-8 rounded-lg bg-gradient-to-br from-primary/30 to-gold/25 blur-2xl" aria-hidden="true"></div>
-			<ResponsiveImage picture={heroImg} alt={m.hero_img_alt()} priority sizes="(min-width:1024px) 50vw, 100vw" class="relative aspect-[4/3] w-full rounded-lg object-cover shadow-lift ring-1 ring-primary/10" />
-			<div class="glass absolute -bottom-4 start-4 flex items-center gap-3 rounded-lg p-3.5 shadow-lift">
-				<span class="flex size-10 items-center justify-center rounded-full bg-success/15 text-success"><BadgeCheck class="size-5" /></span>
-				<span class="type-label-lg">{m.hero_card1()}</span>
-			</div>
-			<div class="glass absolute -top-4 end-4 hidden items-center gap-3 rounded-lg p-3.5 shadow-lift sm:flex">
-				<span class="brand-panel flex size-10 items-center justify-center rounded-full"><DashIcon class="size-5" /></span>
-				<span class="type-label-lg">{m.hero_card2()}</span>
-			</div>
+			<ModularScene />
 		</div>
 	</div>
 </section>
