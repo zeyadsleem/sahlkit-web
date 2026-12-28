@@ -13,9 +13,8 @@ describe('ui quality gate', () => {
 	it('check:ui passes with measured numbers', () => {
 		const out = execFileSync('node', ['scripts/check-ui-quality.mjs'], { encoding: 'utf8' });
 		expect(out).toContain('check:ui OK');
-		expect(out).toContain('"displayLgMobilePx":32');
+		expect(out).toContain('"bodyMdPx":14');
 		expect(out).toContain('"bottomNavItems":4');
-		expect(out).toContain('"landingH1":1');
 	});
 
 	it('is wired into package.json and pre-push (CI step in workflow file)', () => {
@@ -25,7 +24,7 @@ describe('ui quality gate', () => {
 
 	it('docs carry the floors table and identity split', () => {
 		const doc = read('docs/ui-quality.md');
-		for (const t of ['32px', '44px', '≤4 items', 'identity.css', 'check:ui'])
+		for (const t of ['44px', '≤4', 'identity.css', 'check:ui', 'DESIGN.md'])
 			expect(doc).toContain(t);
 	});
 });

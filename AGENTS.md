@@ -31,12 +31,19 @@
   piasters, timezone slots, state machines, public tenant /t/[slug], light
   CRM are core. Screenshot never activates a payment. Effect package audit
   in docs/effect.md — core only, no sleeping packages.
-- Components (2026-12-26): all 66 official shadcn-svelte components +
-  responsive-image in src/lib/components/ui (registry style nova via
-  scripts/install-shadcn-registry.mjs; combobox/date-picker/data-table/
-  typography are docs compositions). One UI library only — Cinder was
-  evaluated and NOT adopted (docs/design-system.md); manifest instead
-  (docs/components-manifest.json, WebMCP sahlkit_list_components).
+- Components (2026-12-28 restructure): the template is an ENGINE, not a
+  look. Design authority is each project's Stitch DESIGN.md + exported
+  code; `scripts/stitch-translate.mjs` turns it into src/identity.css
+  tokens + a JSON report naming anything unrecognized. Keep ONLY ui
+  components the template's own screens actually import (measured
+  2026-12-28: alert/badge/button/card/input/label/responsive-image/
+  select/skeleton/switch), each with an Arabic RTL story. Storybook is
+  a verification harness for a project's own components, never an
+  imposed catalog. Promotion rule: a component enters the template only
+  after succeeding in a real project + Zeyad's phone approval. One UI
+  library for behavioral primitives (UI SDK/Bits UI), Lucide only;
+  manifest (docs/components-manifest.json, WebMCP sahlkit_list_components)
+  lists exactly the kept components.
 - RTL gate (Zeyad, strict): a component/library enters only with native
   Arabic/RTL actually tested — Arabic story per component, no physical
   classes, cn-rtl-flip directional icons, tests/rtl-components.test.ts +
@@ -54,12 +61,12 @@
   staleTime per data class (money/stock never cached), skeleton/empty/
   error part of done. `pnpm run check:perf` is a CI + pre-push gate;
   exceptions need `// perf-allow: <reason>`.
-- Identity per project (2026-12-26): 8 presets (brand hue/fonts/spacing/
-  radius/shadow) in scripts/identity-presets.mjs; src/identity.css is the
-  only look file, app.css maps tokens only. Preview at /identity +
-  Storybook Identity/Preview. Contrast AA light+dark gate
-  (pnpm run check:identity, tests/identity.test.ts); spacing capped
-  0.25rem (above overflowed RTL stories). Docs: docs/identity.md.
+- Identity per project: src/identity.css is generated from the
+  project's Stitch DESIGN.md by stitch-translate; the 8 presets in
+  scripts/identity-presets.mjs are optional starting examples only.
+  Contrast AA light+dark gate (pnpm run check:identity). Root DESIGN.md
+  is neutral guidance; docs/design/stitch-export/DESIGN.md is a labeled
+  example. Docs: docs/identity.md, docs/design-system.md.
 - Stitch workflow (Zeyad, 2026-12-27, basic step): before building any UI,
   for existing projects give Stitch the live working site itself as the
   reference, plus the PRD, user flows per role, and Muse-generated project
@@ -83,24 +90,12 @@
   match[]) — never exact-pathname-only, never template-leftover hrefs.
   Routing cache: preload-code=viewport + preload-data=tap (mobile has no
   hover), TanStack Query staleTime 30s/gcTime 5m/no refetch-on-focus.
-- Typography/admin (Zeyad, 2026-12-27): semantic type roles only
-  (docs/design-system.md) — admin/data UI 12–32px band, body-sm 14px,
-  page-title clamp 22–24px, KPI clamp 26–32px, Arabic leading 1.8;
-  display clamp max 4.5rem for marketing only. No ad-hoc text-3xl+
-  in admin, no 12px body copy. tests/typography.test.ts guards it.
-- Stitch system (2026-12-27): translate DESIGN.md whole — Cairo
-  400/600/700/800 + Instrument Sans Fontsource only, exact type-* scale,
-  one radius scale sm6/DEFAULT10/md12/lg16/xl24 (controls md, cards lg,
-  modals xl, chips full; no rounded-2xl/3xl in ui), signature patterns
-  ProductPanel/AppointmentCard/StatusChip/ChatBubble in
-  src/lib/components/patterns + Arabic/English light/dark stories.
-  tests/design-system.test.ts is the gate.
-- UI quality floors (Zeyad, 2026-12-28): identity is per project
-  (src/identity.css only); quality is template-wide and measurable —
-  display >=32px mobile, body >=14px, nothing below 12px label role,
-  headings carry type-* roles, tokens not raw colors, logical
-  properties only, full-bleed hero/>=3 sections/py>=12 rhythm, touch
-  > =44px, bottom nav <=4, one search, text-only EN/عربي.
-  > `pnpm run check:ui` is a CI + pre-push gate; runtime computed-style
-  > measurements in e2e/screens.spec.ts. Reference-first workflow, no
-  > new tool/layer until phone-approved: docs/ui-quality.md.
+- UI quality floors (Zeyad, 2026-12-28): universal floors only —
+  text >=12px, body >=14px, tokens not raw colors in page code, RTL
+  logical properties, touch >=44px, bottom nav <=4, one search,
+  text-only EN/عربي, dark-token parity, contrast AA, zero overflow,
+  full ar/en i18n. `pnpm run check:ui` is a CI + pre-push gate.
+  Font family, radius scale, exact type scale, hero composition and
+  section rhythm are the project DESIGN.md's decisions, verified by
+  visual comparison vs its Stitch screens (360/1280, ar/en, dark/light,
+  numbered differences) — never template law. docs/ui-quality.md.

@@ -1,27 +1,23 @@
-import { existsSync, readFileSync } from 'node:fs';
+/**
+ * Typography floors only (2026-12-28 restructure): body >= 14px and
+ * nothing below the 12px readability floor in the shipped defaults.
+ * The exact type scale is each project's DESIGN.md decision, verified
+ * by visual comparison against its Stitch screens — not template law.
+ */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vite-plus/test';
+
 const css = readFileSync('src/app.css', 'utf8');
-const adminPath = existsSync('src/routes/admin/+page.svelte')
-	? 'src/routes/admin/+page.svelte'
-	: 'src/routes/dashboard/+page.svelte';
-const admin = readFileSync(adminPath, 'utf8');
-describe('typography scale', () => {
-	it('one scale: semantic aliases resolve to Stitch steps, no type-body-sm2', () => {
-		for (const t of [
-			'font-size: 14px',
-			'font-size: 24px',
-			'font-size: 28px',
-			'--leading-arabic: 1.8',
-			'--type-display: clamp(2.5rem, 6.5vw, 4.5rem)'
-		])
-			expect(css).toContain(t);
-		expect(css).not.toContain('type-body-sm2');
+const sizeOf = (name: string) =>
+	Number(css.match(new RegExp(`@utility ${name} \\{[\\s\\S]*?font-size: (\\d+)px`))?.[1] ?? 0);
+
+describe('typography floors', () => {
+	it('body default is at least 14px, label at least 12px', () => {
+		expect(sizeOf('type-body-md')).toBeGreaterThanOrEqual(14);
+		expect(sizeOf('type-label-md')).toBeGreaterThanOrEqual(12);
 	});
-	it('admin uses roles, no oversized jumps or tiny body copy', () => {
-		expect(admin).toContain('admin-shell');
-		expect(admin).toContain('type-page-title');
-		expect(admin).toContain('type-kpi');
-		expect(admin).not.toMatch(/text-(3xl|4xl|5xl)/);
-		expect(admin).not.toContain('text-xs');
+
+	it('Arabic leading stays generous in the defaults', () => {
+		expect(css).toMatch(/--leading-arabic:\s*1\.[6-9]/);
 	});
 });

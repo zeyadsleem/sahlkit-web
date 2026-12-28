@@ -79,8 +79,7 @@ needed. Telemetry is disabled in the scripts
 
 ## Component library (shadcn-svelte, official list)
 
-All **66 official components** from shadcn-svelte `llms.txt` (verified
-2026-12-26) plus `responsive-image`: 62 registry items (style `nova`)
+The kept, actually-used ui components (no imposed catalog; see `docs/design-system.md`)
 installed by `scripts/install-shadcn-registry.mjs` (`pnpm run
 components:install`) because `shadcn-svelte add --all` prompts about
 existing files even with `-y` and hangs unattended; the script applies

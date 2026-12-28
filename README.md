@@ -7,8 +7,11 @@ vite-imagetools image pipeline (plain import → AVIF/WebP/JPEG srcsets, `docs/a
 Runs free on Cloudflare and **fully works with zero external keys** — payments/email/AI are
 optional adapters that degrade in a declared way, never crash boot.
 
-**Live Storybook (all 66 shadcn-svelte components, Arabic RTL stories):**
-https://sahlkit-storybook.pages.dev
+**The template is an engine, not a look** (2026-12-28): design authority
+belongs to each project's Stitch `DESIGN.md` + exported code, translated
+into tokens by `scripts/stitch-translate.mjs`; Storybook verifies the
+components a project actually has. See root `DESIGN.md` and
+`docs/stitch-workflow.md`.
 
 ## Quick start
 
@@ -103,7 +106,7 @@ Frontend feature architecture: `components/ui → features → routes (pages)`.
   never logs the token, while local dev prints the reset link to the console.
 - **i18n/RTL:** Paraglide, Arabic default, locale + `dir` resolved on the server,
   logical CSS properties, local Fontsource fonts (Cairo/Tajawal/Inter), no Google Fonts.
-- **UI:** shadcn-svelte components on UI SDK primitives, Lucide icons only,
+- **UI:** only the components the template's own screens use, on UI SDK primitives, Lucide icons only; project design comes from Stitch (see `DESIGN.md`),
   mode-watcher (custom light/dark tokens; circular reveal origin = the toggle
   button's real center, correct on mobile), svelte-sonner, View Transitions
   (280ms, reduced-motion respected), WebMCP safe navigation tool

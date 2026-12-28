@@ -68,7 +68,7 @@
 			</div>
 			<dl class="mt-10 grid grid-cols-3 gap-4 border-t pt-6 text-center lg:text-start">
 				<div><dt class="sr-only">{m.stat_components()}</dt><dd class="type-kpi" dir="ltr">{componentManifest.length}</dd><dd class="type-label-md mt-1 text-muted-foreground">{m.stat_components()}</dd></div>
-				<div><dt class="sr-only">{m.stat_stories()}</dt><dd class="type-kpi" dir="ltr">128</dd><dd class="type-label-md mt-1 text-muted-foreground">{m.stat_stories()}</dd></div>
+				<div><dt class="sr-only">{m.stat_stories()}</dt><dd class="type-kpi" dir="ltr">36</dd><dd class="type-label-md mt-1 text-muted-foreground">{m.stat_stories()}</dd></div>
 				<div><dt class="sr-only">{m.stat_rtl()}</dt><dd class="type-kpi">RTL</dd><dd class="type-label-md mt-1 text-muted-foreground">{m.stat_rtl()}</dd></div>
 			</dl>
 		</div>

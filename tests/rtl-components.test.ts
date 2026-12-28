@@ -23,18 +23,9 @@ const ARABIC = /[\u0600-\u06FF]/;
 const PHYSICAL = /\b(ml|mr|pl|pr)-\d|\btext-(left|right)\b/;
 
 describe('RTL gate: every UI component', () => {
-	it('covers the full official shadcn-svelte list (66) + responsive-image', () => {
-		expect(components.length).toBeGreaterThanOrEqual(67);
-		for (const name of [
-			'combobox',
-			'date-picker',
-			'data-table',
-			'typography',
-			'sidebar',
-			'chart'
-		]) {
-			expect(components).toContain(name);
-		}
+	it('covers the kept, actually-used components (no imposed catalog)', () => {
+		expect(components.length).toBeGreaterThan(0);
+		expect(components.length).toBeLessThanOrEqual(12);
 	});
 
 	it.each(components)('%s has an Arabic RTL story', (name) => {

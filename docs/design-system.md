@@ -1,86 +1,52 @@
-# Design system — shadcn-svelte + UI SDK, and the Cinder evaluation
+# Design — engine, not look (2026-12-28 restructure)
 
-## One UI library (standing rule)
+Zeyad's decision: putting a design system and a Storybook component
+catalog inside the template created limits and ruined results. Every
+implementation squeezed the approved Stitch design into the nearest
+pre-styled catalog component, so composition, spacing and imagery were
+lost and only colors transferred.
 
-SahlKit has exactly one component system: **shadcn-svelte** (registry
-components in `src/lib/components/ui/`, adapted to the project tokens in
-`src/app.css`) with **UI SDK** behaviors (`@ui-sdk/svelte`) where they are
-actually used (Button, Input, Label primitives) and **Lucide** icons only.
-Bits UI appears only as shadcn-svelte's own primitive layer underneath
-registry components — never as a second, parallel component library.
+## The new split
 
-## Cinder (@lostgradient/cinder) — evaluated, not adopted
+- **Template = engine.** Auth/RBAC, Hono/oRPC onion, Drizzle/D1,
+  TanStack Query/Table/Form/Virtual, Paraglide i18n ar/en, concurrency
+  rules, CI gates, asset pipeline, behavioral primitives, the Stitch
+  translator, and universal floor gates (`docs/ui-quality.md`).
+- **Project = design.** Authority is the project's Stitch `DESIGN.md`
+  + exported screen code. Tokens are generated into `src/identity.css`
+  by `scripts/stitch-translate.mjs`; patterns are extracted from the
+  exported HTML into the project's own Svelte components.
+- **Storybook = verification harness** for the components a project
+  actually has (states × ar/en × light/dark × 320/360/1280), not a
+  catalog imposed before the design exists.
+- **Promotion rule:** a component enters the template only after
+  succeeding in a real project and Zeyad approving it on his phone.
 
-Steve Kinney's Svelte design system Cinder (design tokens + a
-machine-readable component manifest) was evaluated and **deliberately not
-installed**: it is a second design system, which conflicts with the
-one-UI-library rule above and would split tokens/components across two
-sources of truth. What we took instead is the idea, not the library:
+## What the template keeps
 
-- **Machine-readable manifest**: `scripts/generate-component-manifest.mjs`
-  scans `src/lib/components/ui/` and emits `docs/components-manifest.json`
-  (name, category, source, files, story title) plus
-  `src/lib/components/ui/manifest.ts` for code/WebMCP consumption.
-  Regenerate with `pnpm run generate:manifest` after adding a component.
-- **Safe WebMCP**: `sahlkit_list_components` (read-only) exposes the
-  manifest names/categories to agents — look, never mutate.
-- Tokens stay single-source in `src/app.css` (light/dark customized, not
-  inverted; RTL via logical properties).
+Only the ui components its own screens actually import (measured by
+imports across `src`, 2026-12-28: alert, badge, button, card, input,
+label, responsive-image, select, skeleton, switch), each with an
+Arabic RTL story. `docs/components-manifest.json` +
+`sahlkit_list_components` (WebMCP, read-only) list exactly those.
+One UI library rule stands: shadcn-svelte-style components on UI SDK /
+Bits UI behavioral primitives, Lucide icons only — a second styled
+system (e.g. Cinder, evaluated and not adopted) would split tokens
+across two sources of truth.
+
+## Tokens
+
+Single source per project: `src/identity.css`, generated from the
+project DESIGN.md (semantic tokens `--background`, `--primary`,
+`--muted-foreground`, `--border`, `--ring`, … plus `--stitch-*` for
+every unmapped Stitch color, so nothing is lost). Light and dark are
+separately designed modes, contrast AA in both, RTL via logical
+properties. Identity presets (`docs/identity.md`) remain as optional
+starting examples only.
 
 ## Animation — native first, reduced-motion always
 
-No animation library. The template's motion stack is:
-
-| Need              | Tool                                                                                |
-| ----------------- | ----------------------------------------------------------------------------------- |
-| Enter/exit        | `svelte/transition` (`fade`, `fly`, `slide`, `scale`)                               |
-| List reorder      | `animate:flip` (`svelte/animate`)                                                   |
-| Value animation   | `svelte/motion` `Tween` / `Spring`                                                  |
-| Utility keyframes | `tw-animate-css` (already imported in `app.css`)                                    |
-| Page/theme change | View Transitions (layout: crossfade + circular theme reveal from the toggle center) |
-
-Rules: every animation respects `prefers-reduced-motion` (media query in
-CSS, `matchMedia` check before View Transitions, `motion-reduce:` variants
-in components); durations stay fast (~200–300ms navigation); animation
-never blocks input or hides content if it fails to run. Playwright visual
-tests disable animations and emulate reduced motion for determinism.
-
-## Component library review (2026-12-27)
-
-Evaluated shadcn-svelte/Bits UI (adopted), Skeleton, Flowbite Svelte, Melt UI, SMUI. Keeping one UI library: shadcn-svelte on Bits UI, already Arabic RTL tested in Storybook; adding a second styled system would duplicate components and break the RTL gate. Default radius is now 0.375rem across identity presets.
-
-## Stitch flexibility + Kinney Storybook review (2026-12-27)
-
-Design system is tokens, not a cage: `--layout-max/--layout-gutter/
---density/--type-display/--section-y` in identity.css plus `canvas`,
-`bleed`, `section-y`, `display-xl`, `density-*`, `surface-*` utilities.
-Storybook toolbar globals exercise every story RTL/LTR, light/dark,
-density and radius; viewports 320/360/1280; `Design System/Flexibility`
-story proves the system together. Stories remain Arabic-first contract.
-
-## Typography + admin scale (2026-12-27, Kinney review)
-
-Semantic roles in `src/app.css`, never ad-hoc jumps: caption 12px,
-meta 13px, body-sm 14px (admin/tables/forms), body 16px, lead 18px,
-title 17px, heading clamp 20–24px, page-title clamp 22–24px,
-KPI clamp 26–32px. Marketing display alone may reach clamp 40–72px.
-Arabic admin body 15px/1.7, leading up to 1.8, body 1.65, headings 1.25–1.45. Admin pages use
-`admin-shell` + `type-page-title/type-title/type-kpi/type-meta`;
-no `text-3xl+` KPI/title jumps and no 12px body copy in admin.
-Guarded by `tests/typography.test.ts`.
-
-## Stitch system translation (2026-12-27)
-
-DESIGN.md is translated whole, never colors-only: Cairo 400/600/700/800 +
-Instrument Sans (Fontsource local, no other families), exact type scale
-utilities `type-display-lg/md`, `type-headline-lg/md/sm`, `type-title-lg/md`,
-`type-body-lg/md`, `type-label-lg/md/sm` (size/line-height/weight per
-DESIGN.md, mobile steps under 640px), and ONE radius scale derived from
-`--radius` (DEFAULT): sm −4 / md +2 / lg +6 / xl +14, 2xl/3xl capped at xl —
-at the default `--radius: 0.625rem` exactly sm6/DEFAULT10/md12/lg16/xl24.
-Controls (Button/Input/Select/Tabs) = rounded-md, cards = rounded-lg,
-modals/hero panels = rounded-xl, chips/badges = rounded-full; no fixed
-`rounded-2xl/3xl` in ui. Signature patterns live in
-`src/lib/components/patterns` (ProductPanel, AppointmentCard, StatusChip,
-ChatBubble) with Storybook `Patterns/Signature` stories Arabic/English ×
-light/dark. Guarded by `tests/design-system.test.ts`.
+No animation library: `svelte/transition`, `animate:flip`,
+`svelte/motion`, `tw-animate-css`, View Transitions (page crossfade +
+circular theme reveal from the toggle center). Every animation
+respects `prefers-reduced-motion` and never blocks input.

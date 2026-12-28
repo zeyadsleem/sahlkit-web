@@ -1,65 +1,43 @@
-# UI quality — measurable rules (template, not one project)
+# UI quality — universal floors only (template is an engine, not a look)
 
-Zeyad, 2026-12-28: the template must produce the good result, but it
-must not become one project's identity. So SahlKit splits the two:
-
-- **Identity = per project.** Hue, fonts, radius, shadows live only in
-  `src/identity.css` (8 presets, `docs/identity.md`). A new project
-  changes tokens, never components.
-- **Quality floors = template.** The numbers below hold for every
-  project, whatever its identity. `pnpm run check:ui`
-  (`scripts/check-ui-quality.mjs`) fails CI/pre-push on any violation
-  and prints the measured values. Exceptions need
-  `// ui-quality-allow: <reason>` on the same line — data values only
-  (color-picker defaults, shadow presets), never design decisions.
+Zeyad, 2026-12-28: the in-template design system and Storybook catalog
+created limits and ruined results, so design authority moved to each
+project's Stitch `DESIGN.md` + exported code (`docs/stitch-workflow.md`,
+root `DESIGN.md`). The template enforces only floors that hold for
+every project whatever its design. `pnpm run check:ui`
+(`scripts/check-ui-quality.mjs`) fails CI/pre-push on any violation and
+prints the measured values. Exceptions need
+`// ui-quality-allow: <reason>` on the same line.
 
 ## The floors (all enforced)
 
-| Rule                  | Floor                                                                                                   | Why (regression it prevents)       |
-| --------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Display type (mobile) | `type-display-lg` ≥ 32px, ≥48px ≥640px                                                                  | small/shrunk hero headings         |
-| Body type             | `type-body-md` ≥ 14px                                                                                   | tiny body copy                     |
-| Smallest text         | label role 12px; no `text-xs`, no arbitrary `text-[Npx]` in page/feature/pattern code                   | ad-hoc sizes, unreadable meta      |
-| Headings              | h1/h2 carry a `type-*` role, never `text-xl…6xl` jumps                                                  | unbalanced admin/marketing sizes   |
-| Colors                | tokens only in page code; no raw hex/rgb/hsl/oklch                                                      | identity bypass, half-themed pages |
-| Dark parity           | every light identity token exists in `.dark`                                                            | dark mode as inverted afterthought |
-| RTL                   | logical properties only (`ms/me/ps/pe`, `text-start/end`); no `ml/mr/pl/pr`, `text-left/right`          | broken mirroring                   |
-| Hero                  | full-bleed section, exactly 1 h1, ≥3 sections, ≥2 h2                                                    | boxed hero, thin landing           |
-| Hero image            | `ResponsiveImage` with `priority` + `sizes` + alt; separate mobile/desktop crops per project            | one crop stretched everywhere      |
-| Section rhythm        | landing sections `py-12` (48px) minimum                                                                 | compressed, airless pages          |
-| Touch                 | default button ≥44px (`min-h-11`), bottom-nav ≥56px (`min-h-14`)                                        | Huawei-Y5-sized targets            |
-| Chrome                | bottom nav ≤4 items, exactly ≤1 global search, text-only EN/عربي toggle (no icon)                       | duplicated nav/search/name         |
-| Overflow/contrast/axe | existing gates: e2e 320/360/1280 × ar/en × light/dark, `check:identity` AA ≥4.5, axe 0 critical/serious | phone-first acceptance             |
+| Rule | Floor |
+| --- | --- |
+| Smallest text | ≥12px; no `text-xs`, no arbitrary size below 12px |
+| Body type | default body ≥14px |
+| Colors | design tokens only in page code; no raw hex/rgb/hsl/oklch |
+| Dark parity | every light identity token exists in `.dark` (dark designed, not inverted) |
+| RTL | logical properties only (`ms/me/ps/pe`, `text-start/end`); no physical direction classes |
+| Touch | default button ≥44px, bottom-nav targets ≥56px |
+| Chrome | bottom nav ≤4 items, ≤1 global search, text-only EN/عربي toggle (never an icon) |
+| Overflow/contrast/axe | e2e 320/360/1280 × ar/en × light/dark, zero overflow, axe 0 critical/serious, contrast AA ≥4.5 (`check:identity`) |
+| i18n | full ar/en, every string via Paraglide (`check:i18n`) |
 
-Runtime measurements (computed styles, not class names) live in
-`e2e/screens.spec.ts`: h1 ≥32px at 320/360 and ≥48px at 1280, body
-≥14px, primary CTA ≥44px tall, one h1, no horizontal overflow — in
-every ar/en × light/dark cell, screenshot after `document.fonts.ready`.
+## Not template law (project DESIGN.md decides)
 
-## Workflow that keeps it good (anti translation-layer)
+Font family, radius scale, exact type scale above the floors, hero
+composition/width, section rhythm, imagery, and component shapes.
+These are verified by the visual-comparison gate against the project's
+Stitch screens (screenshot vs screenshot, 360/1280, ar/en, dark/light,
+differences in numbers), not by template rules. Neutral defaults ship
+as a starting point and are replaceable by `stitch-translate` output
+into `src/identity.css`.
 
-The 2026-12-27 failure was layers replacing good decisions
-(Stitch → Storybook → MCP, each translation losing something). Rules:
+## Per-project checklist
 
-1. **Reference first:** the best existing/live version is the visual
-   reference. New tools verify coverage; they do not replace a
-   composition that already works.
-2. **Tokens → patterns → pages:** translate a design whole (fonts with
-   weights, type scale, radius scale, spacing) into tokens, add
-   signature patterns with ar/en × light/dark stories, then build pages.
-   Colors-only transfer is a defect, not a theme.
-3. **Freeze tools while judging:** no new library/layer until the
-   current result is approved on a real phone (360px, ar+en, dark+light).
-4. **Compare side by side:** implementation screenshot vs reference at
-   360 and 1280 before claiming a match; update visual baselines to the
-   real page, never template leftovers.
-5. **Numbers in the report:** sections, type sizes, py rhythm, overflow
-   count, axe count — "looks good" is not a gate result.
-
-## Per-project checklist (copy into the project PRD)
-
-- [ ] Identity preset chosen/customized in `src/identity.css` only
-- [ ] Hero image: separate mobile (portrait) + desktop (landscape) crops
-- [ ] Signature pattern(s) for this product in Storybook, ar/en × dark/light
-- [ ] `check:ui`, `check:identity`, `check:i18n`, e2e screens all green
+- [ ] Stitch DESIGN.md copied verbatim into the repo; screens pulled via MCP (batches of 16)
+- [ ] `node scripts/stitch-translate.mjs <DESIGN.md>` run; report checked, fonts installed via Fontsource
+- [ ] Patterns extracted from exported HTML into project components; Storybook stories ar/en × dark/light
+- [ ] Visual comparison vs Stitch screens at 360/1280 with numbered differences fixed
+- [ ] `check:ui`, `check:identity`, `check:i18n`, e2e screens green
 - [ ] Phone check by Zeyad before cutover/outreach

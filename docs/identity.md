@@ -1,5 +1,10 @@
 # Identity per project — not one Bootstrap look
 
+> **Optional starting examples only (2026-12-28):** presets are a
+> neutral starting point, not the template identity. A real project
+> gets its tokens from its Stitch DESIGN.md via
+> `scripts/stitch-translate.mjs` (see root `DESIGN.md`).
+
 Every new project gets its own identity: brand color, fonts, spacing/density,
 corner radius, and shadow style — like `shadcn create`, but Arabic/RTL-first
 and contrast-gated. Components never change; they read tokens only, so

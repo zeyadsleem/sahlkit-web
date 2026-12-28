@@ -72,18 +72,22 @@ describe('isBookingSlotConflict: 409 only for the proven slot unique', () => {
 		expect(
 			isBookingSlotConflict(
 				new Error(
-					'SQLITE_CONSTRAINT: SQLITE_CONSTRAINT: UNIQUE constraint failed: booking.organization_id, booking.starts_at'
+					'SQLITE_CONSTRAINT: SQLITE_CONSTRAINT: UNIQUE constraint failed: booking.organization_id, booking.provider_id, booking.starts_at'
 				)
 			)
 		).toBe(true);
 		expect(
 			isBookingSlotConflict(
-				new Error('UNIQUE constraint failed: booking.starts_at, booking.organization_id')
+				new Error(
+					'UNIQUE constraint failed: booking.starts_at, booking.provider_id, booking.organization_id'
+				)
 			)
 		).toBe(true);
 		const wrapped = new Error('batch failed', {
 			cause: Object.assign(
-				new Error('UNIQUE constraint failed: booking.organization_id, booking.starts_at'),
+				new Error(
+					'UNIQUE constraint failed: booking.organization_id, booking.provider_id, booking.starts_at'
+				),
 				{ code: 'SQLITE_CONSTRAINT_UNIQUE' }
 			)
 		});
@@ -99,7 +103,7 @@ describe('isBookingSlotConflict: 409 only for the proven slot unique', () => {
 			'UNIQUE constraint failed: outbox.id',
 			'UNIQUE constraint failed: audit_log.id',
 			'UNIQUE constraint failed: booking.organization_id',
-			'UNIQUE constraint failed: booking.organization_id, booking.starts_at, booking.id',
+			'UNIQUE constraint failed: booking.organization_id, booking.provider_id, booking.starts_at, booking.id',
 			'FOREIGN KEY constraint failed',
 			'NOT NULL constraint failed: booking.customer_name',
 			'SQLITE_ERROR: no such table: audit_log',
