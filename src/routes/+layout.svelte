@@ -21,9 +21,9 @@
 	import { getLocale, setLocale, getTextDirection } from '#lib/paraglide/runtime.js';
 	import { registerWebMcpTools } from '#lib/webmcp.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import NotificationBell from '#lib/features/notifications/NotificationBell.svelte';
-	import GlobalSearch from '#lib/features/search/GlobalSearch.svelte';
-	import BottomNav from '#lib/features/navigation/BottomNav.svelte';
+	import { NotificationBell } from '#lib/features/notifications/index.ts';
+	import { GlobalSearch } from '#lib/features/search/index.ts';
+	import { BottomNav } from '#lib/features/navigation/index.ts';
 	import { page } from '$app/state';
 
 	let { children, data } = $props();

@@ -10,8 +10,8 @@
 	import { rpc } from '#lib/rpc-client.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { validatePassword } from '#lib/domain/password-policy.ts';
-	import PasswordStrength from '#lib/features/auth/PasswordStrength.svelte';
-	import States from '#lib/features/states/States.svelte';
+	import { PasswordStrength } from '#lib/features/auth/index.ts';
+	import { States } from '#lib/features/states/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Card } from '#lib/components/ui/card/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';

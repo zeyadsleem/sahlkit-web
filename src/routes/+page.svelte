@@ -9,7 +9,7 @@
 	import { Card } from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { ResponsiveImage } from '#lib/components/ui/responsive-image/index.ts';
-	import AssistantWidget from '#lib/features/assistant/AssistantWidget.svelte';
+	import { AssistantWidget } from '#lib/features/assistant/index.ts';
 	import { componentManifest } from '#lib/components/ui/manifest.ts';
 	// Snapshot-safe text asset (binary photos cannot ride text pushes).
 	const heroImg = {

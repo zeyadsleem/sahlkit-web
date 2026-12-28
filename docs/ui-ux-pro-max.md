@@ -1,142 +1,25 @@
-# UI UX Pro Max — قبل التصميم وبعده (خطوة إلزامية مرتين)
+# UI UX Pro Max — before and after design
 
-قرار زياد (2026-12-28): «عايزك تضيف دى كمان فى سير العمل عندنا فى
-القالب» + «انا عايزها قبل التصميم وبعده كمان يعنى». مهارة
-[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
-(MIT، إصدار 2.15.0) بقت خطوة إلزامية **مرتين** في سير عمل أي مشروع
-على القالب: مرة قبل التصميم لتوليد نظام تصميم مقترح يدخل مدخلًا
-لـStitch، ومرة بعد التصميم والتنفيذ كمراجعة نقدية قبل التسليم.
+Mandatory twice (Zeyad, 2026-12-28), as guidance, never authority:
+project identity, Stitch DESIGN.md, and Zeyad's floors (local fonts,
+Lucide, text-only EN/عربي, one-language brand) win every conflict.
 
-## مكانها في الترتيب الكامل
+**Before**: from PRD/flows, generate the proposed design system and save
+it (Master + page overrides), then feed it to Stitch with the assets:
+`python3 <skill>/scripts/search.py "<product> <industry> <keywords>" --design-system --rtl --persist -p "<Project>" --output-dir "<root>"`
+Note: this version rejects `--design-system --rtl` together in some
+builds; if so, run generation and the RTL check separately and record it.
 
-1. **PRD + user flows لكل دور** (docs/stitch-workflow.md).
-2. **UI UX Pro Max — قبل التصميم** (هذه الوثيقة، المرحلة الأولى).
-3. **أصول Muse والأيقونة** مولّدة بسخاء.
-4. **Stitch** بكل ما سبق + الموقع الحي كمرجع للمشاريع القائمة،
-   كل الصفحات موبايل+ديسكتوب، دارك+لايت، كل الحالات، عربي RTL +
-   إنجليزي LTR.
-5. **نسخ `DESIGN.md` حرفيًا** وكود Stitch المصدّر كأساس تنفيذ.
-6. **UI UX Pro Max — بعد التصميم**: مراجعة نقدية لشاشات Stitch
-   و`DESIGN.md` (المرحلة الثانية، الجزء الأول).
-7. **التنفيذ على القالب** (محرك + مترجم + أرضيات).
-8. **UI UX Pro Max — بعد التنفيذ**: مراجعة ثانية على لقطات
-   الموبايل/الديسكتوب مع بوابات القالب قبل التسليم (المرحلة
-   الثانية، الجزء الثاني) + فحص زياد على موبايله.
+**After**: review Stitch screens + DESIGN.md against the proposed system
+(contrast, touch, states, anti-patterns, RTL, responsive), record numbered
+differences and accept/reject decisions; review again on implementation
+screenshots with `check:ui`/`check:i18n` before delivery. Include the
+unslop checklist in docs/ui-quality.md.
 
-## المرحلة الأولى: قبل التصميم
-
-من PRD والـflows، شغّل مولّد نظام التصميم مع `--rtl` دائمًا
-لمشاريعنا العربية، واحفظ الناتج بنمط Master + overrides:
-
-```bash
-python3 <skill>/scripts/search.py "<product_type> <industry> <keywords>" \
-  --design-system --rtl --persist -p "<Project Name>" \
-  --output-dir "<project-root>"
-```
-
-- الناتج: `design-system/<project-slug>/MASTER.md` (نمط/ستايل،
-  ألوان، خطوط، تأثيرات، anti-patterns) ومجلد `pages/` لتجاوزات
-  كل صفحة (`--page "<page>"` عند الحاجة). لو Master موجود، اقرأه
-  الأول؛ `--force` ممنوع من غير إذن صريح.
-- راجع `rtl_level` في الناتج: `full` آمن، `partial` يحتاج فحص
-  مكوّنات (أيقونات، كاروسيل، حركة، رسوم)، `caveats` يعني الستايل
-  نفسه مشفّر باتجاه قراءة — قوله صراحة واقترح بديل قابل للانعكاس.
-- عند الحاجة عمّق ببحث domain واحد (`--domain ux|style|color|...`)
-  أو stack (`--stack svelte` هنا) بدل استعلام عام.
-- الـMaster المحفوظ يدخل مدخلًا لـStitch مع PRD والـflows والأصول:
-  هو «ذكاء تصميم مقترح» يوجّه Stitch، مش بديل عنه.
-
-## المرحلة الثانية: بعد التصميم وبعد التنفيذ
-
-### أ) مراجعة شاشات Stitch وDESIGN.md قبل التنفيذ
-
-قارن الشاشات و`DESIGN.md` ضد نظام التصميم المقترح (Master) وضد
-قائمة فحص المهارة (`references/pro-rules.md` و
-`references/quick-reference.md` §1–§3):
-
-- تباين ≥4.5:1 في اللايت والدارك، لمس ≥44px، حالات كاملة
-  (فراغ/تحميل/خطأ/نجاح)، anti-patterns، RTL سليم، responsive
-  من غير overflow أفقي.
-- سجّل الفروق وقرارات القبول/الرفض صراحة في ريبو المشروع
-  (مثال: `docs/design/ui-ux-review.md`): كل فرق برقم وعنصر
-  مسمى، والقرار وسببه. الفرق المقصود لهوية المشروع يُقبل
-  ويُوثّق؛ الفرق العشوائي يتصلح في Stitch أو عند التنفيذ.
-
-### ب) مراجعة بعد التنفيذ قبل التسليم
-
-على لقطات التنفيذ الفعلية (360/1280، عربي/إنجليزي، دارك/لايت)
-أعد قائمة فحص المهارة نفسها، مع بوابات القالب الإلزامية:
-
-- `pnpm run check:ui` و`pnpm run check:i18n` و`check:identity`
-  خضراء (docs/ui-quality.md).
-- مقارنة بصرية screenshot قصاد شاشة Stitch بنفس المقاس والثيم
-  واللغة، فروق مرقمة ومصلحة.
-- فحص زياد على موبايله هو بوابة القبول الأخيرة قبل أي نقل.
-
-## قواعد التعارض (صريحة)
-
-المهارة مرشد ذكاء تصميم، مش سلطة فوق المشروع. عند التعارض تغلب
-دائمًا، بالترتيب:
-
-1. هوية المشروع وقرارات زياد.
-2. `DESIGN.md` بتاع Stitch للمشروع.
-3. قواعد القالب الثابتة: خطوط Fontsource محلية (لا Google Fonts
-   حتى لو اقترحتها المهارة — خد اسم العائلة وضمّنها محليًا)،
-   أيقونات Lucide فقط، toggle نصي EN/عربي بلا أيقونة، اسم
-   البراند بلغة واحدة، هيرو كبير بعرض كامل مش محبوس.
-4. اقتراحات المهارة.
-
-القالب محرك مش شكل: المهارة ما تفرضش كتالوج ولا ستايل على كل
-المشاريع، وكل مشروع يحتفظ بهويته.
-
-## التثبيت والاستخدام العملي (مرجع مثبّت، مش vendored)
-
-فحص 2026-12-28 على commit
-`336a501bafa5d34c3d91f39b45d35636d410252b`: الريبو 32MB و823
-ملفًا، ونواة المهارة وحدها ~4MB و93 ملفًا، فنسخها داخل كل قالب
-تضخيم وتكرار بلا فائدة. القرار: **مرجع مثبّت على commit محدد**،
-يتثبت محليًا عند الحاجة فقط، لا global ولا `npm -g`:
-
-```bash
-git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill \
-  .agents/skills/ui-ux-pro-max-src
-git -C .agents/skills/ui-ux-pro-max-src checkout \
-  336a501bafa5d34c3d91f39b45d35636d410252b
-# <skill> في الأوامر أعلاه =
-# .agents/skills/ui-ux-pro-max-src/.claude/skills/ui-ux-pro-max
-```
-
-- سكربتات Python الأساسية (`search.py` ورفاقه) مكتبة قياسية فقط:
-  بلا شبكة، بلا أسرار، بلا حذف؛ الكتابة الوحيدة هي ناتج
-  `--persist`/`--output-dir` اللي تمرره بنفسك.
-- تجنّب CLI التثبيت (`npx ui-ux-pro-max-cli`): بيكلم GitHub API،
-  بيقرأ `GITHUB_TOKEN`/`UI_PRO_MAX_GITHUB_TOKEN` من البيئة، وبيحذف
-  مجلدات المهارة عند التحديث/إلغاء التثبيت. الطريق المعتمد عندنا
-  هو الـclone المثبّت أعلاه وتشغيل `search.py` مباشرة.
-- تحديث الـcommit المثبّت قرار واعٍ: راجع الفرق والترخيص (MIT)
-  قبل رفعه، وحدّث الرقم هنا وفي sahlkit-mobile معًا.
-
-## عشر نصائح Unslop في مراجعة ما بعد التصميم
-
-المصدر: gokhan ‏(@gkurttech) على X، «How to unslop your UI —
-part 1»، وزياد قال «هو كله هينفعنا» (2026-12-28). تُطبق في
-مراجعتي ما بعد التصميم وما بعد التنفيذ أعلاه، وتُسجل مخالفاتها
-ضمن الفروق المرقمة. (موجود) = كان أصلًا في قواعدنا، (جديد) =
-إضافة صريحة من الفيديو:
-
-1. (جديد) لا حدود يسارية ملوّنة للبطاقات/التنبيهات؛ الحالة
-   بأيقونة واسم وسطح، لا شريط جانبي ملوّن.
-2. (موجود) احذف النص الزائد؛ كل كلمة لها مكان تستحقه.
-3. (جديد) لا modals متداخلة أبدًا؛ عمق حوار واحد، والخطوة
-   الثانية تستبدل الأولى أو تبقى صفحة/تدفق.
-4. (موجود) نصوص واجهة بسيطة مباشرة، لا صوت تسويقي مبالغ فيه
-   داخل المنتج.
-5. (موجود) انتقد التصميم ثم احذف المزيد.
-6. (موجود) البادجات للحالات الاستثنائية فقط وبمعنى حرفي.
-7. (موجود) لا layout shift: احجز مساحة الصور/المحتوى قبل
-   التحميل (أبعاد/aspect-ratio وskeleton بنفس الشكل).
-8. (جديد) الصف كاملًا قابل للنقر بدل زر View صغير، مع مؤشر
-   بصري وتركيز لوحة مفاتيح واضح.
-9. (موجود) ادرس التطبيقات الحقيقية واتبع أنماطها المألوفة.
-10. (موجود) skeleton تحميل واحد موحّد لكل سطح، لا لمعة مختلفة
-    لكل مكوّن.
+**Install (pinned reference, not vendored, never global)**: clone
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill into
+`.agents/skills/ui-ux-pro-max-src` and checkout commit
+`336a501bafa5d34c3d91f39b45d35636d410252b` (MIT, vetted 2026-12-28:
+stdlib-only Python, no network/secrets/deletion; `<skill>` =
+`.claude/skills/ui-ux-pro-max` inside it). Do not use its `npx` CLI
+installer: it calls GitHub, reads `GITHUB_TOKEN`, and deletes skill dirs.

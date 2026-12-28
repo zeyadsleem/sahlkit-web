@@ -25,8 +25,8 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Select } from '#lib/components/ui/select/index.ts';
-	import ActivityChart from '#lib/features/admin/ActivityChart.svelte';
-	import States from '#lib/features/states/States.svelte';
+	import { ActivityChart } from '#lib/features/admin/index.ts';
+	import { States } from '#lib/features/states/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

@@ -1,172 +1,27 @@
-# Stitch workflow — الطريقة الأساسية لتصميم أي مشروع
+# Stitch workflow (short)
 
-> قرار زياد (2026-12-27): دي خطوة أساسية ثابتة قبل بناء أي واجهة،
-> مش اختيارية. القالب مساحة للإبداع وليس تقييدًا — التصميم ييجي من
-> Stitch بمرونة، والقالب يوفر الهندسة والمكونات والتوكنز.
+1. **Inputs first**: PRD + user flows per role. Existing project: give
+   Stitch the live working site as reference. Generate realistic assets
+   and the project icon generously before designing; mobile and desktop
+   images separately.
+2. **UI UX Pro Max before**: proposed design system with `--rtl`, saved,
+   fed to Stitch with the inputs (docs/ui-ux-pro-max.md).
+3. **Stitch generates**: all pages, mobile+desktop, light+dark, every
+   state (empty/loading/error), Arabic RTL + English LTR, text-only
+   EN/عربي toggle, brand name in one language.
+4. **Save verbatim**: copy Stitch `DESIGN.md` into the repo as-is; if
+   Stitch exports code, that code is the implementation base, kept in a
+   reference folder (e.g. `docs/design/stitch-export/`). MCP pull:
+   `scripts/stitch-mcp.mjs`, batches of 16 screens, HTML saved literally.
+5. **UI UX Pro Max after**: review screens + DESIGN.md against the
+   proposed system and the unslop checklist (docs/ui-quality.md); record
+   numbered differences and accept/reject decisions. Project DESIGN.md
+   and Zeyad's floors win every conflict with the skill.
+6. **Implement on the engine**: `node scripts/stitch-translate.mjs
+   <DESIGN.md>` → identity tokens + unrecognized-items report. Strings
+   via Paraglide, `check:ui` + `check:i18n` green, screenshots 360/1280
+   ar/en light/dark compared with Stitch. No cutover without Zeyad's
+   phone approval.
 
-## الترتيب الإلزامي
-
-### 1. جهّز المدخلات قبل ما تفتح Stitch
-
-Stitch ما بيخترعش المنتج؛ إحنا اللي بنديله كل حاجة:
-
-- **الموقع الشغال فعلًا كمرجع (للمشاريع الموجودة)**: لو المشروع قائم
-  وليه موقع حي شغال، ياخد Stitch الموقع ده نفسه كمرجع أساسي —
-  رابطه وشاشاته الحالية — قبل أي إعادة تصميم، عشان يبني على اللي
-  شغال فعلًا (الهوية، المحتوى، الرحلات الحقيقية) مش يخترع من فراغ.
-- **PRD واضح**: فكرة المنتج وهدفه، مين المستخدمين (كل دور لوحده)،
-  السوق والعملة واللغة (مصر/جنيه/عربي RTL افتراضيًا لمشاريعنا)،
-  والعرض التجاري الحقيقي بلا أرقام مخترعة.
-- **User flows لكل مستخدم**: رحلة كل دور من أول شاشة لآخرها
-  (مثال Mawid: مالك مؤسسة، مدير، استقبال، مقدم خدمة، زبون جديد/ضيف،
-  زبون عائد، مشرف مساعد) — شاشات بلا flow بتطلع صفحات ميتة.
-- **أصول مولّدة من Muse بسخاء قبل البدء** («ولا تبخل علينا في
-  تخليق الصور»): أيقونة/شعار المشروع نفسه، صور hero وداخلية،
-  بورتريهات، صور خدمات/منتجات، ورسوم حالات — خاصة بفكرة المشروع،
-  وتتسلّم لـ Stitch مع البرومبت، مش بعد ما يخلص.
-- **خطة تصميم واضحة تخدم الفكرة**: إيه الركائز (مثال: صفحة عامة +
-  لوحة إدارة + مساعد)، وإيه الهوية (لون، خطوط محلية، حواف أصغر
-  افتراضيًا، hero كبير بعرض كامل مش محبوس في إطار).
-- **UI UX Pro Max قبل التصميم (قرار زياد 2026-12-28)**: من PRD
-  والـflows ولّد نظام تصميم مقترح بـ`--design-system --rtl
-  --persist` (Master + overrides) وسلّمه لـStitch مع باقي
-  المدخلات، وبعد التصميم والتنفيذ راجع بيه نقديًا مرتين.
-  الطريقة الكاملة وقواعد التعارض: `docs/ui-ux-pro-max.md`.
-
-### 2. Stitch يعمل كل الصفحات — كاملة
-
-- **كل الصفحات** من الـ flows، مش عيّنة: تسويقية، تأهيل/onboarding،
-  لوحة بكل أقسامها، رحلة الزبون كاملة، حسابات، دفع/استرداد، تقييم.
-- **موبايل + ديسكتوب** لكل صفحة (وتابلت حيث ينطبق).
-- **دارك + لايت** مخصصين فعلًا، مش قلب ألوان.
-- **عربي/إنجليزي كامل (قرار زياد 2026-12-27)**: كل الصفحات وكل الحالات
-  بالعربي RTL **والإنجليزي LTR** — مش ترجمة لاحقة ولا عيّنة. التصميم
-  يتعمل للاتجاهين: toggle نصي **EN/عربي** بس (ممنوع أيقونة لغة)،
-  انعكاس التخطيط والأيقونات الاتجاهية، طول النص الإنجليزي الأقصر/الأطول،
-  أرقام/تواريخ/عملة حسب الـ locale، وعزل bidi للأرقام والإنجليزي داخل
-  العربي. عند التنفيذ كل نص ظاهر عبر Paraglide `m.*()` (مفاتيح ar+en
-  معًا، `docs/i18n.md`) وبوابة `pnpm run check:i18n` تمنع أي نص hardcoded.
-- **كل الحالات**: فراغ، تحميل (skeleton بنفس الشكل)، خطأ قابل
-  للاسترجاع، لا نتائج/لا مواعيد، تعارض، صلاحية مرفوضة، نجاح،
-  انتظار موافقة — مش happy path بس.
-- مراجعة بعد التوليد مقابل الـ PRD والـ flows: حذف القديم/المكرر،
-  فصل سياقات الأدوار (مساعد الزبون ≠ مساعد المؤسسة)، توحيد الروابط
-  والأرقام والتواريخ والسوق، وأيقونة المشروع في كل ترويسة.
-
-### 3. انسخ `DESIGN.md` — ولو Stitch طلّع كود، خده كأساس
-
-- بعد ما التصميم يستقر، **انسخ ملف `DESIGN.md` من داخل Stitch
-  حرفيًا** (تصدير نظام التصميم) وحطه في ريبو المشروع
-  (`DESIGN.md` في الجذر أو `docs/design/`).
-- **لو Stitch بيطلّع كود** (تصدير كود/HTML/CSS أو ما يعادله):
-  **خد الكود ده كأساس للتنفيذ مع `DESIGN.md`، واحفظ الاتنين في
-  الريبو** — الكود المصدّر كما هو في مجلد مرجع واضح
-  (مثال: `docs/design/stitch-export/`) قبل أي تعديل، و`DESIGN.md`
-  جنبه. التنفيذ يبني على الكود ده ويلتزم بالملف، مش يعيد اختراع
-  الواجهة من الصفر ولا يرمي الكود ويكتفي بصور الشاشات.
-- الملف ده هو مرجع التوكنز والمكونات والحالات اللي التنفيذ يلتزم بيه؛
-  أي تعديل تصميم بعد كده يعدّي عليه الأول.
-- من غير الخطوة دي التصميم بيضيع ويرجع فقر الواجهات (defaults).
-
-### 3ب. تصدير للإيجنت عبر Stitch MCP (قرار زياد 2026-12-27)
-
-Stitch عنده **Export → Agent**: بيولّد برومبت للإيجنت وزر **Setup MCP**.
-الحد **16 شاشة لكل دفعة** — المشروع الكبير (مثال موعد 69 شاشة) يتقسم
-دفعات 16، مش دفعة واحدة. الطريقة المعتمدة عندنا:
-
-1. أنشئ مفتاح Stitch API من إعدادات Stitch (الملف الشخصي → Stitch
-   settings → API Keys → Create API Key). المفتاح يبدأ بـ `AQ` ويعيش في
-   الخزنة الآمنة / متغير بيئة `STITCH_API_KEY` بس — **ممنوع في الريبو**.
-2. اسحب الشاشات بعميلنا: `STITCH_API_KEY=... pnpm run stitch:pull -- <projectId>`
-   (`scripts/stitch-mcp.mjs` — بيكلم `https://stitch.googleapis.com/mcp`
-   بهيدر `X-Goog-Api-Key`، `list_screens` ثم `get_screen` دفعات 16،
-   وبيحفظ كل شاشة حرفيًا في `docs/design/stitch-export/agent/` مع
-   `manifest.json`). التحقق: `pnpm run stitch:tools` لازم يعدد أدوات
-   منها `get_screen`/`list_screens`.
-3. التنفيذ يطابق كود كل شاشة المسحوب بالضبط، و`DESIGN.md` جنبه في الريبو.
-4. الصور: موبايل حاجة وديسكتوب حاجة — قصّات منفصلة بأبعاد كل جهاز
-   (`ArtDirectedImage` بـ `<source media>`، المتصفح ينزّل قصّة جهازه بس)،
-   والبوتوم ناف للموبايل بأنميشنه، والديسكتوب بتخطيطه الخاص.
-5. اسم المشروع في النافبار بلغة الواجهة الحالية بس (عربي أو إنجليزي)،
-   مش الاتنين معًا.
-
-### 4. التنفيذ على القالب
-
-- ابنِ على SahlKit كمحرك (هندسة + مترجم + أرضيات)، والمكونات من تصميم المشروع نفسه،
-  والتصميم من Stitch/`DESIGN.md` بس — ما تاخدش أي تصميم قديم في
-  الاعتبار لو زياد قال كده، وابنِ من الصفر في pilot منفصل مع نسخة
-  احتياطية، ولا cutover إلا بموافقة زياد بعد فحص موبايله.
-- مرونة نظام تصميم Stitch تنعكس في التوكنز (`src/identity.css`):
-  عرض/كثافة/نوع/حواف قابلة للضبط، utilities للـ canvas والـ bleed
-  والأسطح — القالب مساحة إبداع، مش صندوق.
-- Storybook أداة فحص لمكونات المشروع وحالاتها: toolbar للاتجاه
-  والثيم، viewports 320/360/1280، وقصة لكل مكون بالعربي RTL.
-- مكتبة UI واحدة بس للـprimitives السلوكية، وبشرط عربي/RTL أصلي
-  مختبر؛ والـcomponent ما يدخلش القالب إلا بقاعدة الترقية (قسم 6).
-
-## بوابة القبول
-
-- [ ] للمشروع الموجود: الموقع الشغال فعلًا مُسلّم لـ Stitch كمرجع
-- [ ] PRD + flows لكل دور مكتوبين قبل Stitch
-- [ ] أيقونة وأصول المشروع مولّدة ومسلّمة قبل البدء
-- [ ] كل الصفحات: موبايل + ديسكتوب، دارك + لايت، كل الحالات
-- [ ] عربي RTL + إنجليزي LTR كاملين: كل الصفحات والحالات باللغتين،
-      toggle نصي EN/عربي (بلا أيقونة)، وكل نص عبر Paraglide عند التنفيذ
-      (`pnpm run check:i18n` أخضر، فحص 360+1440 RTL/LTR دارك/لايت)
-- [ ] مراجعة مقابل الاحتياج: لا قديم، لا مكرر، لا وعود أسبق من التنفيذ
-- [ ] `DESIGN.md` منسوخ حرفيًا في الريبو، وكود Stitch المصدّر (لو وُجد)
-      محفوظ كأساس تنفيذ معاه
-- [ ] تنفيذ pilot على القالب + فحص زياد على موبايله قبل أي نقل
-
-### 5. التصدير للإيجنت عبر MCP (متحقق 2026-12-27)
-
-- في Stitch: Export → Agent يولّد برومبت للإيجنت، بحد **16 شاشة
-  للدفعة**؛ المشروع الكامل يُسحب دفعات 16.
-- الخادم: `https://stitch.googleapis.com/mcp`، والمفتاح من إعدادات
-  Stitch (API Keys) يُرسل `X-Goog-Api-Key` ويعيش في الخزنة الآمنة
-  فقط — أبدًا في الريبو أو الشات. في Muse: كونكتور `custom.stitch`
-  (`~/workspace/custom-connectors/custom.stitch/CONNECTOR.md`).
-- البروتوكول المتحقق حيًا: `list_screens {projectId}` ثم
-  `get_screen {name: projects/{id}/screens/{screen}}` ثم
-  `download_file {name: htmlCode.name}` والـHTML في
-  `structuredContent.html`. السكربت: `scripts/stitch-mcp.mjs pull
-  <projectId>` يحفظ كل شاشة حرفيًا `code.html` + `screen.json` +
-  `manifest.json` تحت `docs/design/stitch-export/agent/`.
-- بعض شاشات Stitch تحمل صور base64 ضخمة داخل HTML (حتى ~3.5MB
-  للشاشة)؛ السحب الكامل يستغرق دقائق، والتنفيذ يستخرج البنية
-  والنصوص دون نسخ الـbase64 إلى كود التطبيق.
-
-### 6. خط الأنابيب الكامل: من Stitch للواقع (قرار زياد 2026-12-28)
-
-القالب محرك، مش شكل: الـdesign system وكتالوج Storybook داخل القالب
-عملوا حدود وبوّظوا النتائج، فسلطة التصميم عند Stitch بتاع المشروع،
-والقالب يوفر الهندسة والمترجم وبوابات الأرضيات فقط.
-
-1. **Pull**: اسحب كل الشاشات عبر Stitch MCP (`scripts/stitch-mcp.mjs`،
-   دفعات 16 شاشة) واحفظ HTML كل شاشة حرفيًا + `DESIGN.md` في الريبو.
-   المفتاح في الخزنة الآمنة فقط، أبدًا في الريبو أو الشات.
-2. **Translate tokens**: `node scripts/stitch-translate.mjs <DESIGN.md>`
-   يولّد `src/identity.css` (ألوان لايت/دارك، خطوط، type scale،
-   radius، spacing — كاملة، مش ألوان بس) وتقرير JSON
-   (`docs/design/stitch-tokens.json`) فيه الـtokens المستخرجة واللي
-   ما اتعرفش عليه بالاسم، وحزم Fontsource المطلوب تثبيتها محليًا.
-3. **Extract patterns**: الأنماط المتكررة في HTML الشاشات تبقى
-   مكونات Svelte بتاعة المشروع نفسه بنفس التكوينة، والسلوك التفاعلي
-   يتربط بـprimitives جاهزة (UI SDK / Bits UI)، والبيانات والنصوص
-   عبر محرك القالب (oRPC/TanStack/Paraglide). Storybook يفحص مكونات
-   المشروع وحالاتها (عربي/إنجليزي × دارك/لايت × 320/360/1280)،
-   مش كتالوج مفروض قبل التصميم.
-4. **Visual gate**: مقارنة بصرية screenshot قصاد screenshot لشاشة
-   Stitch بنفس المقاس والثيم واللغة (360 و1280، عربي/إنجليزي،
-   دارك/لايت)، والفروق تتسجل بأرقام وعناصر مسماة وتتصلح قبل العرض.
-   فوقها أرضيات القالب العالمية فقط (`docs/ui-quality.md`): لمس
-   ≥44px، contrast AA، صفر overflow، RTL منطقي، i18n كامل، نص ≥12px
-   وbody ≥14px. الخط والـradius ومقاسات النصوص وتكوينة الهيرو
-   قرارات `DESIGN.md` بتاع المشروع، مش قانون قالب.
-5. **Figma اختياري**: التصدير لفيجما نسخ/لصق لكل frame وبيحتاج
-   تنظيف، فهو طبقة ترجمة زيادة؛ يفضل اختياريًا لو التعديل اليدوي
-   على التصميم مطلوب قبل التنفيذ، ومش الطريق الأساسي. الطريق
-   الأساسي هو الكود المصدّر عبر MCP لأنه الأقرب للواقع.
-6. **قاعدة الترقية**: component ما يدخلش القالب إلا بعد نجاحه في
-   مشروع حقيقي وموافقة زياد على موبايله. لحد كده يعيش في مشروعه.
-   نفس المبدأ يسري على sahlkit-mobile ويتنفذ هناك منفصلًا.
+The template is a space for creativity, not a restriction: it supplies
+engineering and floors; the look is each project's own.

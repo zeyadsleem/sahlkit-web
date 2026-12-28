@@ -8,7 +8,7 @@
 	import { Card } from '#lib/components/ui/card/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
-	import PasswordStrength from '#lib/features/auth/PasswordStrength.svelte';
+	import { PasswordStrength } from '#lib/features/auth/index.ts';
 	import { validatePassword } from '#lib/domain/password-policy.ts';
 
 	const token = $derived(page.url.searchParams.get('token'));

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import IdentityPreview from '$lib/features/identity/IdentityPreview.svelte';
+	import { IdentityPreview } from '$lib/features/identity/index.ts';
 	import { m } from '#lib/paraglide/messages.js';
 </script>
 

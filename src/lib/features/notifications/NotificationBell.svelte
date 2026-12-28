@@ -5,7 +5,7 @@
 	import { rpc } from '#lib/rpc-client.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import States from '#lib/features/states/States.svelte';
+	import { States } from '#lib/features/states/index.ts';
 
 	const queryClient = useQueryClient();
 	let open = $state(false);

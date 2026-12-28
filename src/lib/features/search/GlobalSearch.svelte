@@ -6,7 +6,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
-	import States from '#lib/features/states/States.svelte';
+	import { States } from '#lib/features/states/index.ts';
 
 	let open = $state(false);
 	let q = $state('');
