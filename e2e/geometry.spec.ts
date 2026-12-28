@@ -11,9 +11,19 @@ import { expect, test, type Page } from '@playwright/test';
  * 320/360/1280 × ar/en × light/dark matrix over every route.
  */
 const ROUTES = [
-	'/', '/login', '/signup', '/forgot-password', '/reset-password',
-	'/identity', '/examples', '/admin', '/account', '/notifications',
-	'/onboarding', '/invite/bad-token', '/t/demo'
+	'/',
+	'/login',
+	'/signup',
+	'/forgot-password',
+	'/reset-password',
+	'/identity',
+	'/examples',
+	'/admin',
+	'/account',
+	'/notifications',
+	'/onboarding',
+	'/invite/bad-token',
+	'/t/demo'
 ] as const;
 
 type Issue = { kind: string; el: string; detail: string };
@@ -26,17 +36,29 @@ async function collectGeometry(page: Page): Promise<Issue[]> {
 			const r = el.getBoundingClientRect();
 			const s = getComputedStyle(el);
 			return (
-				r.width > 0 && r.height > 0 && s.visibility !== 'hidden' &&
-				s.display !== 'none' && !el.closest('[aria-hidden="true"]')
+				r.width > 0 &&
+				r.height > 0 &&
+				s.visibility !== 'hidden' &&
+				s.display !== 'none' &&
+				!el.closest('[aria-hidden="true"]')
 			);
 		};
 		const name = (el: Element) =>
 			`${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}:${(
-				el.getAttribute('aria-label') || el.textContent ||
-				(el as HTMLInputElement).placeholder || ''
-			).trim().replace(/\s+/g, ' ').slice(0, 40)}`;
+				el.getAttribute('aria-label') ||
+				el.textContent ||
+				(el as HTMLInputElement).placeholder ||
+				''
+			)
+				.trim()
+				.replace(/\s+/g, ' ')
+				.slice(0, 40)}`;
 		if (document.documentElement.scrollWidth > vw + 1)
-			issues.push({ kind: 'page-overflow', el: 'html', detail: `${document.documentElement.scrollWidth}>${vw}` });
+			issues.push({
+				kind: 'page-overflow',
+				el: 'html',
+				detail: `${document.documentElement.scrollWidth}>${vw}`
+			});
 
 		const interactive = [
 			...document.querySelectorAll('a,button,input,select,textarea,[role="button"]')
@@ -44,15 +66,24 @@ async function collectGeometry(page: Page): Promise<Issue[]> {
 		for (const el of interactive) {
 			const r = el.getBoundingClientRect();
 			if (r.left < -1 || r.right > vw + 1)
-				issues.push({ kind: 'outside-viewport-x', el: name(el), detail: `${Math.round(r.left)}..${Math.round(r.right)} vw=${vw}` });
+				issues.push({
+					kind: 'outside-viewport-x',
+					el: name(el),
+					detail: `${Math.round(r.left)}..${Math.round(r.right)} vw=${vw}`
+				});
 			const type = (el as HTMLInputElement).type;
 			const label = el.closest('label');
 			const labelOk = label !== null && label.getBoundingClientRect().height >= 43.5;
 			if (
-				(r.height < 43.5 || r.width < 43.5) && !labelOk &&
+				(r.height < 43.5 || r.width < 43.5) &&
+				!labelOk &&
 				!['checkbox', 'radio', 'range', 'color', 'hidden'].includes(type)
 			)
-				issues.push({ kind: 'small-target', el: name(el), detail: `${Math.round(r.width)}x${Math.round(r.height)}` });
+				issues.push({
+					kind: 'small-target',
+					el: name(el),
+					detail: `${Math.round(r.width)}x${Math.round(r.height)}`
+				});
 		}
 
 		// Overlap only where it is never legitimate: header chrome and
@@ -64,13 +95,19 @@ async function collectGeometry(page: Page): Promise<Issue[]> {
 			].filter(visible);
 			for (let i = 0; i < els.length; i++)
 				for (let j = i + 1; j < els.length; j++) {
-					const a = els[i], b = els[j];
+					const a = els[i],
+						b = els[j];
 					if (a.contains(b) || b.contains(a)) continue;
-					const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+					const ra = a.getBoundingClientRect(),
+						rb = b.getBoundingClientRect();
 					const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
 					const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
 					if (ox > 4 && oy > 4)
-						issues.push({ kind: 'overlap', el: `${name(a)} <> ${name(b)}`, detail: `${Math.round(ox)}x${Math.round(oy)}` });
+						issues.push({
+							kind: 'overlap',
+							el: `${name(a)} <> ${name(b)}`,
+							detail: `${Math.round(ox)}x${Math.round(oy)}`
+						});
 				}
 		}
 
@@ -79,15 +116,29 @@ async function collectGeometry(page: Page): Promise<Issue[]> {
 			if (!visible(input) || !input.parentElement) continue;
 			const ir = input.getBoundingClientRect();
 			const icons = [
-				...input.parentElement.querySelectorAll(':scope > svg, :scope > [data-slot="input-group-icon"] svg')
+				...input.parentElement.querySelectorAll(
+					':scope > svg, :scope > [data-slot="input-group-icon"] svg'
+				)
 			].filter(visible);
 			// InputGroup: icon wrapper is a sibling of the input.
 			const group = input.closest('[data-slot="input-group"]');
-			if (group) icons.push(...[...group.querySelectorAll('[data-slot="input-group-icon"] svg')].filter(visible));
+			if (group)
+				icons.push(
+					...[...group.querySelectorAll('[data-slot="input-group-icon"] svg')].filter(visible)
+				);
 			for (const svg of new Set(icons)) {
 				const sr = svg.getBoundingClientRect();
-				if (sr.left < ir.left - 1 || sr.right > ir.right + 1 || sr.top < ir.top - 1 || sr.bottom > ir.bottom + 1)
-					issues.push({ kind: 'icon-outside-field', el: name(input), detail: `icon ${Math.round(sr.left)}..${Math.round(sr.right)} input ${Math.round(ir.left)}..${Math.round(ir.right)}` });
+				if (
+					sr.left < ir.left - 1 ||
+					sr.right > ir.right + 1 ||
+					sr.top < ir.top - 1 ||
+					sr.bottom > ir.bottom + 1
+				)
+					issues.push({
+						kind: 'icon-outside-field',
+						el: name(input),
+						detail: `icon ${Math.round(sr.left)}..${Math.round(sr.right)} input ${Math.round(ir.left)}..${Math.round(ir.right)}`
+					});
 			}
 		}
 
@@ -96,16 +147,30 @@ async function collectGeometry(page: Page): Promise<Issue[]> {
 			if (!visible(badge)) continue;
 			const br = badge.getBoundingClientRect();
 			const pr = badge.parentElement!.getBoundingClientRect();
-			if (br.left < pr.left - 1 || br.right > pr.right + 1 || br.top < pr.top - 1 || br.bottom > pr.bottom + 1)
-				issues.push({ kind: 'badge-outside-button', el: name(badge.parentElement!), detail: `badge ${Math.round(br.left)},${Math.round(br.top)}..${Math.round(br.right)},${Math.round(br.bottom)} button ${Math.round(pr.left)},${Math.round(pr.top)}..${Math.round(pr.right)},${Math.round(pr.bottom)}` });
+			if (
+				br.left < pr.left - 1 ||
+				br.right > pr.right + 1 ||
+				br.top < pr.top - 1 ||
+				br.bottom > pr.bottom + 1
+			)
+				issues.push({
+					kind: 'badge-outside-button',
+					el: name(badge.parentElement!),
+					detail: `badge ${Math.round(br.left)},${Math.round(br.top)}..${Math.round(br.right)},${Math.round(br.bottom)} button ${Math.round(pr.left)},${Math.round(pr.top)}..${Math.round(pr.right)},${Math.round(pr.bottom)}`
+				});
 		}
 
 		for (const el of document.querySelectorAll('h1,h2,h3,p,span,td,th,li,a,button,label')) {
 			if (!visible(el) || el.children.length > 2) continue;
 			const s = getComputedStyle(el);
-			if (s.textOverflow === 'ellipsis' || s.overflow === 'hidden' || s.overflowX === 'hidden') continue;
+			if (s.textOverflow === 'ellipsis' || s.overflow === 'hidden' || s.overflowX === 'hidden')
+				continue;
 			if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2)
-				issues.push({ kind: 'clipped-text', el: name(el), detail: `${el.scrollWidth}>${el.clientWidth}` });
+				issues.push({
+					kind: 'clipped-text',
+					el: name(el),
+					detail: `${el.scrollWidth}>${el.clientWidth}`
+				});
 		}
 		return issues;
 	});
@@ -117,7 +182,9 @@ async function signupWithOrg(page: Page) {
 		data: { name: 'zeyad', email, password: 'E2ePass123!x' }
 	});
 	expect(signup.status()).toBe(200);
-	const org = await page.request.post('/api/rpc/org/create', { data: { json: { name: 'منظمة هندسة' } } });
+	const org = await page.request.post('/api/rpc/org/create', {
+		data: { json: { name: 'منظمة هندسة' } }
+	});
 	expect(org.status()).toBe(200);
 }
 
@@ -127,7 +194,7 @@ test('geometry matrix: every route, 320/360/1280, ar/en, light/dark', async ({ p
 	const failures: string[] = [];
 	for (const width of [320, 360, 1280]) {
 		for (const locale of ['ar', 'en']) {
-			for (const theme of ['light', 'dark']) {
+			for (const theme of ['light', 'dark'] as const) {
 				await context.addCookies([
 					{ name: 'PARAGLIDE_LOCALE', value: locale, url: 'http://localhost:4173' }
 				]);
@@ -149,7 +216,9 @@ test('geometry matrix: every route, 320/360/1280, ar/en, light/dark', async ({ p
 
 test('search and notifications open, focus, stay in viewport, close', async ({ page, context }) => {
 	await signupWithOrg(page);
-	await context.addCookies([{ name: 'PARAGLIDE_LOCALE', value: 'ar', url: 'http://localhost:4173' }]);
+	await context.addCookies([
+		{ name: 'PARAGLIDE_LOCALE', value: 'ar', url: 'http://localhost:4173' }
+	]);
 	await page.setViewportSize({ width: 360, height: 740 });
 	await page.goto('/admin');
 	await page.waitForTimeout(800);

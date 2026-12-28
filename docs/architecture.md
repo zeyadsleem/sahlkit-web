@@ -6,6 +6,7 @@ Worker. No microservices, no separate backend by default. SEO: a
 marketing page may set `prerender = true` individually; app pages don't.
 
 ## Modules
+
 - Frontend: `src/lib/features/<module>/` — imported only through its
   public `index.ts` (enforced by `pnpm run check:arch`). Inside a module:
   components, hooks, and domain/services/infra only if it truly needs them.
@@ -21,8 +22,9 @@ marketing page may set `prerender = true` individually; app pages don't.
 - `shared/` stays small: the oRPC contract and types both sides need.
 
 ## Add a module
+
 1. `src/lib/features/<name>/index.ts` exporting its public surface.
 2. Backend service file + its tables + procedures in the router/contract.
 3. Tests: unit + simultaneous-request race for anything scarce/money.
-Extracting a module later = move its folder, service, and tables behind
-the same public interface; no rewrite of callers.
+   Extracting a module later = move its folder, service, and tables behind
+   the same public interface; no rewrite of callers.

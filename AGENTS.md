@@ -5,6 +5,7 @@ Taste, layout, and creative choices belong to the project. Anything below
 that is not a floor is a suggestion, never a gate.
 
 ## Floors (mandatory)
+
 - Ready libraries, actually imported; never hand-build tables/forms/
   charts/icons/auth/i18n/toasts. One UI library; Lucide icons.
 - Modular monolith, one deploy: SPA (`ssr=false`) + Hono/oRPC API together;
@@ -29,6 +30,7 @@ that is not a floor is a suggestion, never a gate.
 - No cutover without Zeyad's phone approval. Live first, GitHub after.
 
 ## Design workflow (short)
+
 1. PRD + user flows per role; for existing projects, live site as reference.
 2. UI UX Pro Max before design: proposed system with `--rtl`, saved
    (docs/ui-ux-pro-max.md). Assets/icon generated generously, mobile and
@@ -39,11 +41,12 @@ that is not a floor is a suggestion, never a gate.
    then implement on this engine. Project DESIGN.md wins every conflict
    with the skill or this template.
    Geometry/a11y review: `web_design_guidelines` skill (Vercel, adapted)
-   + automated bounding-box gate `e2e/geometry.spec.ts`.
+   - automated bounding-box gate `e2e/geometry.spec.ts`.
 5. Template keeps only components its own screens import; Storybook
    verifies a project's components, it is not a catalog to fill.
 
 ## Suggestions (not rules)
+
 Hero shape, section rhythm, radius, type scale above floors, animation
 style (~280ms view transitions work well), identity presets, component
 promotion after real-project success. Choose per project; justify by the
