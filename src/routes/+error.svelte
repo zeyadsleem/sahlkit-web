@@ -31,7 +31,7 @@
 	<p class="text-muted-foreground animate-in fade-in slide-in-from-bottom-2 text-sm font-bold tracking-widest duration-500">
 		{status}
 	</p>
-	<h1 class="animate-in fade-in slide-in-from-bottom-2 mt-2 text-3xl font-extrabold duration-500">
+	<h1 class="animate-in fade-in slide-in-from-bottom-2 mt-2 type-display-md duration-500">
 		{copy.title}
 	</h1>
 	<p class="text-muted-foreground animate-in fade-in slide-in-from-bottom-2 mt-3 leading-relaxed duration-700">

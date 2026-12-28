@@ -15,6 +15,6 @@
 				<span class="h-1.5 flex-1 rounded-full {i <= score ? (score <= 1 ? 'bg-red-500' : score === 2 ? 'bg-amber-500' : 'bg-emerald-500') : 'bg-muted'}"></span>
 			{/each}
 		</div>
-		<p class="text-xs text-muted-foreground">{label} · {m.password_hint()}</p>
+		<p class="type-label-md text-muted-foreground">{label} · {m.password_hint()}</p>
 	</div>
 {/if}

@@ -43,7 +43,7 @@
 </script>
 
 <Card class="mx-auto mt-10 w-full max-w-md p-6">
-	<h1 class="text-2xl font-bold">{mode === 'signup' ? m.signup() : m.login()}</h1>
+	<h1 class="type-page-title">{mode === 'signup' ? m.signup() : m.login()}</h1>
 	<form
 		class="mt-5 space-y-4"
 		onsubmit={(e) => {

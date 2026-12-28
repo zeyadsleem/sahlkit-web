@@ -86,23 +86,23 @@
 					<States kind="empty" />
 				{:else if query.data}
 					{#if query.data.items.length}
-						<h3 class="flex items-center gap-1.5 px-2 pt-2 text-xs font-bold text-muted-foreground"><Package class="size-4" /> {m.items()}</h3>
+						<h3 class="flex items-center gap-1.5 px-2 pt-2 type-label-md font-bold text-muted-foreground"><Package class="size-4" /> {m.items()}</h3>
 						<ul>
 							{#each query.data.items as item (item.id)}
-								<li><a href="/admin" class="flex min-h-11 items-center rounded-lg px-2 text-sm hover:bg-accent/60" onclick={() => (open = false)}>{item.title} <span class="ms-2 text-xs text-muted-foreground">{item.status}</span></a></li>
+								<li><a href="/admin" class="flex min-h-11 items-center rounded-lg px-2 text-sm hover:bg-accent/60" onclick={() => (open = false)}>{item.title} <span class="ms-2 type-label-md text-muted-foreground">{item.status}</span></a></li>
 							{/each}
 						</ul>
 					{/if}
 					{#if query.data.members.length}
-						<h3 class="flex items-center gap-1.5 px-2 pt-2 text-xs font-bold text-muted-foreground"><Users class="size-4" /> {m.members()}</h3>
+						<h3 class="flex items-center gap-1.5 px-2 pt-2 type-label-md font-bold text-muted-foreground"><Users class="size-4" /> {m.members()}</h3>
 						<ul>
 							{#each query.data.members as member (member.userId)}
-								<li><a href="/admin" class="flex min-h-11 items-center rounded-lg px-2 text-sm hover:bg-accent/60" onclick={() => (open = false)}>{member.name} <span class="ms-2 truncate text-xs text-muted-foreground" dir="ltr">{member.email}</span></a></li>
+								<li><a href="/admin" class="flex min-h-11 items-center rounded-lg px-2 text-sm hover:bg-accent/60" onclick={() => (open = false)}>{member.name} <span class="ms-2 truncate type-label-md text-muted-foreground" dir="ltr">{member.email}</span></a></li>
 							{/each}
 						</ul>
 					{/if}
 					{#if query.data.notifications.length}
-						<h3 class="flex items-center gap-1.5 px-2 pt-2 text-xs font-bold text-muted-foreground"><Bell class="size-4" /> {m.notifications()}</h3>
+						<h3 class="flex items-center gap-1.5 px-2 pt-2 type-label-md font-bold text-muted-foreground"><Bell class="size-4" /> {m.notifications()}</h3>
 						<ul>
 							{#each query.data.notifications as n (n.id)}
 								<li><a href={n.href ?? '/notifications'} class="flex min-h-11 items-center rounded-lg px-2 text-sm hover:bg-accent/60" onclick={() => (open = false)}>{n.title}</a></li>

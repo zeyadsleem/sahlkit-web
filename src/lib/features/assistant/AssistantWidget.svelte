@@ -21,7 +21,7 @@
 				<span class="brand-panel flex size-10 items-center justify-center rounded-full"><Bot class="size-5" /></span>
 				<div class="min-w-0 flex-1">
 					<p class="font-bold">{m.assistant_title()}</p>
-					<p class="text-xs text-muted-foreground">{m.assistant_demo()}</p>
+					<p class="type-label-md text-muted-foreground">{m.assistant_demo()}</p>
 				</div>
 				<Button variant="ghost" size="icon" class="size-11" onclick={() => (open = false)} aria-label={m.assistant_close()}><X class="size-5" /></Button>
 			</header>

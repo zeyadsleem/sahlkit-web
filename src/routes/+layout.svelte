@@ -95,7 +95,7 @@
 				<Button
 					variant="outline"
 					size="sm"
-					class="shrink-0 gap-1 rounded-full px-2 text-xs min-[400px]:px-2.5 min-[400px]:text-[13px] sm:px-3.5"
+					class="shrink-0 gap-1 rounded-full px-2 type-label-md min-[400px]:px-2.5 sm:px-3.5"
 					aria-label={locale === 'ar' ? m.nav_lang_switch_en() : m.nav_lang_switch_ar()}
 					onclick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}
 				>
@@ -111,7 +111,7 @@
 					<NotificationBell />
 					<Button href="/admin" size="sm" class="hidden sm:inline-flex"><LayoutDashboard /> {m.cta_admin()}</Button>
 				{:else}
-					<Button href="/login" variant="ghost" size="sm" class="shrink-0 px-1.5 text-xs min-[400px]:px-2 min-[400px]:text-[13px] sm:px-3.5">{m.login()}</Button>
+					<Button href="/login" variant="ghost" size="sm" class="shrink-0 px-1.5 type-label-md min-[400px]:px-2 sm:px-3.5">{m.login()}</Button>
 					<Button href="/signup" size="sm" class="hidden min-[430px]:inline-flex">{m.signup()}</Button>
 				{/if}
 			</nav>

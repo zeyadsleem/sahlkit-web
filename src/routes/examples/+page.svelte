@@ -62,7 +62,7 @@
 	let crmName = $state('');
 	let crmPhone = $state('');
 
-	let brandColor = $state('#0f766e');
+	let brandColor = $state('#0f766e'); // ui-quality-allow: color-picker default value (user data, not a design token)
 	let brandWhatsapp = $state('');
 	let brandTz = $state('Africa/Cairo');
 
@@ -174,7 +174,7 @@
 	</div>
 
 	<Card class="space-y-4 p-5">
-		<h2 class="flex items-center gap-2 text-xl font-bold"><CalendarCheck class="size-5" />{m.ex_booking()}</h2>
+		<h2 class="flex items-center gap-2 type-headline-sm"><CalendarCheck class="size-5" />{m.ex_booking()}</h2>
 		<div class="grid gap-3 sm:grid-cols-2">
 			<div><Label for="bn">{m.ex_customer_name()}</Label><Input id="bn" bind:value={bookName} /></div>
 			<div><Label for="bp">{m.ex_phone()}</Label><Input id="bp" bind:value={bookPhone} dir="ltr" /></div>
@@ -206,7 +206,7 @@
 	</Card>
 
 	<Card class="space-y-4 p-5">
-		<h2 class="flex items-center gap-2 text-xl font-bold"><Store class="size-5" />{m.ex_store()}</h2>
+		<h2 class="flex items-center gap-2 type-headline-sm"><Store class="size-5" />{m.ex_store()}</h2>
 		<Button size="sm" variant="outline" onclick={() => seedMut.mutate()}>{m.ex_seed()}</Button>
 		{#if (variantsQ.data ?? []).length === 0}<p class="text-sm text-muted-foreground">{m.ex_no_products()}</p>{/if}
 		<ul class="grid gap-2 sm:grid-cols-2">
@@ -228,7 +228,7 @@
 	</Card>
 
 	<Card class="space-y-4 p-5">
-		<h2 class="flex items-center gap-2 text-xl font-bold"><Wallet class="size-5" />{m.ex_payment()}</h2>
+		<h2 class="flex items-center gap-2 type-headline-sm"><Wallet class="size-5" />{m.ex_payment()}</h2>
 		<div class="grid gap-3 sm:grid-cols-2">
 			<div><Label for="pp">{m.ex_purpose()}</Label><Input id="pp" bind:value={payPurpose} /></div>
 			<div><Label for="pa">{m.ex_amount_egp()}</Label><Input id="pa" type="number" bind:value={payAmount} /></div>
@@ -270,7 +270,7 @@
 	</Card>
 
 	<Card class="space-y-4 p-5">
-		<h2 class="flex items-center gap-2 text-xl font-bold"><Users class="size-5" />{m.ex_crm()}</h2>
+		<h2 class="flex items-center gap-2 type-headline-sm"><Users class="size-5" />{m.ex_crm()}</h2>
 		<div class="grid gap-3 sm:grid-cols-2">
 			<div><Label for="cn">{m.ex_customer_name()}</Label><Input id="cn" bind:value={crmName} /></div>
 			<div><Label for="cp">{m.ex_phone()}</Label><Input id="cp" bind:value={crmPhone} dir="ltr" /></div>
@@ -293,7 +293,7 @@
 	</Card>
 
 	<Card class="space-y-4 p-5">
-		<h2 class="flex items-center gap-2 text-xl font-bold"><Palette class="size-5" />{m.ex_brand()}</h2>
+		<h2 class="flex items-center gap-2 type-headline-sm"><Palette class="size-5" />{m.ex_brand()}</h2>
 		<div class="grid gap-3 sm:grid-cols-3">
 			<div><Label for="bc">{m.ex_brand_color()}</Label><Input id="bc" type="color" bind:value={brandColor} /></div>
 			<div><Label for="bw">{m.ex_whatsapp()}</Label><Input id="bw" bind:value={brandWhatsapp} dir="ltr" /></div>

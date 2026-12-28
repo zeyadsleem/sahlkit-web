@@ -28,14 +28,14 @@
 						x: 'label',
 						y: 'items',
 						inset: 2,
-						fill: 'oklch(0.55 0.11 175)'
+						fill: 'var(--chart-1)'
 					}),
 					lineY(series, {
 						id: 'audit-events',
 						x: 'label',
 						y: 'events',
 						points: true,
-						stroke: 'oklch(0.72 0.13 85)'
+						stroke: 'var(--chart-2)'
 					})
 				],
 				scales: {
@@ -56,13 +56,13 @@
 <div dir="ltr" class="w-full overflow-hidden">
 	<Chart {definition} ariaLabel={m.activity_14d()} height={220} initialWidth={320} />
 </div>
-<p class="mt-1 flex flex-wrap gap-4 text-xs text-muted-foreground">
+<p class="mt-1 flex flex-wrap gap-4 type-label-md text-muted-foreground">
 	<span class="flex items-center gap-1.5">
-		<span class="inline-block size-2.5 rounded-sm" style="background: oklch(0.55 0.11 175)"></span>
+		<span class="inline-block size-2.5 rounded-sm" style="background: var(--chart-1)"></span>
 		{m.chart_items_created()}
 	</span>
 	<span class="flex items-center gap-1.5">
-		<span class="inline-block size-2.5 rounded-full" style="background: oklch(0.72 0.13 85)"></span>
+		<span class="inline-block size-2.5 rounded-full" style="background: var(--chart-2)"></span>
 		{m.chart_events()}
 	</span>
 </p>

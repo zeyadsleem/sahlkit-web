@@ -35,7 +35,7 @@
 
 <Card class="mx-auto mt-10 w-full max-w-md p-6 text-center">
 	<MailCheck class="mx-auto size-10 text-primary" />
-	<h1 class="mt-3 text-2xl font-bold">{m.accept_invite()}</h1>
+	<h1 class="mt-3 type-page-title">{m.accept_invite()}</h1>
 	<p class="mt-2 text-sm text-muted-foreground">{m.invite_accept_hint()}</p>
 	{#if error}
 		<p class="mt-3 text-sm font-medium text-destructive" role="alert">{error}</p>

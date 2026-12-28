@@ -26,3 +26,5 @@ pre-push:
       run: pnpm run test
     perf:
       run: pnpm run check:perf
+    ui-quality:
+      run: pnpm run check:ui

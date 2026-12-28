@@ -38,7 +38,7 @@
 </script>
 
 <Card class="mx-auto mt-10 w-full max-w-md p-6">
-	<h1 class="text-2xl font-bold">{m.reset_password()}</h1>
+	<h1 class="type-page-title">{m.reset_password()}</h1>
 	{#if invalid}
 		<p class="mt-5 text-sm">{m.reset_invalid()}</p>
 		<p class="mt-4 text-center text-sm">

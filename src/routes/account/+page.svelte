@@ -186,7 +186,7 @@
 <div class="mx-auto max-w-2xl space-y-5">
 	<header class="flex flex-wrap items-center justify-between gap-3">
 		<div class="min-w-0">
-			<h1 class="text-2xl font-bold">{m.account_settings()}</h1>
+			<h1 class="type-page-title">{m.account_settings()}</h1>
 			<p class="truncate text-sm text-muted-foreground" dir="ltr">{data.user.email}</p>
 		</div>
 		<Button variant="ghost" onclick={logout}><LogOut /> {m.logout()}</Button>
@@ -243,7 +243,7 @@
 					<li class="flex flex-wrap items-center justify-between gap-2 py-3">
 						<span class="min-w-0 text-sm">
 							<span class="block truncate font-medium" dir="ltr">{session.userAgent ?? '—'}</span>
-							<span class="block text-xs text-muted-foreground">
+							<span class="block type-label-md text-muted-foreground">
 								{new Date(session.createdAt).toLocaleDateString()} · <bdi dir="ltr">{session.ipAddress ?? ''}</bdi>
 							</span>
 						</span>
@@ -272,10 +272,10 @@
 			</div>
 			{#if totpUri}
 				<p class="text-sm text-muted-foreground">{m.two_factor_hint()}</p>
-				<p class="break-all rounded-xl bg-muted p-3 text-xs" dir="ltr">{totpUri}</p>
+				<p class="break-all rounded-xl bg-muted p-3 type-label-md" dir="ltr">{totpUri}</p>
 				{#if backupCodes.length}
 					<p class="text-sm font-semibold">{m.backup_codes()}</p>
-					<p class="break-all rounded-xl bg-muted p-3 font-mono text-xs" dir="ltr">{backupCodes.join(' · ')}</p>
+					<p class="break-all rounded-xl bg-muted p-3 font-mono type-label-md" dir="ltr">{backupCodes.join(' · ')}</p>
 				{/if}
 				<div class="flex flex-wrap items-end gap-2">
 					<div class="min-w-40 flex-1 space-y-1.5">
@@ -307,7 +307,7 @@
 		</div>
 		{#if createdKey}
 			<p class="mt-3 text-sm font-semibold">{m.api_key_once()}</p>
-			<p class="mt-1 break-all rounded-xl bg-muted p-3 font-mono text-xs" dir="ltr">{createdKey}</p>
+			<p class="mt-1 break-all rounded-xl bg-muted p-3 font-mono type-label-md" dir="ltr">{createdKey}</p>
 		{/if}
 		<div class="mt-3">
 			{#if keysQuery.isPending}
@@ -322,7 +322,7 @@
 						<li class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
 							<span class="min-w-0">
 								<span class="block truncate font-medium">{key.name ?? '—'}</span>
-								<span class="block text-xs text-muted-foreground" dir="ltr">{key.start ?? ''}…</span>
+								<span class="block type-label-md text-muted-foreground" dir="ltr">{key.start ?? ''}…</span>
 							</span>
 							<Button variant="outline" size="sm" onclick={() => deleteKey(key.id)}>{m.delete()}</Button>
 						</li>

@@ -35,9 +35,9 @@
 		instrument: { sans: "'Instrument Sans', 'Cairo', system-ui, sans-serif", display: "'Cairo', 'Instrument Sans', sans-serif" }
 	};
 	const SHADOWS: Record<string, string> = {
-		soft: '0 8px 30px -12px rgb(0 0 0 / 0.18)',
-		flat: '0 1px 2px rgb(0 0 0 / 0.06)',
-		lifted: '0 16px 40px -16px rgb(0 0 0 / 0.28)'
+		soft: '0 8px 30px -12px rgb(0 0 0 / 0.18)', // ui-quality-allow: shadow preset data
+		flat: '0 1px 2px rgb(0 0 0 / 0.06)', // ui-quality-allow: shadow preset data
+		lifted: '0 16px 40px -16px rgb(0 0 0 / 0.28)' // ui-quality-allow: shadow preset data
 	};
 
 	let preset = $state('sahl');
@@ -72,7 +72,7 @@
 		const tokens = { ...base, ...darkTokens };
 		// Hue override: re-hue brand tokens, keep lightness (contrast-safe).
 		for (const k of ['--primary', '--ring', '--sidebar-primary', '--sidebar-ring', '--chart-1']) {
-			if (tokens[k]) tokens[k] = tokens[k].replace(/oklch\(([\d.]+) ([\d.]+) [\d.]+\)/, `oklch($1 $2 ${hue})`);
+			if (tokens[k]) tokens[k] = tokens[k].replace(/oklch\(([\d.]+) ([\d.]+) [\d.]+\)/, `oklch($1 $2 ${hue})`); // ui-quality-allow: re-hue identity tokens
 		}
 		tokens['--radius'] = `${radius}rem`;
 		tokens['--identity-spacing'] = `${spacing}rem`;
@@ -162,7 +162,7 @@
 			<Switch bind:checked={dark} label={m.identity_dark()} />
 		</label>
 		<div class="space-y-2 border-t border-border pt-4">
-			<code dir="ltr" class="block rounded-md bg-muted p-3 text-start text-xs break-all">{command}</code>
+			<code dir="ltr" class="block rounded-md bg-muted p-3 text-start type-label-md break-all">{command}</code>
 			<Button size="sm" variant="secondary" onclick={copyCommand}>{copied ? m.identity_copied() : m.identity_copy_command()}</Button>
 		</div>
 	</aside>
@@ -174,7 +174,7 @@
 	>
 		<header class="flex flex-wrap items-center justify-between gap-3">
 			<div>
-				<h1 class="font-display text-3xl font-extrabold">{m.identity_demo_title()}</h1>
+				<h1 class="font-display type-display-md">{m.identity_demo_title()}</h1>
 				<p class="text-muted-foreground">{m.identity_demo_subtitle()}</p>
 			</div>
 			<Badge>{m.identity_demo_confirmed()}</Badge>

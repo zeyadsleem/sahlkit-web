@@ -16,7 +16,7 @@
 <MetaTags title={tenant.name} description={tenant.name} />
 <section class="space-y-6 py-10">
 	<div class="rounded-lg p-8 text-center text-white" style={`background:${tenant.brandColor}`}>
-		<h1 class="type-page-title sm:text-4xl">{tenant.name}</h1>
+		<h1 class="type-headline-lg">{tenant.name}</h1>
 		{#if tenant.whatsappLink}
 			<Button href={tenant.whatsappLink} size="lg" variant="secondary" class="mt-6">
 				<MessageCircle /> {m.public_book_whatsapp()}

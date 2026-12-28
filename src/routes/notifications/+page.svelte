@@ -24,7 +24,7 @@
 
 <div class="mx-auto max-w-2xl space-y-4">
 	<header class="flex flex-wrap items-center justify-between gap-3">
-		<h1 class="text-2xl font-bold">{m.notifications()}</h1>
+		<h1 class="type-page-title">{m.notifications()}</h1>
 		{#if (query.data?.unread ?? 0) > 0}
 			<Button variant="outline" disabled={markAll.isPending} onclick={() => markAll.mutate()}>
 				<CheckCheck /> {m.mark_all_read()}
@@ -54,7 +54,7 @@
 							<span class="min-w-0 flex-1">
 								<span class="block font-medium leading-snug">{n.title}</span>
 								{#if n.body}<span class="block text-sm text-muted-foreground">{n.body}</span>{/if}
-								<span class="block text-xs text-muted-foreground">
+								<span class="block type-label-md text-muted-foreground">
 									{new Date(n.createdAt).toLocaleString()}
 								</span>
 							</span>

@@ -49,7 +49,7 @@
 		<Bell />
 		{#if unread > 0}
 			<span
-				class="absolute -top-0.5 -end-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 text-[11px] font-bold text-white"
+				class="absolute -top-0.5 -end-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 type-label-md font-bold text-white"
 				aria-label="{m.unread()}: {unread}">{unread > 99 ? '99+' : unread}</span
 			>
 		{/if}
@@ -90,7 +90,7 @@
 									{#if !n.read}<span class="mt-1.5 size-2 shrink-0 rounded-full bg-primary"></span>{/if}
 									<span class="min-w-0">
 										<span class="block text-sm font-medium leading-snug">{n.title}</span>
-										{#if n.body}<span class="block truncate text-xs text-muted-foreground">{n.body}</span>{/if}
+										{#if n.body}<span class="block truncate type-label-md text-muted-foreground">{n.body}</span>{/if}
 									</span>
 								</button>
 							</li>

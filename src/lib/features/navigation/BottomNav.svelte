@@ -28,7 +28,7 @@
 			data-sveltekit-preload-data="tap"
 			aria-current={active ? 'page' : undefined}
 			data-active={active || undefined}
-			class="relative flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[11px] transition-colors duration-200 motion-reduce:transition-none {active
+			class="relative flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 type-label-md transition-colors duration-200 motion-reduce:transition-none {active
 				? 'font-extrabold text-primary'
 				: 'font-semibold text-muted-foreground'}"
 		>

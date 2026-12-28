@@ -44,6 +44,26 @@ for (const { width, height } of WIDTHS) {
 				}
 				await expect(page.locator('h1')).toBeVisible();
 
+				// Measurable UI floors (docs/ui-quality.md): computed styles,
+				// not class names — display >=32px mobile / >=48px desktop,
+				// body >=14px, exactly one h1, primary CTA >=44px tall.
+				const measured = await page.evaluate(() => {
+					const h1 = document.querySelector('h1')!;
+					const cta = document.querySelector<HTMLElement>(
+						'main a[href="/signup"], main a[href="/admin"]'
+					);
+					return {
+						h1Count: document.querySelectorAll('h1').length,
+						h1Px: parseFloat(getComputedStyle(h1).fontSize),
+						bodyPx: parseFloat(getComputedStyle(document.body).fontSize),
+						ctaH: cta ? cta.getBoundingClientRect().height : 0
+					};
+				});
+				expect(measured.h1Count).toBe(1);
+				expect(measured.h1Px).toBeGreaterThanOrEqual(width >= 1280 ? 48 : 32);
+				expect(measured.bodyPx).toBeGreaterThanOrEqual(14);
+				if (measured.ctaH > 0) expect(measured.ctaH).toBeGreaterThanOrEqual(43.5);
+
 				// Text-only language capsule: EN / عربي, never an icon.
 				const capsule = page.getByRole('button', { name: /EN \/ عربي/ });
 				await expect(capsule).toBeVisible();

@@ -95,3 +95,12 @@
   ProductPanel/AppointmentCard/StatusChip/ChatBubble in
   src/lib/components/patterns + Arabic/English light/dark stories.
   tests/design-system.test.ts is the gate.
+- UI quality floors (Zeyad, 2026-12-28): identity is per project
+  (src/identity.css only); quality is template-wide and measurable —
+  display >=32px mobile, body >=14px, nothing below 12px label role,
+  headings carry type-* roles, tokens not raw colors, logical
+  properties only, full-bleed hero/>=3 sections/py>=12 rhythm, touch
+  > =44px, bottom nav <=4, one search, text-only EN/عربي.
+  > `pnpm run check:ui` is a CI + pre-push gate; runtime computed-style
+  > measurements in e2e/screens.spec.ts. Reference-first workflow, no
+  > new tool/layer until phone-approved: docs/ui-quality.md.

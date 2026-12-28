@@ -29,7 +29,7 @@
 </script>
 
 <Card class="mx-auto mt-10 w-full max-w-md p-6">
-	<h1 class="text-2xl font-bold">{m.forgot_password()}</h1>
+	<h1 class="type-page-title">{m.forgot_password()}</h1>
 	{#if sent}
 		<p class="mt-5 text-sm">{m.reset_sent()}</p>
 	{:else}
