@@ -33,17 +33,22 @@ const COMPOSITION = new Set([
 	'typography',
 	'responsive-image'
 ]);
-const ADAPTED = new Set([
+// Behavior authority is UI SDK (2026-12-29): interactive wrappers are
+// UI SDK parts styled with project tokens; presentational components
+// with no UI SDK behavioral equivalent stay light token wrappers.
+const UI_SDK = new Set([
+	'alert-dialog',
 	'button',
+	'checkbox',
+	'dialog',
 	'input',
 	'label',
+	'popover',
 	'select',
-	'switch',
-	'badge',
-	'card',
-	'skeleton',
-	'alert'
+	'slider',
+	'switch'
 ]);
+const PRESENTATIONAL = new Set(['alert', 'badge', 'card', 'skeleton']);
 
 const components = readdirSync(uiDir, { withFileTypes: true })
 	.filter((d) => d.isDirectory())
@@ -58,11 +63,13 @@ const components = readdirSync(uiDir, { withFileTypes: true })
 		return {
 			name,
 			category: categoryOf(name),
-			source: COMPOSITION.has(name)
-				? 'composition'
-				: ADAPTED.has(name)
-					? 'shadcn-adapted'
-					: 'shadcn-registry',
+			source: UI_SDK.has(name)
+				? 'ui-sdk-wrapper'
+				: COMPOSITION.has(name)
+					? 'composition'
+					: PRESENTATIONAL.has(name)
+						? 'presentational-token-wrapper'
+						: 'shadcn-registry',
 			story: title,
 			rtlStory: Boolean(story),
 			files: files.filter((f) => !f.includes('.stories.'))

@@ -7,15 +7,9 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input, InputGroup } from '#lib/components/ui/input/index.ts';
 	import { States } from '#lib/features/states/index.ts';
+	import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '#lib/components/ui/dialog/index.ts';
 
 	let open = $state(false);
-	let dialogEl = $state<HTMLElement | null>(null);
-
-	// Focus the field when the dialog opens (autofocus attr alone is
-	// unreliable once the dialog mounts after a click).
-	$effect(() => {
-		if (open && dialogEl) dialogEl.querySelector('input')?.focus();
-	});
 	let q = $state('');
 	let debounced = $state('');
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -44,8 +38,7 @@
 				event.preventDefault();
 				open = !open;
 			}
-			if (event.key === 'Escape') open = false;
-		};
+			};
 		addEventListener('keydown', handler);
 		return () => {
 			removeEventListener('keydown', handler);
@@ -54,37 +47,29 @@
 	});
 </script>
 
-<Button variant="ghost" size="icon" aria-label={m.search()} aria-haspopup="dialog" aria-expanded={open} title={m.search_hint()} onclick={() => (open = true)}>
-	<Search />
-</Button>
-
-{#if open}
-	<div class="fixed inset-0 z-[60] bg-black/50 p-3 pt-[8dvh]" role="presentation" onclick={() => (open = false)}>
-		<div
-			bind:this={dialogEl}
-			class="mx-auto max-h-[84dvh] w-full max-w-lg overflow-y-auto rounded-lg border bg-popover p-3 text-popover-foreground shadow-soft"
-			role="dialog"
-			aria-modal="true"
-			aria-label={m.search()}
-			onclick={(e) => e.stopPropagation()}
-			tabindex="-1"
-		>
-			<div class="flex items-center gap-2">
-				<InputGroup>
-					{#snippet icon()}<Search />{/snippet}
-					<Input
-						class="ps-11"
-						placeholder={m.search_global()}
-						value={q}
-						oninput={onInput}
-						aria-label={m.search()}
-					/>
-				</InputGroup>
-				<Button variant="ghost" size="icon" aria-label={m.close()} onclick={() => (open = false)}>
-					<X />
-				</Button>
-			</div>
-			<div class="mt-2 max-h-[60dvh] overflow-y-auto">
+<Dialog bind:open>
+	<DialogTrigger variant="ghost" size="icon" class="shrink-0" aria-label={m.search()} title={m.search_hint()}>
+		<Search />
+	</DialogTrigger>
+	<DialogBackdrop />
+	<DialogContent class="max-w-lg" aria-label={m.search()}>
+		<DialogTitle class="sr-only">{m.search()}</DialogTitle>
+		<div class="flex items-center gap-2">
+			<InputGroup>
+				{#snippet icon()}<Search />{/snippet}
+				<Input
+					class="ps-11"
+					placeholder={m.search_global()}
+					value={q}
+					oninput={onInput}
+					aria-label={m.search()}
+				/>
+			</InputGroup>
+			<DialogClose aria-label={m.close()}>
+				<X />
+			</DialogClose>
+		</div>
+<div class="mt-2 max-h-[60dvh] overflow-y-auto">
 				{#if debounced.length < 2}
 					<p class="px-2 py-6 text-center text-sm text-muted-foreground">{m.search_hint()}</p>
 				{:else if query.isPending}
@@ -120,6 +105,5 @@
 					{/if}
 				{/if}
 			</div>
-		</div>
-	</div>
-{/if}
+</DialogContent>
+</Dialog>

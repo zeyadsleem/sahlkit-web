@@ -16,3 +16,6 @@ Unslop review checklist (after design, on screenshots): no colored left
 card borders; delete surplus text; no nested modals; plain copy; critique
 then delete more; badges for exceptions only; no layout shift; whole row
 clickable; follow real-app patterns; one unified skeleton.
+
+Behavior floor: Stitch owns the look, UI SDK owns the behavior —
+`pnpm run check:ui-sdk` gates it (docs/design-system.md).

@@ -3,38 +3,62 @@ export const componentManifest = [
 	{
 		"name": "alert",
 		"category": "feedback",
-		"source": "shadcn-adapted",
+		"source": "presentational-token-wrapper",
 		"story": "UI/Alert"
+	},
+	{
+		"name": "alert-dialog",
+		"category": "overlay",
+		"source": "ui-sdk-wrapper",
+		"story": "UI/AlertDialog"
 	},
 	{
 		"name": "badge",
 		"category": "feedback",
-		"source": "shadcn-adapted",
+		"source": "presentational-token-wrapper",
 		"story": "UI/Badge"
 	},
 	{
 		"name": "button",
 		"category": "form",
-		"source": "shadcn-adapted",
+		"source": "ui-sdk-wrapper",
 		"story": "UI/Button"
 	},
 	{
 		"name": "card",
 		"category": "display",
-		"source": "shadcn-adapted",
+		"source": "presentational-token-wrapper",
 		"story": "UI/Card"
+	},
+	{
+		"name": "checkbox",
+		"category": "form",
+		"source": "ui-sdk-wrapper",
+		"story": "UI/Checkbox"
+	},
+	{
+		"name": "dialog",
+		"category": "overlay",
+		"source": "ui-sdk-wrapper",
+		"story": "UI/Dialog"
 	},
 	{
 		"name": "input",
 		"category": "form",
-		"source": "shadcn-adapted",
+		"source": "ui-sdk-wrapper",
 		"story": "UI/Input"
 	},
 	{
 		"name": "label",
 		"category": "form",
-		"source": "shadcn-adapted",
+		"source": "ui-sdk-wrapper",
 		"story": "UI/Label"
+	},
+	{
+		"name": "popover",
+		"category": "overlay",
+		"source": "ui-sdk-wrapper",
+		"story": "UI/Popover"
 	},
 	{
 		"name": "responsive-image",
@@ -45,19 +69,25 @@ export const componentManifest = [
 	{
 		"name": "select",
 		"category": "form",
-		"source": "shadcn-adapted",
+		"source": "ui-sdk-wrapper",
 		"story": "UI/Select"
 	},
 	{
 		"name": "skeleton",
 		"category": "feedback",
-		"source": "shadcn-adapted",
+		"source": "presentational-token-wrapper",
 		"story": "UI/Skeleton"
+	},
+	{
+		"name": "slider",
+		"category": "form",
+		"source": "ui-sdk-wrapper",
+		"story": "UI/Slider"
 	},
 	{
 		"name": "switch",
 		"category": "form",
-		"source": "shadcn-adapted",
+		"source": "ui-sdk-wrapper",
 		"story": "UI/Switch"
 	}
 ] as const;

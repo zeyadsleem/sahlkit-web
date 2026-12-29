@@ -19,7 +19,25 @@ const uiDirs = readdirSync(join(root, 'src/lib/components/ui'), { withFileTypes:
 
 describe('template is an engine, not a look', () => {
 	it('keeps only actually-used ui components, each with an Arabic story', () => {
-		expect(uiDirs.length).toBeLessThanOrEqual(12);
+		// No arbitrary cap: every kept component must be imported by a real
+		// route/feature (or another ui wrapper, e.g. Alert -> Button).
+		const appSrc = ['src/routes', 'src/lib/features', 'src/lib/components']
+			.flatMap((dir) => {
+				const walk = (d: string): string[] =>
+					readdirSync(join(root, d), { withFileTypes: true }).flatMap((e) =>
+						e.isDirectory()
+							? walk(join(d, e.name))
+							: e.name.endsWith('.svelte') && !e.name.includes('.stories.')
+								? [readFileSync(join(root, d, e.name), 'utf8')]
+								: []
+					);
+				return walk(dir);
+			})
+			.join('\n');
+		for (const name of uiDirs)
+			expect(appSrc, `${name} must be imported outside its own folder`).toMatch(
+				new RegExp(`components/ui/${name}/|from '\\.\\./${name}/`)
+			);
 		for (const name of uiDirs)
 			expect(
 				existsSync(join(root, `src/lib/components/ui/${name}/${name}.stories.svelte`)),

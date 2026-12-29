@@ -25,6 +25,16 @@
 	import { Input, InputGroup } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Select } from '#lib/components/ui/select/index.ts';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
+	import {
+		AlertDialog,
+		AlertDialogBackdrop,
+		AlertDialogClose,
+		AlertDialogContent,
+		AlertDialogDescription,
+		AlertDialogTitle,
+		AlertDialogTrigger
+	} from '#lib/components/ui/alert-dialog/index.ts';
 	import { ActivityChart } from '#lib/features/admin/index.ts';
 	import { States } from '#lib/features/states/index.ts';
 	import type { PageProps } from './$types';
@@ -117,8 +127,8 @@
 		search = event.currentTarget.value;
 		table.setGlobalFilter(search || undefined);
 	}
-	function onStatusFilter(event: Event & { currentTarget: HTMLSelectElement }) {
-		statusFilter = event.currentTarget.value;
+	function onStatusFilter(next: string) {
+		statusFilter = next;
 		table.getColumn('status')?.setFilterValue(statusFilter || undefined);
 	}
 	const selectedIds = $derived(Object.keys(table.atoms.rowSelection.get()).filter((id) => table.atoms.rowSelection.get()[id]));
@@ -247,21 +257,17 @@
 	<Badge variant={item.status === 'active' ? 'success' : item.status === 'archived' ? 'outline' : 'secondary'}>{statusLabel(item.status)}</Badge>
 {/snippet}
 {#snippet selectCell({ item }: { item: ItemRow })}
-	<label class="grid min-h-11 min-w-11 cursor-pointer place-items-center">
-		<input
-			type="checkbox"
-			class="size-5 cursor-pointer accent-[var(--primary)]"
+	<Checkbox
 		aria-label={item.title}
 		checked={Boolean(table.atoms.rowSelection.get()[item.id])}
-		onchange={(e) =>
+		onchange={(next) =>
 			table.setRowSelection((old) => {
-				const next = { ...old };
-				if (e.currentTarget.checked) next[item.id] = true;
-				else delete next[item.id];
-				return next;
+				const updated = { ...old };
+				if (next === true) updated[item.id] = true;
+				else delete updated[item.id];
+				return updated;
 			})}
-		/>
-	</label>
+	/>
 {/snippet}
 {#snippet actionsCell({ item }: { item: ItemRow })}
 	<div class="flex flex-wrap gap-1.5">
@@ -370,12 +376,18 @@
 				{#snippet icon()}<Search />{/snippet}
 				<Input class="ps-11" placeholder={m.search()} value={search} oninput={onSearch} aria-label={m.search()} />
 			</InputGroup>
-			<Select value={statusFilter} onchange={onStatusFilter} aria-label={m.status()} class="w-auto">
-				<option value="">{m.filter_status()}</option>
-				<option value="draft">{m.draft()}</option>
-				<option value="active">{m.active()}</option>
-				<option value="archived">{m.archived()}</option>
-			</Select>
+			<Select
+				value={statusFilter}
+				onchange={onStatusFilter}
+				aria-label={m.status()}
+				class="w-auto"
+				options={[
+					{ value: '', label: m.filter_status() },
+					{ value: 'draft', label: m.draft() },
+					{ value: 'active', label: m.active() },
+					{ value: 'archived', label: m.archived() }
+				]}
+			/>
 			<Badge variant="outline">{m.items()}: {rows.length}</Badge>
 			{#if canManage}
 				<Button variant="outline" size="sm" onclick={exportCsv}><Download /> {m.export_csv()}</Button>
@@ -417,9 +429,9 @@
 								{#each group.headers as header (header.id)}
 									<th class="px-4 py-3 text-start font-bold text-muted-foreground">
 										{#if header.column.getCanSort()}
-											<button type="button" class="min-h-11 min-w-11 cursor-pointer text-start" onclick={header.column.getToggleSortingHandler()}>
+											<Button variant="ghost" size="sm" class="min-h-11 min-w-11 justify-start px-0 text-start" onclick={header.column.getToggleSortingHandler()}>
 												<FlexRender {header} /> {header.column.getIsSorted() === 'asc' ? '↑' : header.column.getIsSorted() === 'desc' ? '↓' : ''}
-											</button>
+											</Button>
 										{:else}<FlexRender {header} />{/if}
 									</th>
 								{/each}
@@ -469,23 +481,34 @@
 								{#if member.role !== 'owner' && member.userId !== data.tenant.userId && (isOwner || member.role !== 'admin')}
 									<div class="flex flex-wrap items-center gap-2">
 										<Select
-											value={member.role}
-											aria-label={m.change_role()}
-											class="w-auto"
-											onchange={(e) => changeRole.mutate({ userId: member.userId, role: e.currentTarget.value as 'admin' | 'member' | 'viewer' })}
+										value={member.role}
+										aria-label={m.change_role()}
+										class="w-auto"
+										onchange={(next) => changeRole.mutate({ userId: member.userId, role: next as 'admin' | 'member' | 'viewer' })}
+										options={[
+											...(isOwner ? [{ value: 'admin', label: m.admin_role() }] : []),
+											{ value: 'member', label: m.member_role() },
+											{ value: 'viewer', label: m.viewer_role() }
+										]}
+									/>
+										<AlertDialog
+											onOpenChange={(open, details) => {
+												if (!open && details.returnValue === 'confirm') removeMember.mutate(member.userId);
+											}}
 										>
-											{#if isOwner}<option value="admin">{m.admin_role()}</option>{/if}
-											<option value="member">{m.member_role()}</option>
-											<option value="viewer">{m.viewer_role()}</option>
-										</Select>
-										<Button
-											variant="outline"
-											size="sm"
-											disabled={removeMember.isPending}
-											onclick={() => { if (confirm(m.confirm_remove())) removeMember.mutate(member.userId); }}
-										>
-											{m.remove()}
-										</Button>
+											<AlertDialogTrigger variant="outline" size="sm" disabled={removeMember.isPending}>
+												{m.remove()}
+											</AlertDialogTrigger>
+											<AlertDialogBackdrop />
+											<AlertDialogContent>
+												<AlertDialogTitle>{m.confirm_remove()}</AlertDialogTitle>
+												<AlertDialogDescription>{member.name}</AlertDialogDescription>
+												<div class="flex flex-wrap gap-2">
+													<AlertDialogClose>{m.cancel()}</AlertDialogClose>
+													<AlertDialogClose variant="destructive" value="confirm">{m.remove()}</AlertDialogClose>
+												</div>
+											</AlertDialogContent>
+										</AlertDialog>
 									</div>
 								{/if}
 							</li>
@@ -500,11 +523,16 @@
 							<Label for="invite-email">{m.invite_email()}</Label>
 							<Input id="invite-email" type="email" dir="ltr" required bind:value={inviteEmail} aria-invalid={inviteError ? 'true' : undefined} />
 						</div>
-						<Select bind:value={inviteRole} aria-label={m.role()} class="w-auto">
-							{#if isOwner}<option value="admin">{m.admin_role()}</option>{/if}
-							<option value="member">{m.member_role()}</option>
-							<option value="viewer">{m.viewer_role()}</option>
-						</Select>
+						<Select
+						bind:value={inviteRole}
+						aria-label={m.role()}
+						class="w-auto"
+						options={[
+							...(isOwner ? [{ value: 'admin', label: m.admin_role() }] : []),
+							{ value: 'member', label: m.member_role() },
+							{ value: 'viewer', label: m.viewer_role() }
+						]}
+					/>
 						<Button type="submit" disabled={invite.isPending} aria-busy={invite.isPending}>
 							{#if invite.isPending}<LoaderCircle class="animate-spin motion-reduce:animate-none" /> {m.saving()}{:else}{m.send_invite()}{/if}
 						</Button>

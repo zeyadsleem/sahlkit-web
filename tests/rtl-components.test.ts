@@ -24,8 +24,13 @@ const PHYSICAL = /\b(ml|mr|pl|pr)-\d|\btext-(left|right)\b/;
 
 describe('RTL gate: every UI component', () => {
 	it('covers the kept, actually-used components (no imposed catalog)', () => {
-		expect(components.length).toBeGreaterThan(0);
-		expect(components.length).toBeLessThanOrEqual(12);
+		// No arbitrary cap: used-only is proven in design-system.test.ts
+		// (every component imported by a real screen); here the manifest
+		// must match disk exactly so nothing unclassified slips in.
+		const manifest = JSON.parse(
+			readFileSync(join(process.cwd(), 'docs/components-manifest.json'), 'utf8')
+		);
+		expect(manifest.components.map((c: { name: string }) => c.name).sort()).toEqual(components);
 	});
 
 	it.each(components)('%s has an Arabic RTL story', (name) => {

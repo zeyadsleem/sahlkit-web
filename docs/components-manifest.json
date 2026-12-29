@@ -1,12 +1,12 @@
 {
 	"generatedFrom": "src/lib/components/ui (kept, actually-used components only)",
 	"style": "nova",
-	"count": 10,
+	"count": 15,
 	"components": [
 		{
 			"name": "alert",
 			"category": "feedback",
-			"source": "shadcn-adapted",
+			"source": "presentational-token-wrapper",
 			"story": "UI/Alert",
 			"rtlStory": true,
 			"files": [
@@ -15,9 +15,26 @@
 			]
 		},
 		{
+			"name": "alert-dialog",
+			"category": "overlay",
+			"source": "ui-sdk-wrapper",
+			"story": "UI/AlertDialog",
+			"rtlStory": true,
+			"files": [
+				"alert-dialog-backdrop.svelte",
+				"alert-dialog-close.svelte",
+				"alert-dialog-content.svelte",
+				"alert-dialog-description.svelte",
+				"alert-dialog-title.svelte",
+				"alert-dialog-trigger.svelte",
+				"alert-dialog.svelte",
+				"index.ts"
+			]
+		},
+		{
 			"name": "badge",
 			"category": "feedback",
-			"source": "shadcn-adapted",
+			"source": "presentational-token-wrapper",
 			"story": "UI/Badge",
 			"rtlStory": true,
 			"files": [
@@ -28,7 +45,7 @@
 		{
 			"name": "button",
 			"category": "form",
-			"source": "shadcn-adapted",
+			"source": "ui-sdk-wrapper",
 			"story": "UI/Button",
 			"rtlStory": true,
 			"files": [
@@ -40,7 +57,7 @@
 		{
 			"name": "card",
 			"category": "display",
-			"source": "shadcn-adapted",
+			"source": "presentational-token-wrapper",
 			"story": "UI/Card",
 			"rtlStory": true,
 			"files": [
@@ -49,25 +66,70 @@
 			]
 		},
 		{
+			"name": "checkbox",
+			"category": "form",
+			"source": "ui-sdk-wrapper",
+			"story": "UI/Checkbox",
+			"rtlStory": true,
+			"files": [
+				"checkbox.svelte",
+				"index.ts"
+			]
+		},
+		{
+			"name": "dialog",
+			"category": "overlay",
+			"source": "ui-sdk-wrapper",
+			"story": "UI/Dialog",
+			"rtlStory": true,
+			"files": [
+				"dialog-backdrop.svelte",
+				"dialog-close.svelte",
+				"dialog-content.svelte",
+				"dialog-description.svelte",
+				"dialog-title.svelte",
+				"dialog-trigger.svelte",
+				"dialog.svelte",
+				"index.ts"
+			]
+		},
+		{
 			"name": "input",
 			"category": "form",
-			"source": "shadcn-adapted",
+			"source": "ui-sdk-wrapper",
 			"story": "UI/Input",
 			"rtlStory": true,
 			"files": [
 				"index.ts",
+				"input-group.svelte",
 				"input.svelte"
 			]
 		},
 		{
 			"name": "label",
 			"category": "form",
-			"source": "shadcn-adapted",
+			"source": "ui-sdk-wrapper",
 			"story": "UI/Label",
 			"rtlStory": true,
 			"files": [
 				"index.ts",
 				"label.svelte"
+			]
+		},
+		{
+			"name": "popover",
+			"category": "overlay",
+			"source": "ui-sdk-wrapper",
+			"story": "UI/Popover",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"popover-close.svelte",
+				"popover-content.svelte",
+				"popover-description.svelte",
+				"popover-title.svelte",
+				"popover-trigger.svelte",
+				"popover.svelte"
 			]
 		},
 		{
@@ -85,7 +147,7 @@
 		{
 			"name": "select",
 			"category": "form",
-			"source": "shadcn-adapted",
+			"source": "ui-sdk-wrapper",
 			"story": "UI/Select",
 			"rtlStory": true,
 			"files": [
@@ -96,7 +158,7 @@
 		{
 			"name": "skeleton",
 			"category": "feedback",
-			"source": "shadcn-adapted",
+			"source": "presentational-token-wrapper",
 			"story": "UI/Skeleton",
 			"rtlStory": true,
 			"files": [
@@ -105,9 +167,20 @@
 			]
 		},
 		{
+			"name": "slider",
+			"category": "form",
+			"source": "ui-sdk-wrapper",
+			"story": "UI/Slider",
+			"rtlStory": true,
+			"files": [
+				"index.ts",
+				"slider.svelte"
+			]
+		},
+		{
 			"name": "switch",
 			"category": "form",
-			"source": "shadcn-adapted",
+			"source": "ui-sdk-wrapper",
 			"story": "UI/Switch",
 			"rtlStory": true,
 			"files": [

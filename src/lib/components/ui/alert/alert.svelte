@@ -3,6 +3,7 @@
 	import { cn } from '#lib/utils.ts';
 	import { tv, type VariantProps } from 'tailwind-variants';
 	import type { Snippet } from 'svelte';
+	import Button from '../button/button.svelte';
 
 	export const alertVariants = tv({
 		base: 'type-body-md relative flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-start [&_svg]:mt-0.5 [&_svg]:size-5 [&_svg]:shrink-0',
@@ -59,17 +60,18 @@
 			<div class="text-muted-foreground [&_p]:leading-relaxed">{@render children()}</div>
 		</div>
 		{#if dismissible}
-			<button
-				type="button"
+			<Button
+				variant="ghost"
+				size="icon"
 				aria-label="إغلاق"
-				class="-me-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted-foreground transition hover:bg-accent hover:text-foreground size-11"
+				class="-me-1 size-11 shrink-0 text-muted-foreground hover:text-foreground"
 				onclick={() => {
 					visible = false;
 					ondismiss?.();
 				}}
 			>
 				<X aria-hidden="true" />
-			</button>
+			</Button>
 		{/if}
 	</div>
 {/if}

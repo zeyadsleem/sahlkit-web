@@ -42,9 +42,9 @@
 			<ul class="divide-y">
 				{#each query.data.notifications as n (n.id)}
 					<li>
-						<button
-							type="button"
-							class="flex min-h-11 w-full cursor-pointer items-start gap-2 rounded-xl px-3 py-3 text-start hover:bg-accent/60"
+						<Button
+							variant="ghost"
+							class="flex h-auto min-h-11 w-full items-start justify-start gap-2 whitespace-normal rounded-xl px-3 py-3 text-start hover:bg-accent/60"
 							onclick={() => {
 								if (!n.read) markRead.mutate(n.id);
 								if (n.href) location.href = n.href;
@@ -58,7 +58,7 @@
 									{new Date(n.createdAt).toLocaleString()}
 								</span>
 							</span>
-						</button>
+						</Button>
 					</li>
 				{/each}
 			</ul>
