@@ -45,7 +45,8 @@
 		"check:i18n": "node scripts/check-i18n.mjs",
 		"check:ui": "node scripts/check-ui-quality.mjs",
 		"stitch:translate": "node scripts/stitch-translate.mjs",
-		"stitch:pull": "node scripts/stitch-mcp.mjs pull"
+		"stitch:pull": "node scripts/stitch-mcp.mjs pull",
+		"check:ui-sdk": "node scripts/check-ui-sdk.mjs"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.32",
