@@ -74,6 +74,8 @@ test('public pages: no overflow, 44px targets, screenshots light/dark', async ({
 
 test('theme reveal origin is the toggle button center (mobile)', async ({ page }) => {
 	await page.goto('/');
+	await page.waitForLoadState('networkidle');
+	await page.evaluate(() => document.fonts.ready);
 	const toggle = page.getByRole('button', { name: /بدّل المظهر|Toggle theme/ });
 	const box = await toggle.boundingBox();
 	expect(box).not.toBeNull();

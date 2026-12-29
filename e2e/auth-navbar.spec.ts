@@ -45,6 +45,8 @@ test('header stays one row without overlap', async ({ page, context }) => {
 			{ name: 'PARAGLIDE_LOCALE', value: locale, url: 'http://localhost:4173' }
 		]);
 		await page.goto('/');
+		await page.waitForSelector('header a, header button');
+		await page.evaluate(() => document.fonts.ready);
 		const boxes = await page.evaluate(() => {
 			const header = document.querySelector('header')!;
 			return [...header.querySelectorAll('a, button')]
