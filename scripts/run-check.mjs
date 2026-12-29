@@ -19,7 +19,9 @@ for (const [cmd, args] of steps) {
 			const all = `${result.stdout ?? ''}\n${result.stderr ?? ''}`.split('\n').filter(Boolean);
 			const errors = all.filter((l) => /Error:|error/i.test(l)).slice(0, 8);
 			const lines = (errors.length ? errors : all.slice(-8)).join(' | ').slice(0, 3000);
-			console.log(`::error::check step ${cmd} ${args.join(' ')} failed: ${lines}`);
+			console.log(
+				`::error::check step failed: ${lines.replaceAll('%', '%25').replaceAll('\r', ' ')}`
+			);
 		}
 		process.exit(result.status ?? 1);
 	}
