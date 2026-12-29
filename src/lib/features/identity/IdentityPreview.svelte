@@ -10,6 +10,8 @@
 	import Input from '$lib/components/ui/input/input.svelte';
 	import Label from '$lib/components/ui/label/label.svelte';
 	import Switch from '$lib/components/ui/switch/switch.svelte';
+	import Select from '$lib/components/ui/select/select.svelte';
+	import Slider from '$lib/components/ui/slider/slider.svelte';
 	import Alert from '$lib/components/ui/alert/alert.svelte';
 	import sahl from '$lib/theme/presets/sahl.css?raw';
 	import layl from '$lib/theme/presets/layl.css?raw';
@@ -117,7 +119,7 @@
 </script>
 
 <div class="grid gap-6 lg:grid-cols-[300px_1fr]">
-	<aside class="space-y-5 rounded-xl border border-border bg-card p-5 text-card-foreground">
+	<aside class="min-w-0 space-y-5 rounded-xl border border-border bg-card p-5 text-card-foreground">
 		<div>
 			<h2 class="font-display text-lg font-bold">{m.identity_title()}</h2>
 			<p class="text-sm text-muted-foreground">{m.identity_intro()}</p>
@@ -132,35 +134,27 @@
 		</div>
 		<div class="space-y-2">
 			<Label for="hue">{m.identity_hue({ value: hue })}</Label>
-			<input id="hue" type="range" min="0" max="360" bind:value={hue} class="w-full accent-primary" />
+			<Slider id="hue" min={0} max={360} bind:value={hue} aria-label={m.identity_hue({ value: hue })} />
 		</div>
 		<div class="space-y-2">
 			<Label for="radius">{m.identity_radius({ value: radius })}</Label>
-			<input id="radius" type="range" min="0" max="1.5" step="0.125" bind:value={radius} class="w-full accent-primary" />
+			<Slider id="radius" min={0} max={1.5} step={0.125} bind:value={radius} aria-label={m.identity_radius({ value: radius })} />
 		</div>
 		<div class="space-y-2">
 			<Label for="spacing">{m.identity_spacing({ value: spacing })}</Label>
-			<input id="spacing" type="range" min="0.22" max="0.25" step="0.01" bind:value={spacing} class="w-full accent-primary" />
+			<Slider id="spacing" min={0.22} max={0.25} step={0.01} bind:value={spacing} aria-label={m.identity_spacing({ value: spacing })} />
 		</div>
 		<div class="space-y-2">
 			<Label for="font">{m.identity_fonts()}</Label>
-			<select id="font" bind:value={font} class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
-				<option value="cairo">{m.identity_font_cairo()}</option>
-				<option value="instrument">{m.identity_font_instrument()}</option>
-			</select>
+			<Select id="font" bind:value={font} aria-label={m.identity_fonts()} options={[{ value: 'cairo', label: m.identity_font_cairo() }, { value: 'instrument', label: m.identity_font_instrument() }]} />
 		</div>
 		<div class="space-y-2">
 			<Label for="shadow">{m.identity_shadows()}</Label>
-			<select id="shadow" bind:value={shadow} class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
-				<option value="soft">{m.identity_shadow_soft()}</option>
-				<option value="flat">{m.identity_shadow_flat()}</option>
-				<option value="lifted">{m.identity_shadow_lifted()}</option>
-			</select>
+			<Select id="shadow" bind:value={shadow} aria-label={m.identity_shadows()} options={[{ value: 'soft', label: m.identity_shadow_soft() }, { value: 'flat', label: m.identity_shadow_flat() }, { value: 'lifted', label: m.identity_shadow_lifted() }]} />
 		</div>
-		<label class="flex items-center justify-between gap-3 text-sm">
-			{m.identity_dark()}
+		<div class="flex items-center justify-between gap-3 text-sm">
 			<Switch bind:checked={dark} label={m.identity_dark()} />
-		</label>
+		</div>
 		<div class="space-y-2 border-t border-border pt-4">
 			<code dir="ltr" class="block rounded-md bg-muted p-3 text-start type-label-md break-all">{command}</code>
 			<Button size="sm" variant="secondary" onclick={copyCommand}>{copied ? m.identity_copied() : m.identity_copy_command()}</Button>
@@ -202,10 +196,9 @@
 				<Label for="preview-email">{m.email()}</Label>
 				<Input id="preview-email" type="email" placeholder="name@example.com" />
 			</div>
-			<label class="flex items-center justify-between gap-3 text-sm">
-				{m.identity_demo_notifications()}
+			<div class="flex items-center justify-between gap-3 text-sm">
 				<Switch checked label={m.identity_demo_notifications()} />
-			</label>
+			</div>
 		</Card>
 
 		<Alert variant="success" title={m.identity_demo_saved_title()}>
