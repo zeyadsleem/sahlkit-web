@@ -91,3 +91,10 @@ if (failures.length === 0) {
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, lines.join('\n') + '\n');
 console.log(`failure-dossier: ${failures.length} failure(s), ${passed} passed → ${output}`);
+if (process.env.GITHUB_ACTIONS && failures.length > 0) {
+	const summary = failures
+		.map((f) => `${f.title} (${f.file}:${f.line}, ${f.project}): ${f.error.split('\n')[0]}`)
+		.join(' | ')
+		.slice(0, 3000);
+	console.log(`::error::E2E failures: ${summary}`);
+}
