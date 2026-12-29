@@ -124,7 +124,7 @@ export function presetTokens(p) {
 		'--card-foreground': o(0.24, 0.03, h),
 		'--popover': o(1, 0.004, 95),
 		'--popover-foreground': o(0.24, 0.03, h),
-		'--primary': o(0.45, c, h),
+		'--primary': o(0.38, c, h),
 		'--primary-foreground': o(0.99, 0.01, 95),
 		'--secondary': o(0.93, 0.03, h),
 		'--secondary-foreground': o(0.32, 0.06, h),
