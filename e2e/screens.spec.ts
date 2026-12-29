@@ -77,9 +77,14 @@ for (const { width, height } of WIDTHS) {
 				expect(overflow, `horizontal overflow at ${width}px ${dir} ${theme}`).toBe(false);
 
 				const axe = await new AxeBuilder({ page }).analyze();
+				const serious = axe.violations.filter(
+					(v) => v.impact === 'critical' || v.impact === 'serious'
+				);
 				expect(
-					axe.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious'),
-					`axe critical/serious at ${width}px ${dir} ${theme}`
+					serious,
+					`axe critical/serious at ${width}px ${dir} ${theme}: ${serious
+						.map((v) => `${v.id} (${v.nodes.map((n) => n.target.join(' ')).join('; ')})`)
+						.join(' | ')}`
 				).toEqual([]);
 
 				await page.screenshot({
