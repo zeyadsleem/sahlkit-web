@@ -1,42 +1,46 @@
 <script lang="ts">
+	import { Switch as UiSwitch, SwitchThumb } from '@ui-sdk/svelte/switch';
 	import { cn } from '#lib/utils.ts';
+
 	let {
 		checked = $bindable(false),
 		label,
 		disabled = false,
+		name,
+		id,
+		class: cls,
 		onchange
 	}: {
 		checked?: boolean;
 		label: string;
 		disabled?: boolean;
+		name?: string;
+		id?: string;
+		class?: string;
 		onchange?: (checked: boolean) => void;
 	} = $props();
 </script>
 
-<button
-	type="button"
-	role="switch"
-	aria-checked={checked}
-	aria-label={label}
-	{disabled}
-	class="flex min-h-11 cursor-pointer items-center gap-3 text-start disabled:opacity-50"
-	onclick={() => {
-		checked = !checked;
-		onchange?.(checked);
-	}}
+<!-- Behavior (keyboard, ARIA, form participation) is UI SDK's; the look is
+     the project's identity tokens (docs/design-system.md). -->
+<label
+	class={cn(
+		'flex min-h-11 min-w-0 cursor-pointer items-center gap-3 text-start has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50',
+		cls
+	)}
 >
-	<span
-		class={cn(
-			'relative h-7 w-12 shrink-0 rounded-full transition-colors',
-			checked ? 'bg-primary' : 'bg-muted-foreground/40'
-		)}
+	<UiSwitch
+		bind:checked
+		{disabled}
+		{name}
+		{id}
+		aria-label={label}
+		onCheckedChange={(next) => onchange?.(next)}
+		class="group relative h-7 w-12 shrink-0 cursor-pointer rounded-full bg-muted-foreground/40 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 data-[checked]:bg-primary disabled:cursor-not-allowed"
 	>
-		<span
-			class={cn(
-				'absolute top-1 size-5 rounded-full bg-white shadow transition-all',
-				checked ? 'start-6' : 'start-1'
-			)}
-		></span>
-	</span>
-	<span class="text-sm font-medium">{label}</span>
-</button>
+		<SwitchThumb
+			class="absolute start-1 top-1 size-5 rounded-full bg-white shadow transition-all group-data-[checked]:start-6"
+		/>
+	</UiSwitch>
+	<span class="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">{label}</span>
+</label>
