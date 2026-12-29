@@ -10,7 +10,7 @@
 	},
 	"scripts": {
 		"build": "vp build",
-		"check": "pnpm run generate:i18n && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check": "pnpm run generate:i18n && svelte-kit sync && node scripts/run-check.mjs",
 		"db:generate": "drizzle-kit generate",
 		"db:studio": "drizzle-kit studio",
 		"deploy": "pnpm run build && node scripts/prepare-wrangler.mjs && wrangler deploy",
