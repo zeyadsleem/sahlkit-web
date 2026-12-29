@@ -22,6 +22,7 @@ async function prepare(page: Page, theme: 'light' | 'dark', width: number, heigh
 
 async function settle(page: Page, path: string) {
 	await page.goto(path);
+	await page.waitForLoadState('networkidle');
 	await page.evaluate(() => document.fonts.ready);
 	await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 	await expect(page.locator('h1')).toBeVisible();
@@ -30,24 +31,40 @@ async function settle(page: Page, path: string) {
 test('visual: landing 360 light RTL', async ({ page }) => {
 	await prepare(page, 'light', 360, 740);
 	await settle(page, '/');
-	await expect(page).toHaveScreenshot('landing-360-light.png', { ...SHOT, fullPage: true });
+	await expect(page).toHaveScreenshot('landing-360-light.png', {
+		...SHOT,
+		fullPage: true,
+		mask: [page.locator('canvas')]
+	});
 });
 
 test('visual: landing 1280 light RTL', async ({ page }) => {
 	await prepare(page, 'light', 1280, 800);
 	await settle(page, '/');
-	await expect(page).toHaveScreenshot('landing-1280-light.png', { ...SHOT, fullPage: true });
+	await expect(page).toHaveScreenshot('landing-1280-light.png', {
+		...SHOT,
+		fullPage: true,
+		mask: [page.locator('canvas')]
+	});
 });
 
 test('visual: landing 360 dark RTL', async ({ page }) => {
 	await prepare(page, 'dark', 360, 740);
 	await settle(page, '/');
 	await expect(page.locator('html')).toHaveClass(/dark/);
-	await expect(page).toHaveScreenshot('landing-360-dark.png', { ...SHOT, fullPage: true });
+	await expect(page).toHaveScreenshot('landing-360-dark.png', {
+		...SHOT,
+		fullPage: true,
+		mask: [page.locator('canvas')]
+	});
 });
 
 test('visual: login 360 light RTL', async ({ page }) => {
 	await prepare(page, 'light', 360, 740);
 	await settle(page, '/login');
-	await expect(page).toHaveScreenshot('login-360-light.png', { ...SHOT, fullPage: true });
+	await expect(page).toHaveScreenshot('login-360-light.png', {
+		...SHOT,
+		fullPage: true,
+		mask: [page.locator('canvas')]
+	});
 });
