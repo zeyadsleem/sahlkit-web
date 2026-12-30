@@ -77,19 +77,19 @@ for (const { width, height } of WIDTHS) {
 				expect(overflow, `horizontal overflow at ${width}px ${dir} ${theme}`).toBe(false);
 
 				// Axe must judge the settled UI: entrance fade-up (opacity < 1
-			// mid-animation) dilutes computed contrast and flakes the gate
-			// (CI #68: primary button flagged at 320/360 light only).
-			// Wait out finite animations; infinite decorative ones excluded.
-			await page.evaluate(async () => {
-				const finite = document
-					.getAnimations()
-					.filter((a) => a.effect?.getTiming().iterations !== Infinity);
-				await Promise.race([
-					Promise.all(finite.map((a) => a.finished.catch(() => undefined))),
-					new Promise((r) => setTimeout(r, 3000))
-				]);
-			});
-			const axe = await new AxeBuilder({ page }).analyze();
+				// mid-animation) dilutes computed contrast and flakes the gate
+				// (CI #68: primary button flagged at 320/360 light only).
+				// Wait out finite animations; infinite decorative ones excluded.
+				await page.evaluate(async () => {
+					const finite = document
+						.getAnimations()
+						.filter((a) => a.effect?.getTiming().iterations !== Infinity);
+					await Promise.race([
+						Promise.all(finite.map((a) => a.finished.catch(() => undefined))),
+						new Promise((r) => setTimeout(r, 3000))
+					]);
+				});
+				const axe = await new AxeBuilder({ page }).analyze();
 				const serious = axe.violations.filter(
 					(v) => v.impact === 'critical' || v.impact === 'serious'
 				);
